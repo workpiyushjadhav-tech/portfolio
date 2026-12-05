@@ -383,6 +383,11 @@ html[data-a11y-calm] .wf{display:grid;place-items:center;background:#F1F2F0}
 .fb li .mono{display:block;margin-bottom:4px}
 .fb.worry li{background:var(--coral)}
 .fb.worry li .mono{color:#3a1a12}
+/* DWP: an answer under each worry */
+.fb .ans{margin:12px 0 0;padding-top:10px;border-top:1.5px dashed rgba(22,22,22,.35)}
+.fb .ans .hand{display:block;font-size:1.15rem;line-height:1.2;margin-bottom:2px}
+.ia-h{margin-top:clamp(28px,4vw,40px)}
+.ia-h .mono{font:400 .85rem/1.3 var(--mono);color:var(--mute)}
 .plain-list{margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:.95rem;line-height:1.5}
 .more-body{padding:6px 0 22px;border-top:1.5px dashed #9A9A9A}
 .more summary:hover{color:var(--blue)}
@@ -947,3 +952,23 @@ html[data-a11y-calm] .menu-toggle path{transition:none}
 @media (prefers-reduced-motion:reduce){.toc-fill,.toc-dot,.toc-label{transition:none}}
 html[data-a11y-calm] .toc-fill,html[data-a11y-calm] .toc-dot,html[data-a11y-calm] .toc-label{transition:none}
 @media (min-width:1360px){.toc a[aria-current] .toc-label{opacity:1;transform:none}}
+
+/* Click to expand: image boxes marked data-zoom (js/ui.js). No movement on hover, only colour. */
+.media[data-zoom]{position:relative}
+.zoom-btn{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-end;width:100%;height:100%;margin:0;padding:0;border:0;background:none;cursor:zoom-in;color:var(--ink)}
+.zoom-chip{margin:10px;padding:7px 12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);font:400 .78rem/1 var(--mono);box-shadow:2px 2px 0 var(--ink)}
+.zoom-btn:hover .zoom-chip,.zoom-btn:focus-visible .zoom-chip{background:var(--hl)}
+.zoom-btn:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.media.is-missing .zoom-btn{display:none}
+.zoom-dlg{width:min(1100px,94vw);max-width:none;max-height:92vh;margin:auto;padding:0;border:2px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:6px 6px 0 var(--ink);overflow:auto;overscroll-behavior:contain}
+.zoom-dlg::backdrop{background:rgba(22,22,22,.55)}
+.zoom-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(14px,2.5vw,22px);background:var(--paper);border-bottom:1.5px dashed rgba(22,22,22,.35)}
+.zoom-title{margin:0;font-weight:700;font-size:1rem;min-width:0}
+.zoom-x{flex:none;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:400 .85rem/1 var(--mono);cursor:pointer}
+.zoom-x:hover{background:var(--hl)}
+.zoom-acts{display:flex;align-items:center;gap:clamp(10px,2vw,18px);flex:none}
+.zoom-full{font:400 .85rem/1 var(--mono);color:var(--ink);text-underline-offset:3px}
+.zoom-body{padding:clamp(12px,2.5vw,22px)}
+.zoom-body img{display:block;width:auto;max-width:100%;height:auto;margin:0 auto;background:#fff}
+@media (prefers-reduced-motion:no-preference){html:not([data-a11y-calm]) .zoom-dlg[open]{animation:zoom-in .2s ease-out}}
+@keyframes zoom-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
