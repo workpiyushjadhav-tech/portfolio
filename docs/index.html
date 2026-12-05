@@ -1,1467 +1,292 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Piyush Jadhav — UX &amp; Product Designer</title>
-<meta name="description" content="Portfolio of Piyush Jadhav, a UI/UX and product designer. Three case studies on group dining, bereavement services and construction software.">
-<meta name="theme-color" content="#FBF6EC">
-<meta property="og:title" content="Piyush Jadhav — UX &amp; Product Designer">
-<meta property="og:description" content="Portfolio of Piyush Jadhav, a UI/UX and product designer. Three case studies on group dining, bereavement services and construction software.">
-<meta property="og:type" content="website">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAFAF7">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script>
-document.documentElement.classList.add('js');
-try{var d=document.documentElement,s=JSON.parse(localStorage.getItem('pj-a11y')||'null');
-if(!s){s={calm:matchMedia('(prefers-reduced-motion: reduce)').matches,contrast:matchMedia('(prefers-contrast: more)').matches}}
-if(s.text)d.dataset.a11yText=s.text;
-['contrast','font','calm','links','space'].forEach(function(k){if(s[k])d.setAttribute('data-a11y-'+k,'')})}catch(e){}
-try{var t=null;try{t=localStorage.getItem('pj-theme')}catch(e){}
-if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-d.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#17140F':'#FBF6EC')}catch(e){}
-</script>
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Piyush Jadhav — UX designer</title>
+<meta name="description" content="Portfolio of Piyush Jadhav, UX designer in Preston, drawn the way he works: boxes, arrows and notes in the margin.">
+<meta property="og:title" content="Piyush Jadhav — UX designer">
+<meta property="og:description" content="Four projects, drawn out: group ordering, dark patterns at checkout, a DWP bereavement service and Autodesk ACC.">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js');try{var s=JSON.parse(localStorage.getItem('pj-a11y')||'{}'),r=document.documentElement;if(s.text)r.dataset.a11yText=s.text;['contrast','font','calm','links','space'].forEach(function(k){if(s[k])r.setAttribute('data-a11y-'+k,'')})}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
-<style>
-/* ===== 1. TOKENS + GLOBAL (was css/global.css) ===== */
-/* ============================================================
-   RESET
-   ============================================================ */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-button { font: inherit; }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.skip-link { position: fixed; top: 12px; left: 12px; z-index: 200; background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: var(--r-sm); font-family: var(--font-mono); font-size: .875rem; transform: translateY(-200%); }
-.skip-link:focus { transform: none; }
-:focus-visible { outline: 3px solid var(--accent-btn); outline-offset: 3px; border-radius: 4px; }
-footer :focus-visible { outline-color: var(--accent-soft); }
-main:focus { outline: none; }
-/* ============================================================
-   TOKENS — warm paper / hand-annotated studio palette
-   ============================================================ */
-:root {
-  --paper:       #FBF6EC;
-  --paper-dim:   #F4EDDD;
-  --card:        #FFFDF8;
-  --panel:       #24211B;
-  --panel-2:     #2C2820;
-
-  --ink:         #221E17;
-  --ink-soft:    #675F50;
-  --ink-faint:   #7A6E58;
-  --line:        #E2D6B8;
-  --line-strong: #C9B98D;
-
-  --accent:      #DD5A2C;
-  --accent-dark: #A93F1B;
-  --accent-soft: #F7DFC7;
-  --accent-btn:  #B8441B; /* accent used as text / border / outline */
-  --accent-fill: #B8441B; /* accent used as a solid fill behind white text */
-  --accent-wash: #F7DFC7; /* soft accent tint for backgrounds and highlights */
-  --on-accent:   #FFFFFF;
-  --paper-deep:  #EADFC4; /* darker beige: secondary-button hover */
-  --teal:        #0E8B78;
-  --paper-rgb:   251 246 236;
-  --on-panel:    #FBF6EC; /* text on the always-dark About / footer panels */
-  --shadow-rgb:  60 40 10;
-  color-scheme: light;
-
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body:    'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
-  --font-mono:    'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; /* labels, pills and buttons use the body face */
-  --font-hand:    'Caveat', 'Segoe Print', cursive;
-
-  --sp-4: 4px;  --sp-6: 6px;  --sp-8: 8px;
-  --sp-12: 12px; --sp-16: 16px; --sp-20: 20px;
-  --sp-24: 24px; --sp-32: 32px; --sp-40: 40px;
-  --sp-48: 48px; --sp-64: 64px; --sp-80: 80px;
-  --sp-120: 120px;
-  --sp-10: 10px; --sp-14: 14px; --sp-18: 18px; --sp-28: 28px; --sp-56: 56px;
-
-  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-xl: 36px;
-
-  --shadow-card:  0 1px 2px rgb(var(--shadow-rgb)/.06), 0 10px 30px -12px rgb(var(--shadow-rgb)/.28);
-  --shadow-pop:   0 18px 48px -14px rgb(var(--shadow-rgb)/.32);
-  --ease-spring:  cubic-bezier(.22,1.1,.36,1);
-  --ease-out:     cubic-bezier(.16,1,.3,1);
-}
-body {
-  font-family: var(--font-body);
-  background: var(--paper);
-  color: var(--ink-soft);
-  overflow-x: hidden;
-  overflow-x: clip;
-}
-/* ============================================================
-   GRAIN OVERLAY — fixed, non-scrolling, cheap
-   ============================================================ */
-#grain {
-  position: fixed; inset: 0; z-index: 3;
-  pointer-events: none;
-  opacity: .5;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
-}
-/* ============================================================
-   UTILITY
-   ============================================================ */
-.container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 var(--sp-40); }
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.78125rem; color: var(--ink-faint);
-  letter-spacing: .01em;
-}
-.eyebrow::before { content: '['; }
-.eyebrow::after { content: ']'; }
-/* torn / dashed hairline used throughout instead of solid corporate borders */
-.hairline-dashed { border: 1.5px dashed var(--line-strong); }
-/* ============================================================
-   NAVBAR
-   ============================================================ */
-#navbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  padding: var(--sp-16) var(--sp-20) 0;
-  pointer-events: none;
-}
-#navbar-inner {
-  pointer-events: all;
-  max-width: 1160px; margin: 0 auto;
-  display: flex; align-items: center; justify-content: space-between;
-  height: 66px; padding: 0 var(--sp-8) 0 var(--sp-20);
-  background: rgb(var(--paper-rgb)/.78);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border: 1.5px solid var(--line);
-  border-radius: 100px;
-  box-shadow: 0 2px 4px rgb(var(--shadow-rgb)/.04);
-  transition: background .3s ease, box-shadow .3s ease, border-color .3s ease;
-}
-#navbar-inner.scrolled {
-  background: rgb(var(--paper-rgb)/.96);
-  box-shadow: 0 10px 30px -12px rgb(var(--shadow-rgb)/.22);
-  border-color: var(--line-strong);
-}
-.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.nav-logo-mark {
-  width: 38px; height: 38px;
-  background: var(--ink); color: var(--paper);
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; letter-spacing: -.02em;
-  transform: rotate(-6deg);
-  transition: transform .35s var(--ease-spring), background .2s;
-  flex-shrink: 0;
-}
-.nav-logo:hover .nav-logo-mark { transform: rotate(0deg) scale(1.06); background: var(--accent-btn); }
-.nav-logo-name { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; }
-.nav-links { display: flex; align-items: center; gap: var(--sp-32); list-style: none; }
-.nav-links a {
-  font-family: var(--font-mono);
-  font-size: 0.84375rem; color: var(--ink-soft); text-decoration: none;
-  position: relative; transition: color .2s;
-}
-.nav-links a::after {
-  content: ''; position: absolute; bottom: -6px; left: 0; right: 0; height: 2px;
-  background: var(--accent); border-radius: 2px;
-  transform: scaleX(0); transform-origin: left;
-  transition: transform .3s var(--ease-spring);
-}
-.nav-links a:hover { color: var(--ink); }
-.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
-.nav-links a.active { color: var(--ink); }
-.nav-actions { display: flex; align-items: center; gap: 8px; }
-.nav-pill { font-size: 0.8125rem; padding: 9px 18px; min-height: 44px; gap: 6px; }
-.nav-hamburger { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; background: none; border: none; width: 44px; height: 44px; }
-.nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .3s var(--ease-spring), opacity .3s; }
-.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-hamburger.open span:nth-child(2) { opacity: 0; }
-.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-#mobile-menu {
-  display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 99;
-  padding-top: 100px;
-  background: rgb(var(--paper-rgb)/.98);
-  backdrop-filter: blur(20px);
-  transform: translateY(-110%); visibility: hidden; max-height: 100dvh; overflow-y: auto;
-  transition: transform .4s var(--ease-out), visibility 0s .4s;
-}
-#mobile-menu.open { transform: translateY(0); visibility: visible; transition-delay: 0s; }
-#mobile-menu ul { list-style: none; padding: var(--sp-24) var(--sp-24) var(--sp-40); display: flex; flex-direction: column; gap: 4px; }
-#mobile-menu a {
-  display: block; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
-  color: var(--ink); text-decoration: none; padding: var(--sp-16) 0;
-  border-bottom: 1.5px dashed var(--line-strong);
-  transition: color .2s, padding-left .2s;
-}
-#mobile-menu a:hover { color: var(--accent); padding-left: 8px; }
-/* ============================================================
-   BUTTONS
-   ============================================================ */
-/* One system, two levels.
-   PRIMARY   (.btn-primary, .nav-pill--solid): black, turns orange on hover.
-   SECONDARY (.btn-ghost, .nav-pill--ghost, .card-arrow, .card-view-label): orange outline, darker-beige fill on hover. */
-.btn-primary, .btn-ghost, .nav-pill {
-  font-family: var(--font-body); font-weight: 600; letter-spacing: 0;
-  border: 1.5px solid transparent; border-radius: 100px;
-  text-decoration: none; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  /* colour + shadow only: the button itself never moves, tilts or follows the pointer */
-  transition: box-shadow .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
-}
-.btn-primary, .btn-ghost { font-size: 0.9375rem; padding: 14px 26px; min-height: 48px; }
-.btn-primary .icn { transition: transform .2s ease-out; }
-.btn-primary:hover .icn { transform: translateX(3px); }
-.btn-primary, .nav-pill--solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.btn-primary:hover, .nav-pill--solid:hover { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); box-shadow: 0 10px 24px -10px rgba(221,90,44,.55); }
-.btn-ghost, .nav-pill--ghost { background: transparent; color: var(--ink); border-color: var(--accent-btn); }
-.btn-ghost:hover, .nav-pill--ghost:hover { background: var(--paper-deep); border-color: var(--accent-btn); color: var(--ink); }
-/* ============================================================
-   HERO
-   ============================================================ */
-/* ============================================================
-   SECTION COMMON
-   ============================================================ */
-section { padding: var(--sp-120) 0; position: relative; }
-.section-title {
-  font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(1.875rem, 4.2vw, 2.875rem); letter-spacing: -.03em;
-  color: var(--ink); line-height: 1.06; margin-top: var(--sp-14);
-}
-/* ============================================================
-   WORK / CASE STUDY CARDS
-   (structure preserved from the original build — image, overlay,
-   view label, eyebrow, title, description, tags, arrow link —
-   reskinned in the paper / pinned-to-the-board language)
-   ============================================================ */
-/* ============================================================
-   ABOUT
-   ============================================================ */
-/* ============================================================
-   CONTACT
-   ============================================================ */
-#contact { background: var(--paper-dim); }
-.contact-card {
-  background: var(--card); border: 1.5px dashed var(--line-strong); border-radius: var(--r-xl);
-  padding: var(--sp-56) var(--sp-56);
-  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-40); flex-wrap: wrap;
-  box-shadow: var(--shadow-card);
-}
-.contact-left .eyebrow { margin-bottom: var(--sp-14); }
-.contact-left .section-title { text-align: left; margin-top: 0; }
-.contact-sub { font-size: 1rem; color: var(--ink-soft); margin-top: var(--sp-14); max-width: 420px; }
-.contact-actions { display: flex; gap: var(--sp-16); flex-wrap: wrap; }
-/* ============================================================
-   FOOTER
-   ============================================================ */
-footer { background: var(--panel); padding: var(--sp-40) 0; }
-.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-24); flex-wrap: wrap; }
-.footer-left { font-family: var(--font-mono); font-size: 0.78125rem; color: rgba(251,246,236,.72); }
-.footer-links { display: flex; gap: var(--sp-24); }
-.footer-links a { padding: 12px 0; display: inline-block; font-family: var(--font-mono); font-size: 0.78125rem; color: rgba(251,246,236,.72); text-decoration: none; transition: color .2s; }
-.footer-links a:hover { color: var(--on-panel); }
-/* ============================================================
-   KEYFRAMES
-   ============================================================ */
-.reveal { transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
-.js .reveal:not(.visible) { opacity: 0; transform: translateY(30px); }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  html { scroll-behavior: auto; }
-  .js .reveal:not(.visible) { opacity: 1; transform: none; }
-}
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width: 1023px) {
-  .container { padding: 0 var(--sp-24); }
-}
-@media (max-width: 767px) {
-  :root { --sp-120: 68px; --sp-80: 48px; }
-  #navbar { padding: var(--sp-12) var(--sp-12) 0; }
-  #navbar-inner { padding-left: 16px; }
-  .contact-card { flex-direction: column; align-items: flex-start; padding: var(--sp-40) var(--sp-28); }
-  .contact-left .section-title { text-align: left; }
-  .contact-actions { width: 100%; }
-}
-@media (max-width: 479px) {
-  .btn-primary, .btn-ghost { justify-content: center; width: 100%; }
-  .contact-actions { flex-direction: column; }
-  .contact-actions a { justify-content: center; }
-  .footer-inner { flex-direction: column; text-align: center; }
-}
-/* ============================================================
-   RESPONSIVE ADDITIONS
-   ============================================================ */
-@media (max-width: 899px) {
-  .nav-links, .nav-pill--ghost { display: none; }
-  .nav-hamburger { display: flex; }
-  #mobile-menu { display: block; }
-}
-@media (min-width: 1440px) {
-  .container, #navbar-inner { max-width: 1240px; }
-}
-@media (max-width: 479px) {
-  :root { --sp-120: 56px; }
-  .container { padding: 0 var(--sp-20); }
-  .contact-card { padding: var(--sp-32) var(--sp-24); }
-}
-/* ============================================================
-   ACCESSIBILITY WIDGET (bottom-right corner)
-   ============================================================ */
-#a11y-widget { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 120; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-#a11y-fab { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--ink); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-pop); transition: background .2s, color .2s; }
-#a11y-fab:hover, #a11y-fab[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
-#a11y-panel { width: min(340px, calc(100vw - 32px)); max-height: calc(100dvh - 110px); overflow-y: auto; background: var(--card); color: var(--ink); border: 1.5px solid var(--line-strong); border-radius: var(--r-lg); padding: var(--sp-20); box-shadow: var(--shadow-pop); font-family: var(--font-body); }
-#a11y-title { font-family: var(--font-display); font-size: 1.125rem; color: var(--ink); margin-bottom: var(--sp-8); }
-.a11y-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 0; background: none; border: 0; border-bottom: 1px dashed var(--line-strong); color: var(--ink); font-size: .9375rem; text-align: left; cursor: pointer; }
-.a11y-row small { display: block; margin-top: 2px; font-weight: 400; font-size: .8125rem; color: var(--ink-soft); }
-.a11y-row--preset { font-weight: 600; border-bottom: 2px solid var(--ink); }
-.a11y-track { position: relative; flex: none; width: 44px; height: 26px; border-radius: 99px; background: var(--ink-faint); transition: background .2s; }
-.a11y-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .25s var(--ease-spring); }
-[aria-checked="true"] > .a11y-track { background: var(--teal); }
-[aria-checked="true"] > .a11y-track::after { transform: translateX(18px); }
-.a11y-group { padding: 10px 0; border-bottom: 1px dashed var(--line-strong); font-size: .9375rem; }
-.a11y-sizes { display: flex; gap: 8px; margin-top: 8px; }
-.a11y-size { flex: 1; min-height: 44px; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: var(--card); color: var(--ink); font-weight: 600; cursor: pointer; }
-.a11y-size[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.a11y-reset { margin-top: 10px; min-height: 44px; background: none; border: 0; color: var(--ink); font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
-/* ============================================================
-   ACCESSIBILITY MODES (html data attributes)
-   ============================================================ */
-html[data-a11y-text="1"] { font-size: 112.5%; }
-html[data-a11y-text="2"] { font-size: 125%; }
-html[data-a11y-contrast] { --paper-rgb:255 255 255; --accent-fill:#8f2f0e; --accent-wash:#F7DFC7; --paper-deep:#e4e4e4; --paper:#fff; --paper-dim:#f2f2f2; --card:#fff; --ink:#000; --ink-soft:#1c1812; --ink-faint:#40382a; --line:#6b5f43; --line-strong:#3d3524; --accent-btn:#8f2f0e; --accent-dark:#7a2809; --panel:#000; }
-html[data-a11y-contrast] .footer-left, html[data-a11y-contrast] .footer-links a { color: #fff; }
-html[data-a11y-contrast] .contact-card { border-style: solid; border-width: 2px; }
-html[data-a11y-contrast] .btn-primary, html[data-a11y-contrast] .btn-ghost, html[data-a11y-contrast] .nav-pill { border-width: 2px; }
-html[data-a11y-font] { --font-display: 'Atkinson Hyperlegible', Verdana, Tahoma, sans-serif; --font-body: 'Atkinson Hyperlegible', Verdana, Tahoma, sans-serif; --font-mono: 'Atkinson Hyperlegible', Verdana, Tahoma, sans-serif; --font-hand: 'Atkinson Hyperlegible', Verdana, Tahoma, sans-serif; }
-html[data-a11y-calm] *, html[data-a11y-calm] *::before, html[data-a11y-calm] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-html[data-a11y-calm] .reveal { opacity: 1 !important; transform: none !important; }
-html[data-a11y-calm] .nav-logo-mark { transform: none !important; }
-html[data-a11y-calm] #grain { display: none; }
-html[data-a11y-space] body { line-height: 1.8; letter-spacing: .02em; word-spacing: .1em; }
-html[data-a11y-space] p { max-width: 68ch; }
-/* Graceful fallback while the profile photo is missing */
-/* ============================================================
-   SMALL SCREENS (down to 320px)
-   ============================================================ */
-.nav-logo-name { white-space: nowrap; }
-@media (max-width: 399px) {
-  .nav-pill--solid { display: none; }
-  #navbar-inner { padding-left: 12px; }
-  .nav-logo-name { font-size: 1rem; }
-  .section-title { font-size: 1.75rem; }
-  .contact-card { padding: var(--sp-28) var(--sp-20); border-radius: var(--r-lg); }
-  .footer-left { font-size: .71875rem; }
-  .footer-links { gap: var(--sp-16); }
-  #mobile-menu a { font-size: 1.3125rem; }
-}
-@media (max-width: 479px) {
-  #a11y-widget { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
-  #a11y-fab { width: 44px; height: 44px; }
-  #a11y-fab svg { width: 22px; height: 22px; }
-}
-/* Graceful fallback for the missing About photo (no broken-image icon) */
-/* ============================================================
-   TESTIMONIALS (carousel + modal) — from demo3.html, in the site's palette
-   ============================================================ */
-/* ============================================================
-   PHOTO GALLERY (zigzag, hover / tap to focus)
-   ============================================================ */
-/* accessibility panel: calm layout / high contrast */
-/* ============================================================
-   THEME TOGGLE (sun / moon) — sits in the navbar, next to the menu button
-   ============================================================ */
-.theme-toggle {
-  position: relative; flex: none; width: 44px; height: 44px; padding: 0;
-  display: grid; place-items: center; cursor: pointer;
-  border: 1.5px solid var(--accent-btn); border-radius: 50%;
-  background: transparent; color: var(--ink);
-  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
-}
-.theme-toggle:hover { background: var(--paper-deep); }
-.theme-toggle svg {
-  grid-area: 1 / 1; width: 20px; height: 20px;
-  transition: transform .5s var(--ease-spring), opacity .25s ease;
-}
-.theme-toggle .icon-sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
-.theme-toggle .icon-moon { opacity: 1; transform: none; }
-html[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: none; }
-html[data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
-html[data-a11y-contrast] .theme-toggle { border-width: 2px; }
-/* brief colour cross-fade while the theme flips (class is added and removed by js/site.js) */
-html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
-  transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease, stroke .35s ease;
-}
-/* ============================================================
-   DARK THEME — html[data-theme="dark"]
-   Same warm paper palette, re-lit: darkest surface is the page, cards sit one
-   step lighter, text is warm off-white (never pure white), accents are lifted
-   and slightly desaturated so they hold 4.5:1+ on every surface.
-   Light/dark is chosen by prefers-color-scheme on first visit, then by the toggle.
-   ============================================================ */
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --paper:       #17140F;
-  --paper-dim:   #1E1A14;
-  --card:        #26211A;
-  --panel:       #0F0D0A;
-  --panel-2:     #14110D;
-  --paper-deep:  #30291F;
-
-  --ink:         #EFE8DA;
-  --ink-soft:    #B9AF9C;
-  --ink-faint:   #A0957F;
-  --line:        #342E24;
-  --line-strong: #52493A;
-
-  --accent:      #EC7A4E;
-  --accent-dark: #F3996F;
-  --accent-btn:  #F0875C;
-  --accent-fill: #B8441B;
-  --accent-wash: #3B2518;
-  --on-accent:   #FFFFFF;
-  --teal:        #3DBFA9;
-  --paper-rgb:   23 20 15;
-  --shadow-rgb:  0 0 0;
-}
-html[data-theme="dark"][data-a11y-contrast] {
-  --paper:#000; --paper-dim:#0B0B0B; --card:#000; --panel:#000; --paper-deep:#262626; --paper-rgb:0 0 0;
-  --ink:#fff; --ink-soft:#F2EDE0; --ink-faint:#D8D0BC; --line:#C9BE9F; --line-strong:#E8DFC4;
-  --accent:#FFA77F; --accent-dark:#FFB794; --accent-btn:#FFA77F; --accent-fill:#8f2f0e; --accent-wash:#3B2518;
-}
-/* surfaces that are always "paper" (polaroids) stay light so photos keep their frame */
-/* texture and imagery */
-html[data-theme="dark"] #grain { opacity: .22; mix-blend-mode: screen; }
-html[data-theme="dark"] .cs-main img { filter: brightness(.9); }
-html[data-theme="dark"] footer { border-top: 1px solid var(--line); }
-html[data-theme="dark"][data-a11y-calm] #grain { display: none; }
-
-/* ===== 2. NAVBAR (was css/nav-theme.css) ===== */
-/* Navbar — from portfolio-new-theme (floating header). Same structure, spacing and behaviour;
-   Geist swapped for the site's Plus Jakarta Sans and colours mapped to the site tokens. */
-.site-header{position:sticky;top:20px;z-index:var(--z-nav,20);display:flex;align-items:center;gap:32px;width:calc(100% - 64px);max-width:1320px;height:68px;margin:20px auto 0;padding:0 22px;border:1px solid rgba(255,255,255,.09);border-radius:1.25rem;background:rgba(38,33,26,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 28px rgba(0,0,0,.12);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);font-family:var(--font-body)}
-html[data-theme="light"] .site-header{background:rgba(255,253,248,.82);border-color:rgba(226,214,184,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 18px rgba(60,40,10,.04);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
-html:not([data-theme]) .site-header{background:rgba(255,253,248,.82);border-color:rgba(226,214,184,.72)}
-.site-header .brand{display:flex;align-items:center;flex:0 1 auto;gap:12px;min-height:44px;margin:0;font-size:15px;font-weight:650;letter-spacing:0;white-space:nowrap;text-decoration:none;color:var(--ink)}
-.site-header .brand .logo{flex:none;color:var(--ink)}
-.site-header nav{display:flex;align-items:center;gap:28px;width:auto;margin:0 0 0 auto;padding:0;border:0;font-size:14px;font-weight:400;line-height:1.5;text-transform:none}
-.site-header nav a{display:flex;align-items:center;min-height:44px;padding:12px 0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--ink-soft);font:inherit;text-decoration:none}
-.site-header nav a:hover,.site-header nav a[aria-current]{color:var(--ink);background:transparent}
-.site-header .header-actions{display:flex;align-items:center;flex:0 0 auto;gap:4px;padding-left:16px;border-left:1px solid var(--line)}
-.site-header .icon-button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
-.site-header .icon-button:hover{background:var(--line)}
-.site-header .icon-button svg{width:20px;height:20px}
-.site-header .menu-toggle{display:none}
-.site-header .icon-button.theme-toggle{border-radius:50%;overflow:hidden;flex-shrink:0;width:44px;height:44px}
-.theme-sky{position:relative;display:block;width:26px;height:26px;overflow:hidden;pointer-events:none}
-.theme-sky>span{position:absolute;inset:3px;display:grid;place-items:center}
-.theme-sky svg{display:block;width:20px;height:20px}
-.theme-sun{color:var(--ink-soft);transform:translate(0,0) rotate(0);opacity:1}
-.theme-moon{color:#c9d8fa;transform:translate(22px,30px) rotate(65deg);opacity:0}
-html[data-theme="dark"] .theme-sun{transform:translate(-22px,30px) rotate(-65deg);opacity:0}
-html[data-theme="dark"] .theme-moon{transform:translate(0,0) rotate(0);opacity:1}
-html[data-theme="dark"] .site-header{--line:rgba(255,255,255,.14)}
-html.theme-switching body,html.theme-switching .site-header{transition:background-color 600ms ease,color 600ms ease,border-color 600ms ease}
-.site-header :focus-visible{outline:3px solid var(--accent-btn);outline-offset:2px}
-@media (max-width:640px){
-  .site-header{top:12px;width:calc(100% - 24px);height:60px;margin-top:12px;padding:0 14px;gap:12px}
-  .site-header .brand{min-width:0;font-size:14px}
-  .site-header .header-actions{margin-left:auto;padding:0;border:0}
-  .site-header .menu-toggle{display:grid}
-  .site-header nav{justify-content:space-between;position:absolute;top:68px;left:0;right:0;width:auto;margin:0;padding:12px 20px;border:1px solid var(--line);border-radius:8px;background:var(--card);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px);transition:opacity 220ms ease,transform 220ms ease,visibility 0s linear 220ms}
-  .site-header.menu-open nav{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition-delay:0s}
-}
-@media (prefers-reduced-motion:reduce){.site-header nav{transition:none}.theme-sky>span{transition:none}html.theme-switching body,html.theme-switching .site-header{transition:none}}
-html[data-a11y-calm] .site-header{backdrop-filter:none;-webkit-backdrop-filter:none}
-html[data-a11y-calm] .site-header nav,html[data-a11y-calm] html.theme-switching body{transition:none}
-html[data-a11y-contrast] .site-header{border-width:2px;border-color:var(--ink);background:var(--paper)}
-
-/* ===== 3. HOME PAGE (index.html page styles + 2index additions) ===== */
-/* ===== HOME PAGE STYLES (only used by index.html) ===== */
-/* ============================================================
-   RESET
-   ============================================================ */
-#about :focus-visible { outline-color: var(--accent-soft); }
-/* ============================================================
-   TOKENS — warm paper / hand-annotated studio palette
-   ============================================================ */
-/* ============================================================
-   GRAIN OVERLAY — fixed, non-scrolling, cheap
-   ============================================================ */
-/* ============================================================
-   UTILITY
-   ============================================================ */
-.annotation {
-  font-family: var(--font-hand);
-  font-size: 1.25rem;
-  color: var(--ink-faint);
-  line-height: 1;
-  white-space: nowrap;
-}
-/* torn / dashed hairline used throughout instead of solid corporate borders */
-/* ============================================================
-   NAVBAR
-   ============================================================ */
-/* ============================================================
-   BUTTONS
-   ============================================================ */
-/* One system, two levels.
-   PRIMARY   (.btn-primary, .nav-pill--solid): black, turns orange on hover.
-   SECONDARY (.btn-ghost, .nav-pill--ghost, .card-arrow, .card-view-label): orange outline, darker-beige fill on hover. */
-.card-arrow {
-  font-family: var(--font-body); font-weight: 600; letter-spacing: 0;
-  border: 1.5px solid transparent; border-radius: 100px;
-  text-decoration: none; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  /* colour + shadow only: the button itself never moves, tilts or follows the pointer */
-  transition: box-shadow .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
-}
-.card-arrow { background: transparent; color: var(--ink); border-color: var(--accent-btn); }
-.card-arrow:hover { background: var(--paper-deep); border-color: var(--accent-btn); color: var(--ink); }
-/* ============================================================
-   HERO
-   ============================================================ */
-#hero {
-  min-height: calc(100vh - 80px); min-height: calc(100svh - 80px);
-  display: flex; align-items: center;
-  padding: clamp(112px, 16vh, 150px) var(--sp-20) var(--sp-40);
-  position: relative; overflow: hidden;
-  background:
-    radial-gradient(circle, var(--line) 1.4px, transparent 1.4px) 0 0/30px 30px,
-    var(--paper);
-  mask-image: none;
-}
-#hero::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse 70% 60% at 50% 0%, var(--paper) 30%, transparent 78%);
-  z-index: 0;
-}
-.hero-inner {
-  position: relative; z-index: 1;
-  width: 100%; max-width: 900px; margin: 0 auto;
-  display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--sp-28);
-}
-.hero-badge {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
-  background: var(--card); border: 1.5px dashed var(--line-strong);
-  padding: 7px 18px; border-radius: 100px;
-  transform: rotate(-2deg);
-  opacity: 0; animation: fadeSlideDown .6s .1s var(--ease-out) forwards;
-}
-.hero-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
-.hero-badge span { font-family: var(--font-mono); font-size: 0.78125rem; font-weight: 500; color: var(--ink-soft); }
-.hero-headline {
-  font-family: var(--font-display);
-  font-size: clamp(2.875rem, 8.4vw, 6.5rem);
-  font-weight: 700; line-height: .98; letter-spacing: -.03em; text-wrap: balance;
-  color: var(--ink);
-  opacity: 0; animation: fadeSlideUp .7s .22s var(--ease-out) forwards;
-}
-.hero-photo-wrap { position: relative; display: inline-block; vertical-align: -22%; margin: 0 6px; }
-.hero-photo-inline {
-  display: inline-block;
-  width: clamp(58px, 7.4vw, 92px); height: clamp(58px, 7.4vw, 92px);
-  background: var(--card);
-  padding: 6px 6px 14px;
-  border-radius: 4px;
-  box-shadow: var(--shadow-card);
-  transform: rotate(-6deg);
-  transition: transform .4s var(--ease-spring);
-  cursor: pointer; overflow: hidden;
-}
-.hero-photo-inline img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
-/* logo: dark line art + a white backdrop that fades in with dark mode */
-.logo-stack { position: relative; display: block; width: 100%; height: 100%; transform: scale(1.35); }
-.logo-stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.logo-backdrop { opacity: 0; transition: opacity .35s ease; }
-html[data-theme="dark"] .logo-backdrop { opacity: 1; }
-.hero-photo-inline:hover { transform: rotate(4deg) scale(1.1); }
-.hero-photo-tape {
-  position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-4deg);
-  width: 40px; height: 16px; background: var(--accent-wash);
-  opacity: .85; border-radius: 2px; z-index: 2;
-}
-.hero-photo-note {
-  position: absolute; left: -22px; bottom: calc(100% + 14px); margin: 0;
-  font-family: var(--font-hand); font-weight: 600; font-size: 1.3125rem;
-  letter-spacing: 0; line-height: 1; color: var(--ink-faint);
-  transform: rotate(-6deg); transform-origin: left bottom; white-space: nowrap; pointer-events: none;
-}
-.hero-sub {
-  font-size: clamp(1rem, 1.9vw, 1.1875rem); color: var(--ink-soft); line-height: 1.7;
-  max-width: 620px;
-  opacity: 0; animation: fadeSlideUp .7s .36s var(--ease-out) forwards;
-}
-.hero-actions {
-  display: flex; align-items: center; gap: var(--sp-16); flex-wrap: wrap; justify-content: center;
-  position: relative;
-  opacity: 0; animation: fadeSlideUp .7s .5s var(--ease-out) forwards;
-}
-.hero-actions-note {
-  position: absolute; left: -14px; bottom: -34px;
-  font-family: var(--font-hand); font-size: 1.25rem; color: var(--accent-dark);
-  transform: rotate(-6deg); white-space: nowrap;
-}
-.hero-scroll-hint { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: var(--sp-24); opacity: 0; animation: fadeIn .6s 1s forwards; }
-.hero-scroll-hint span { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-faint); }
-.scroll-line { width: 1px; height: 38px; background: var(--line-strong); position: relative; overflow: hidden; }
-.scroll-line::after { content: ''; position: absolute; top: -38px; left: 0; width: 1px; height: 38px; background: var(--accent); animation: scrollDrop 1.8s 1s infinite; }
-/* ============================================================
-   SECTION COMMON
-   ============================================================ */
-.section-header { text-align: center; margin-bottom: var(--sp-64); }
-.section-sub { margin-top: var(--sp-16); font-size: 1rem; color: var(--ink-soft); max-width: 520px; margin-inline: auto; line-height: 1.7; }
-/* ============================================================
-   WORK / CASE STUDY CARDS
-   (structure preserved from the original build — image, overlay,
-   view label, eyebrow, title, description, tags, arrow link —
-   reskinned in the paper / pinned-to-the-board language)
-   ============================================================ */
-#work { background: var(--paper); padding-top: var(--sp-56); }
-.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-32); }
-.project-card.featured { grid-column: 1 / -1; }
-.project-card {
-  position: relative;
-  border-radius: var(--r-lg);
-  overflow: visible;
-  cursor: pointer;
-  opacity: 1; transform: rotate(var(--tilt, 0deg));
-  transition: opacity .6s var(--ease-out), transform .5s var(--ease-spring), box-shadow .3s;
-}
-.project-card:nth-child(odd) { --tilt: -1.1deg; }
-.project-card:nth-child(even) { --tilt: 1.1deg; }
-.project-card.visible { opacity: 1; transform: translateY(0) rotate(var(--tilt)); }
-.js .project-card:not(.visible) { opacity: 0; transform: translateY(28px); }
-.project-card:focus-within { z-index: 2; }
-@media (hover: hover) {
-  .project-card:hover { transform: translateY(-8px) rotate(0deg); z-index: 2; }
-}
-.project-card:active { transform: translateY(-2px) rotate(0deg) scale(.99); }
-.project-card-inner {
-  background: var(--card);
-  border: 1.5px dashed var(--line-strong);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-  transition: box-shadow .3s, border-color .3s, transform .2s ease-out;
-}
-.project-card:focus-within .project-card-inner { border-color: var(--accent-btn); border-style: solid; }
-.project-card:hover .project-card-inner { box-shadow: var(--shadow-pop); border-color: var(--accent); border-style: solid; }
-.card-pin {
-  position: absolute; top: -9px; left: 28px; z-index: 3;
-  width: 16px; height: 16px; border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle at 35% 30%, #ff8a5c, var(--accent-dark) 75%);
-  box-shadow: 0 3px 6px rgb(var(--shadow-rgb)/.35);
-}
-.card-image { position: relative; overflow: hidden; aspect-ratio: 16/9; background: var(--paper-dim); }
-.project-card.featured .card-image { aspect-ratio: 21/9; }
-.card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); filter: saturate(.96); }
-.project-card:hover .card-image img { transform: scale(1.045); }
-.card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(34,30,23,.7) 0%, transparent 55%); opacity: 0; transition: opacity .3s; }
-.project-card:hover .card-overlay { opacity: 1; }
-.card-view-label {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(.85) rotate(-3deg);
-  background: var(--paper-deep); color: var(--ink);
-  font-family: var(--font-body); font-size: 0.75rem; font-weight: 600;
-  padding: 8px 18px; border: 1.5px solid var(--accent-btn); border-radius: 100px;
-  opacity: 0; transition: opacity .25s, transform .3s var(--ease-spring); pointer-events: none;
-}
-.project-card:hover .card-view-label { opacity: 1; transform: translate(-50%,-50%) scale(1) rotate(-3deg); }
-.card-body { padding: var(--sp-24) var(--sp-28) var(--sp-28); }
-.card-type { font-family: var(--font-mono); font-size: 0.71875rem; font-weight: 500; color: var(--accent-dark); margin-bottom: var(--sp-8); }
-.card-title { font-family: var(--font-display); font-size: clamp(1.25rem, 2.4vw, 1.6875rem); font-weight: 700; letter-spacing: -.02em; color: var(--ink); margin-bottom: var(--sp-10); line-height: 1.16; }
-.card-desc { font-size: 0.90625rem; color: var(--ink-soft); line-height: 1.65; }
-.card-tags { list-style: none; margin-top: var(--sp-16); display: flex; flex-wrap: wrap; gap: 7px; }
-.card-tag {
-  font-family: var(--font-mono); font-size: 0.65625rem; font-weight: 500;
-  border: 1.5px dashed var(--line-strong); color: var(--ink-soft);
-  padding: 5px 12px; border-radius: 100px; transition: border-color .2s, color .2s;
-}
-.project-card:hover .card-tag { border-color: var(--accent); color: var(--accent-dark); }
-.card-arrow { font-size: 0.8125rem; padding: 10px 18px; min-height: 44px; margin-top: var(--sp-16); gap: 8px; }
-.card-arrow::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--r-lg); }
-.card-arrow:hover { gap: 12px; }
-.card-arrow .icn { transition: transform .25s var(--ease-spring); }
-.card-arrow:hover .icn { transform: translateX(2px); }
-/* ============================================================
-   ABOUT
-   ============================================================ */
-#about {
-  background: var(--panel); color: var(--on-panel);
-  position: relative; overflow: hidden;
-}
-#about::before {
-  content: ''; position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 55% 70% at 85% 20%, rgba(221,90,44,.18) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 45% at 5% 85%, rgba(14,139,120,.12) 0%, transparent 55%);
-}
-#about .eyebrow { color: rgba(251,246,236,.72); }
-.about-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--sp-80); align-items: center; }
-.about-title { font-family: var(--font-display); font-size: clamp(2rem, 4.2vw, 3.125rem); font-weight: 700; letter-spacing: -.03em; color: var(--on-panel); line-height: 1.08; margin-top: var(--sp-14); }
-.about-title .hand { font-family: var(--font-hand); font-weight: 600; color: var(--accent-soft); font-size: 1.16em; display: inline-block; margin-top: 4px; }
-.about-body { margin-top: var(--sp-24); font-size: 1rem; color: rgba(251,246,236,.62); line-height: 1.8; }
-.about-body p + p { margin-top: var(--sp-16); }
-.about-body strong { color: rgba(251,246,236,.9); font-weight: 600; }
-.about-skills-label { margin-top: var(--sp-24); font-size: 1rem; font-weight: 600; color: rgba(251,246,236,.9); }
-.about-skills { list-style: none; margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: 10px; }
-.skill-tape {
-  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
-  background: rgba(251,246,236,.07); color: rgba(251,246,236,.75);
-  border: 1px solid rgba(251,246,236,.16);
-  padding: 8px 15px; border-radius: 4px;
-  transition: border-color .2s, color .2s, background .2s, transform .2s var(--ease-spring);
-}
-.skill-tape:nth-child(3n) { transform: rotate(-1.6deg); }
-.skill-tape:nth-child(3n+1) { transform: rotate(1.3deg); }
-.skill-tape:hover { border-color: var(--accent); color: var(--on-panel); background: rgba(221,90,44,.18); transform: translateY(-2px) rotate(0deg); }
-.about-right { position: relative; display: flex; justify-content: center; }
-.about-photo-card {
-  width: 100%; max-width: 340px;
-  background: var(--paper); padding: 14px 14px 34px;
-  border-radius: 6px; box-shadow: 0 30px 70px -20px rgba(0,0,0,.5);
-  transform: rotate(3deg);
-  transition: transform .4s var(--ease-spring);
-}
-.about-photo-card:hover { transform: rotate(0deg) translateY(-4px); }
-.about-photo-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px; }
-.about-photo-caption { margin-top: 12px; text-align: center; font-family: var(--font-hand); font-size: 1.3125rem; color: var(--ink-soft); }
-.about-photo-note {
-  position: absolute; top: -34px; right: 4px;
-  font-family: var(--font-hand); font-size: 1.25rem; color: rgba(251,246,236,.55);
-  transform: rotate(4deg);
-}
-/* ============================================================
-   CONTACT
-   ============================================================ */
-/* ============================================================
-   FOOTER
-   ============================================================ */
-/* ============================================================
-   KEYFRAMES
-   ============================================================ */
-@media (prefers-reduced-motion: reduce) {
-  .js .project-card:not(.visible) { opacity: 1; transform: none; }
-}
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width: 1023px) {
-  .projects-grid { grid-template-columns: 1fr; }
-  .project-card.featured { grid-column: auto; }
-  .about-inner { grid-template-columns: 1fr; gap: var(--sp-48); }
-  .about-right { order: -1; }
-  .hero-photo-note, .about-photo-note { display: none; }
-}
-@media (max-width: 767px) {
-  .hero-actions-note { display: none; }
-}
-@media (max-width: 479px) {
-  .hero-headline { letter-spacing: -.02em; }
-  .hero-actions { flex-direction: column; width: 100%; }
-}
-/* ============================================================
-   RESPONSIVE ADDITIONS
-   ============================================================ */
-@media (max-height: 700px) {
-  .hero-scroll-hint { display: none; }
-}
-@media (max-width: 479px) {
-  .card-body { padding: var(--sp-20); }
-  .section-header { margin-bottom: var(--sp-40); }
-}
-.img-missing img { opacity: 0; }
-.card-image.img-missing { background: repeating-linear-gradient(45deg, var(--paper-dim) 0 12px, var(--card) 12px 24px); }
-.card-image.img-missing::after { content: 'Image unavailable'; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-mono); font-size: .8125rem; color: var(--ink-soft); }
-/* ============================================================
-   ACCESSIBILITY WIDGET (bottom-right corner)
-   ============================================================ */
-/* ============================================================
-   ACCESSIBILITY MODES (html data attributes)
-   ============================================================ */
-html[data-a11y-contrast] .about-body, html[data-a11y-contrast] .skill-tape { color: #fff; }
-html[data-a11y-contrast] #about .eyebrow { color: #e8dcc0; }
-html[data-a11y-contrast] .skill-tape { border-color: #fff; }
-html[data-a11y-contrast] .project-card-inner, html[data-a11y-contrast] .card-tag { border-style: solid; border-width: 2px; }
-html[data-a11y-contrast] .card-arrow, html[data-a11y-contrast] .card-view-label { border-width: 2px; }
-html[data-a11y-calm] .project-card { opacity: 1 !important; transform: none !important; }
-html[data-a11y-calm] .hero-badge, html[data-a11y-calm] .hero-photo-inline, html[data-a11y-calm] .skill-tape, html[data-a11y-calm] .about-photo-card, html[data-a11y-calm] .project-card-inner { transform: none !important; }
-html[data-a11y-calm] .hero-badge, html[data-a11y-calm] .hero-sub, html[data-a11y-calm] .hero-headline, html[data-a11y-calm] .hero-actions, html[data-a11y-calm] .hero-scroll-hint { opacity: 1; }
-html[data-a11y-calm] .annotation, html[data-a11y-calm] .hero-photo-tape, html[data-a11y-calm] .card-pin, html[data-a11y-calm] .hero-scroll-hint { display: none; }
-html[data-a11y-calm] #hero { background-image: none; }
-html[data-a11y-links] a:not(.btn-primary):not(.btn-ghost):not(.nav-pill):not(.card-arrow):not(.nav-logo) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
-/* Graceful fallback while the profile photo is missing */
-.hero-photo-inline {position:relative}
-.hero-photo-inline.img-missing::after {content:'PJ';position:absolute;inset:6px 6px 14px;display:grid;place-items:center;background:var(--paper-dim);border-radius:2px;font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--ink)}
-.about-photo-card.img-missing .about-photo-img {opacity:1;background:var(--paper-dim);color:transparent}
-/* ============================================================
-   SMALL SCREENS (down to 320px)
-   ============================================================ */
-@media (max-width: 399px) {
-  .hero-sub { font-size: .96875rem; line-height: 1.65; }
-  .card-title { font-size: 1.1875rem; }
-  .card-body { padding: var(--sp-16) var(--sp-16) var(--sp-20); }
-  .about-photo-card { max-width: 100%; padding: 10px 10px 26px; }
-  .about-photo-caption { font-size: 1.125rem; }
-}
-/* Graceful fallback for the missing About photo (no broken-image icon) */
-.about-photo-card.img-missing { position: relative; }
-.about-photo-card.img-missing .about-photo-img { opacity: 0; }
-.about-photo-card.img-missing::before { content: 'PJ'; position: absolute; top: 14px; left: 14px; right: 14px; aspect-ratio: 4/5; display: grid; place-items: center; background: var(--paper-dim); border-radius: 2px; font-family: var(--font-display); font-weight: 700; font-size: 3rem; color: var(--ink); }
-/* ============================================================
-   TESTIMONIALS (carousel + modal) — from demo3.html, in the site's palette
-   ============================================================ */
-#testimonials {
-  position: relative; overflow: hidden;
-  background: linear-gradient(180deg, var(--accent-fill) 0%, #8A3012 100%);
-}
-#testimonials::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 55% 60% at 15% 15%, rgba(255,255,255,.10) 0%, transparent 60%),
-    radial-gradient(ellipse 45% 55% at 90% 85%, rgba(14,139,120,.22) 0%, transparent 60%);
-}
-#testimonials .container { position: relative; z-index: 1; }
-#testimonials .eyebrow { color: #fff; }
-#testimonials .section-title { color: #fff; }
-#testimonials .section-sub { color: rgba(255,255,255,.9); }
-.testimonial-carousel { position: relative; }
-.testimonial-track { position: relative; width: 100%; max-width: 1040px; height: 420px; margin: 0 auto; }
-.testimonial-card {
-  position: absolute; top: 0; left: 50%;
-  width: min(340px, 84vw);
-  padding: var(--sp-48) var(--sp-24) var(--sp-24);
-  background: var(--card);
-  border: 1.5px dashed var(--line-strong);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-pop);
-  text-align: center; cursor: pointer;
-  transition: transform .6s var(--ease-out), opacity .5s ease, filter .5s ease;
-  will-change: transform, opacity, filter;
-}
-.testimonial-card:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-.testimonial-quote-mark {
-  position: absolute; top: 12px; left: 22px;
-  font-family: var(--font-display); font-size: 46px; font-weight: 700; line-height: 1;
-  color: var(--accent-wash);
-}
-.testimonial-avatar {
-  position: relative;
-  width: 76px; height: 76px; margin: 0 auto var(--sp-16);
-  border-radius: 50%; border: 3px solid var(--card);
-  box-shadow: 0 4px 16px rgba(34,30,23,.22);
-  overflow: hidden; background: var(--paper-dim);
-}
-.testimonial-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.testimonial-avatar.img-missing img { opacity: 0; }
-.testimonial-avatar.img-missing::after {
-  content: attr(data-initials); position: absolute; inset: 0; display: grid; place-items: center;
-  font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--ink);
-}
-.testimonial-name {
-  font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em;
-  text-transform: uppercase; color: var(--accent-dark);
-}
-.testimonial-role { margin-top: 2px; font-family: var(--font-mono); font-size: .75rem; color: var(--ink-soft); }
-.testimonial-text {
-  margin-top: var(--sp-16); font-size: .875rem; line-height: 1.7; color: var(--ink-soft);
-  /* a long testimonial is cut to 6 lines on the card; the full text opens in the pop-up */
-  display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden;
-}
-.testimonial-card[data-slot="center"] { transform: translate(-50%, 0) scale(1); opacity: 1; filter: blur(0); z-index: 3; }
-.testimonial-card[data-slot="left"], .testimonial-card[data-slot="right"] { opacity: .5; filter: blur(2.5px); z-index: 1; pointer-events: none; }
-.testimonial-card[data-slot="left"] { transform: translate(calc(-50% - 300px), 0) scale(.86); }
-.testimonial-card[data-slot="right"] { transform: translate(calc(-50% + 300px), 0) scale(.86); }
-.carousel-nav {
-  position: absolute; top: 50%; z-index: 10; transform: translateY(-50%);
-  width: 48px; height: 48px; border-radius: 50%;
-  background: var(--card); border: none; display: grid; place-items: center; cursor: pointer;
-  font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--ink); line-height: 1;
-  box-shadow: 0 10px 28px rgba(34,30,23,.3);
-  transition: background-color .2s ease;
-}
-.carousel-nav-prev { left: var(--sp-8); }
-.carousel-nav-next { right: var(--sp-8); }
-.carousel-nav:hover { background: var(--accent-wash); }
-.carousel-nav:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.testimonial-dots { display: flex; align-items: center; justify-content: center; gap: var(--sp-4); margin-top: var(--sp-32); }
-.testimonial-dot {
-  /* 24px tap area around a small visible dot */
-  position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
-}
-.testimonial-dot::before {
-  content: ''; position: absolute; top: 50%; left: 50%; width: 9px; height: 9px; transform: translate(-50%, -50%);
-  border-radius: 100px; background: rgba(255,255,255,.45); transition: background-color .25s, width .25s;
-}
-.testimonial-dot.is-active::before { background: #fff; width: 26px; }
-.testimonial-dot:hover::before { background: rgba(255,255,255,.8); }
-.testimonial-dot:focus-visible { outline: 3px solid #fff; outline-offset: 0; border-radius: 8px; }
-@media (max-width: 1023px) {
-  .testimonial-track { height: 400px; }
-  .testimonial-card { width: min(300px, 78vw); }
-  .testimonial-card[data-slot="left"] { transform: translate(calc(-50% - 220px), 0) scale(.84); }
-  .testimonial-card[data-slot="right"] { transform: translate(calc(-50% + 220px), 0) scale(.84); }
-}
-@media (max-width: 767px) {
-  .testimonial-track { height: 390px; }
-  .testimonial-card { width: min(272px, 72vw); padding: var(--sp-40) var(--sp-20) var(--sp-20); }
-  .testimonial-card[data-slot="left"], .testimonial-card[data-slot="right"] { opacity: 0; filter: none; }
-  .testimonial-card[data-slot="left"] { transform: translate(calc(-50% - 100vw), 0) scale(1); }
-  .testimonial-card[data-slot="right"] { transform: translate(calc(-50% + 100vw), 0) scale(1); }
-  .carousel-nav { top: calc(100% + 18px); transform: none; width: 44px; height: 44px; font-size: 1.0625rem; }
-  .carousel-nav-prev { left: calc(50% - 98px); }
-  .carousel-nav-next { right: calc(50% - 98px); }
-  .testimonial-dots { margin-top: var(--sp-32); min-height: 44px; }
-  .testimonial-modal-panel { cursor: pointer; }
-}
-@media (max-width: 399px) {
-  .testimonial-card { width: min(272px, 76vw); }
-}
-.testimonial-modal {
-  position: fixed; inset: 0; z-index: 200;
-  display: flex; align-items: center; justify-content: center; padding: var(--sp-24);
-  background: rgba(34,30,23,.62);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  opacity: 0; visibility: hidden;
-  transition: opacity .3s ease, visibility 0s linear .3s;
-}
-.testimonial-modal.is-open { opacity: 1; visibility: visible; transition: opacity .3s ease, visibility 0s linear 0s; }
-.testimonial-modal-panel {
-  position: relative; width: min(520px, 100%); max-height: 84vh; max-height: 84dvh; overflow-y: auto;
-  background: var(--card); border: 1.5px dashed var(--line-strong); border-radius: var(--r-xl);
-  padding: var(--sp-48) var(--sp-32) var(--sp-32); text-align: center;
-  box-shadow: var(--shadow-pop);
-  transform: translateY(24px) scale(.96); transition: transform .35s var(--ease-out);
-}
-.testimonial-modal-panel:focus { outline: none; }
-.testimonial-modal.is-open .testimonial-modal-panel { transform: translateY(0) scale(1); }
-.testimonial-modal-close {
-  position: absolute; top: var(--sp-16); right: var(--sp-16);
-  width: 44px; height: 44px; border-radius: 50%;
-  border: 1.5px solid var(--line-strong); background: var(--card);
-  font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--ink); line-height: 1;
-  display: grid; place-items: center; cursor: pointer;
-  transition: border-color .2s, background-color .2s;
-}
-.testimonial-modal-close:hover { border-color: var(--accent-btn); background: var(--accent-wash); }
-.testimonial-modal-quote { display: block; font-family: var(--font-display); font-size: 56px; font-weight: 700; line-height: 1; color: var(--accent-wash); }
-.testimonial-modal-avatar {
-  width: 96px; height: 96px; margin: var(--sp-8) auto var(--sp-16);
-  border-radius: 50%; overflow: hidden; border: 3px solid var(--card);
-  box-shadow: 0 6px 20px rgba(34,30,23,.2); background: var(--paper-dim);
-}
-.testimonial-modal-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.testimonial-modal-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; text-transform: uppercase; color: var(--accent-dark); }
-.testimonial-modal-role { margin-top: 2px; font-family: var(--font-mono); font-size: .8125rem; color: var(--ink-soft); }
-.testimonial-modal-text { margin-top: var(--sp-20); font-size: .96875rem; line-height: 1.8; color: var(--ink-soft); text-align: left; }
-@media (max-width: 399px) {
-  .testimonial-modal { padding: var(--sp-16); }
-  .testimonial-modal-panel { padding: var(--sp-40) var(--sp-20) var(--sp-24); border-radius: var(--r-lg); }
-}
-/* ============================================================
-   PHOTO GALLERY (zigzag, hover / tap to focus)
-   ============================================================ */
-#gallery { background: var(--paper); }
-.gallery-strip { display: flex; align-items: center; justify-content: center; gap: 4px; padding: var(--sp-40) 0 var(--sp-24); }
-.gallery-item {
-  position: relative; flex: 1 1 200px; max-width: 220px; aspect-ratio: 3/4;
-  background: var(--card); border: 5px solid var(--card); border-radius: var(--r-sm);
-  overflow: hidden; box-shadow: var(--shadow-card); cursor: pointer;
-  transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), opacity .4s ease;
-  will-change: transform;
-}
-.gallery-item:nth-child(odd) { transform: translateY(-18px) rotate(-3deg); }
-.gallery-item:nth-child(even) { transform: translateY(18px) rotate(3deg); }
-.gallery-item img {
-  width: 100%; height: 100%; object-fit: cover;
-  filter: grayscale(1) contrast(1.02); transform: scale(1.02);
-  transition: filter .45s ease, transform .45s var(--ease-out);
-}
-.gallery-item.img-missing { background: repeating-linear-gradient(45deg, var(--paper-dim) 0 12px, var(--card) 12px 24px); }
-.gallery-item.img-missing img { opacity: 0; }
-.gallery-strip.has-active .gallery-item { opacity: .45; }
-.gallery-item.is-active {
-  opacity: 1 !important; z-index: 5;
-  transform: translateY(-10px) rotate(0deg) scale(1.12) !important;
-  box-shadow: var(--shadow-pop);
-}
-.gallery-item.is-active img { filter: grayscale(0) contrast(1.05); transform: scale(1.06); }
-.gallery-item:focus-visible { outline: 3px solid var(--accent-btn); outline-offset: 4px; z-index: 6; }
-.gallery-caption {
-  position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 12px;
-  background: linear-gradient(to top, rgba(34,30,23,.85) 0%, transparent 100%);
-  color: #fff; font-family: var(--font-display); font-size: .8125rem; font-weight: 700; text-align: center; line-height: 1.25;
-  opacity: 0; transform: translateY(6px);
-  transition: opacity .3s ease, transform .3s var(--ease-out); pointer-events: none;
-}
-.gallery-item.is-active .gallery-caption { opacity: 1; transform: translateY(0); }
-@media (max-width: 1023px) {
-  .gallery-strip { flex-wrap: wrap; row-gap: 28px; column-gap: 12px; }
-  .gallery-item { flex: 1 1 40%; max-width: 45%; }
-  .gallery-item:nth-child(odd) { transform: translateY(-8px) rotate(-3deg); }
-  .gallery-item:nth-child(even) { transform: translateY(8px) rotate(3deg); }
-}
-@media (max-width: 479px) {
-  .gallery-strip { padding-top: var(--sp-24); row-gap: 24px; column-gap: 10px; }
-  .gallery-item { flex: 1 1 42%; max-width: 46%; border-width: 4px; }
-  .gallery-caption { font-size: .75rem; padding: 18px 6px 8px; }
-}
-/* accessibility panel: calm layout / high contrast */
-html[data-a11y-calm] .gallery-item,
-html[data-a11y-calm] .gallery-item:nth-child(odd),
-html[data-a11y-calm] .gallery-item:nth-child(even) { transform: none !important; }
-html[data-a11y-calm] #testimonials::before { display: none; }
-html[data-a11y-contrast] #testimonials { background: #000; }
-html[data-a11y-contrast] .testimonial-card, html[data-a11y-contrast] .testimonial-modal-panel { border-style: solid; border-width: 2px; }
-/* ============================================================
-   THEME TOGGLE (sun / moon) — sits in the navbar, next to the menu button
-   ============================================================ */
-/* brief colour cross-fade while the theme flips (class is added and removed by js/site.js) */
-/* ============================================================
-   DARK THEME — html[data-theme="dark"]
-   Same warm paper palette, re-lit: darkest surface is the page, cards sit one
-   step lighter, text is warm off-white (never pure white), accents are lifted
-   and slightly desaturated so they hold 4.5:1+ on every surface.
-   Light/dark is chosen by prefers-color-scheme on first visit, then by the toggle.
-   ============================================================ */
-/* surfaces that are always "paper" (polaroids) stay light so photos keep their frame */
-html[data-theme="dark"] .about-photo-card { background: #EFE8DA; }
-html[data-theme="dark"] .about-photo-caption { color: #675F50; }
-html[data-theme="dark"] .about-photo-card.img-missing::before { background: #E4DAC4; color: #221E17; }
-/* texture and imagery */
-html[data-theme="dark"] .card-image img { filter: saturate(.94) brightness(.9); }
-html[data-theme="dark"] .testimonial-avatar img, html[data-theme="dark"] .testimonial-modal-avatar img { filter: brightness(.9); }
-html[data-theme="dark"] .gallery-item img { filter: grayscale(1) contrast(1.02) brightness(.92); }
-html[data-theme="dark"] .gallery-item.is-active img { filter: grayscale(0) contrast(1.05) brightness(.95); }
-html[data-theme="dark"] .testimonial-modal { background: rgba(0,0,0,.72); }
-html[data-theme="dark"] #about { border-top: 1px solid var(--line); }
-html[data-theme="dark"] #testimonials { background: linear-gradient(180deg, #8F3414 0%, #55200A 100%); }
-
-/* keyframes */
-@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(24px);} to { opacity: 1; transform: translateY(0);} }
-@keyframes fadeSlideDown { from { opacity: 0; transform: translateY(-14px) rotate(-2deg);} to { opacity: 1; transform: translateY(0) rotate(-2deg);} }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1);} 50% { opacity: .45; transform: scale(.75);} }
-@keyframes scrollDrop { 0% { transform: translateY(0); opacity: 1;} 100% { transform: translateY(76px); opacity: 0;} }
-
-/* ============================================================
-   2index ADDITIONS (on top of the index.html styles above)
-   ============================================================ */
-:root { --z-nav: 100; --z-fab: 120; --z-modal: 200; --header-h: 88px; }
-@media (max-width: 640px) { :root { --header-h: 72px; } }
-
-/* hero: the floating header now sits in the page flow (it is no longer a fixed bar over the hero),
-   so the old fixed-navbar top offset is replaced by the header height */
-#hero {
-  min-height: calc(100vh - var(--header-h) - 80px); min-height: calc(100svh - var(--header-h) - 80px);
-  padding-top: clamp(40px, 8vh, 72px);
-}
-
-/* testimonial pause button (WCAG 2.2.2) styled for the orange panel */
-.carousel-pause {
-  display: block; min-height: 44px; margin: var(--sp-16) auto 0; padding: 8px 20px;
-  border: 1.5px solid rgba(255,255,255,.7); border-radius: 100px;
-  background: rgba(255,255,255,.12); color: #fff;
-  font-family: var(--font-body); font-size: .8125rem; font-weight: 600; cursor: pointer;
-  transition: background-color .2s ease;
-}
-.carousel-pause:hover { background: rgba(255,255,255,.24); }
-.carousel-pause:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .carousel-pause { display: none; } }
-html[data-a11y-calm] .carousel-pause { display: none; }
-
-/* accessibility panel: grouped headings */
-.a11y-heading { margin: 14px 0 2px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
-.a11y-section + .a11y-section .a11y-heading { margin-top: 18px; }
-
-/* footer: back-to-top link + local clock (from autodesk.html) */
-.sf-clock { display: inline-flex; align-items: center; gap: 8px; margin-left: 16px; font-size: .875rem; color: rgba(251,246,236,.72); }
-.sf-dot { width: 8px; height: 8px; border-radius: 50%; background: #2E9E5B; }
-.sf-top { display: inline-grid; margin-right: 20px; font-weight: 600; color: rgba(251,246,236,.72); text-decoration: none; }
-.sf-top > span { grid-area: 1/1; transition: opacity .25s, transform .35s cubic-bezier(.22,1,.36,1); }
-.sf-b { opacity: 0; transform: translateY(8px); }
-.sf-top:hover .sf-a, .sf-top:focus-visible .sf-a { opacity: 0; transform: translateY(-8px); }
-.sf-top:hover .sf-b, .sf-top:focus-visible .sf-b { opacity: 1; transform: none; }
-.sf-top:hover, .sf-top:focus-visible { color: var(--on-panel, #fbf6ec); }
-@media (max-width: 479px) { .sf-clock { margin-left: 0; } .sf-top { margin-right: 12px; } }
-</style>
-<style id="motion-kit-css">
-/* =========================================================================
-   MOTION KIT (adapted from the Motion Kit GSAP library)
-   Only the components this site uses. Brand tokens, not the kit defaults.
-   Everything here is visible and usable before (or without) JavaScript.
-   ========================================================================= */
-:root {
-  --mk-accent: var(--accent, #DD5A2C);
-  --mk-hand: var(--font-hand, "Caveat"), "Segoe Print", cursive;
-}
-
-/* hand-annotate: hand-drawn underline, strike and circle in red pen */
-.mk-mark { position: relative; display: inline-block; white-space: nowrap; isolation: isolate; }
-.mk-mark svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-.mk-mark path { fill: none; stroke: var(--mk-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 480px) { .mk-mark { white-space: normal; } }
-
-/* text-roll: header links roll up to an accent copy on hover and focus */
-.mk-roll__mask { position: relative; display: inline-block; overflow: hidden; vertical-align: top; }
-.mk-roll__line { display: block; }
-.mk-roll__line + .mk-roll__line { position: absolute; left: 0; top: 100%; color: var(--mk-accent); }
-
-/* read-progress: thin reading bar along the top edge of case studies */
-.mk-read { position: fixed; left: 0; right: 0; top: 0; z-index: calc(var(--z-nav, 20) + 1); height: 3px; pointer-events: none; }
-.mk-read span { display: block; height: 100%; background: var(--mk-accent); transform: scaleX(0); transform-origin: left; }
-
-/* confetti: copy my email */
-.copy-mail { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 14px; }
-.copy-mail-btn { min-height: 44px; padding: 10px 0; border: 0; background: none; font: inherit; font-size: .9375rem; font-weight: 600; color: var(--ink); cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-underline-offset: .32em; }
-.copy-mail-btn:hover { text-decoration-style: solid; }
-.copy-mail-btn:focus-visible { outline: 2px solid var(--mk-accent); outline-offset: 3px; border-radius: 4px; }
-/* the confirmation is a chat bubble that pops out beside the link, like a message just sent */
-.copy-mail { width: fit-content; }
-.copy-mail-status {
-  position: absolute; left: calc(100% + 16px); top: 50%; z-index: 5;
-  display: flex; flex-direction: column; gap: 3px;
-  width: max-content; max-width: min(300px, calc(100vw - 48px));
-  padding: 10px 16px 9px;
-  background: var(--ink); color: var(--paper);
-  border-radius: 18px;
-  box-shadow: var(--shadow-pop);
-  font-family: var(--font-body); text-align: left;
-  transform-origin: 0 50%;
-  opacity: 0; visibility: hidden; transform: translateY(-50%) translateX(-10px) scale(.6);
-  transition: opacity .2s ease, transform .45s var(--ease-spring), visibility 0s linear .45s;
-  pointer-events: none;
-}
-.copy-mail-status::before { /* tail, pointing back at the link */
-  content: ''; position: absolute; left: -5px; top: 50%; width: 12px; height: 12px; margin-top: -6px;
-  background: inherit; border-radius: 3px; transform: rotate(45deg);
-}
-.copy-mail-status.is-on { opacity: 1; visibility: visible; transform: translateY(-50%) rotate(-2deg); transition-delay: 0s; }
-.copy-mail-status .bubble-main { position: relative; font-size: .9375rem; font-weight: 600; line-height: 1.3; }
-.copy-mail-status .bubble-sub { position: relative; display: flex; align-items: center; gap: 6px; font-size: .75rem; line-height: 1.3; opacity: .75; word-break: break-all; }
-.copy-mail-status .bubble-tick { flex: none; color: #3DBFA9; }
-html[data-theme="dark"] .copy-mail-status .bubble-tick { color: #0E8B78; }
-.copy-mail-status.is-error .bubble-sub { opacity: 1; font-size: .875rem; user-select: all; pointer-events: auto; }
-@media (max-width: 560px) { /* not enough room beside the link: drop it just below */
-  .copy-mail { margin-bottom: 30px; } /* room for the bubble above the buttons */
-  .copy-mail-status { left: -2px; top: calc(100% + 8px); transform-origin: 18px 0; transform: translateY(-6px) scale(.6); }
-  .copy-mail-status::before { left: 18px; top: -5px; margin-top: 0; }
-  .copy-mail-status.is-on { transform: rotate(-1.5deg); }
-}
-html[data-a11y-calm] .copy-mail-status, html[data-a11y-calm] .copy-mail-status.is-on { transform: translateY(-50%); }
-@media (prefers-reduced-motion: reduce) { .copy-mail-status, .copy-mail-status.is-on { transform: translateY(-50%); } }
-@media (max-width: 560px) {
-  html[data-a11y-calm] .copy-mail-status, html[data-a11y-calm] .copy-mail-status.is-on { transform: none; }
-}
-@media (max-width: 560px) and (prefers-reduced-motion: reduce) { .copy-mail-status, .copy-mail-status.is-on { transform: none; } }
-.mk-confetti__bit { position: fixed; left: 0; top: 0; z-index: 1001; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;600&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a href="#main" class="skip-link">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" data-progress aria-hidden="true"></div>
 
-<div id="grain" aria-hidden="true"></div>
-
-
-<!-- ── NAVBAR ── -->
 <header class="site-header">
-  <a class="brand" href="./" aria-label="Piyush home"><svg class="logo" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="currentColor"/><path d="M13.5 26V10h6a5 5 0 010 10h-6" fill="none" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Piyush</span></a>
-  <nav aria-label="Main navigation" data-mk="text-roll">
-    <a href="#work">Work</a>
-    <a href="about.html">About</a>
-    <a href="#contact">Contact</a>
+  <a class="logo" href="#top" aria-label="Piyush Jadhav, back to top">piyush<b>.</b>jadhav</a>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="#work">work</a><a href="#contact">contact</a>
   </nav>
-  <div class="header-actions">
-    <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-sky" aria-hidden="true"><span class="theme-sun"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></span><span class="theme-moon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></span></span></button>
-    <button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" title="Open navigation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button>
-  </div>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7 C 9 6, 15 8, 20 7"/><path class="l2" d="M4 12 C 9 13, 15 11, 20 12"/><path class="l3" d="M4 17 C 9 16, 15 18, 20 17"/></svg>
+  </button>
 </header>
 
-
 <main id="main" tabindex="-1">
-<!-- ── HERO ── -->
-<section id="hero" aria-label="Introduction">
-  <div class="hero-inner">
-
-    <div class="hero-badge">
-      <div class="hero-badge-dot"></div>
-      <span>open to work</span>
+  <section class="wrap hero" id="top" aria-labelledby="hi">
+    <div class="hero-copy">
+      <p class="anno hand" data-reveal>
+        <svg viewBox="0 0 46 40" aria-hidden="true" data-draw data-now data-delay="0.8"><path d="M42 4 C 30 8, 16 14, 9 32" fill="none" stroke="#2F5BEA" stroke-width="2.5" stroke-linecap="round"/><path d="M4 22 L9 33 L19 28" fill="none" stroke="#2F5BEA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        open to UX roles in the UK
+      </p>
+      <h1 class="h1" id="hi" data-reveal>Hi, I’m <span class="hl" data-hl data-now data-delay="0.7">Piyush.</span><br>I sketch before I ship.</h1>
+      <p class="lede" data-reveal>UX designer in Preston. Three and a half years of ed-tech design in Mumbai, then an MSc in User Experience Design at the University of Lancashire. This page is drawn the way I work: boxes, arrows, and notes in the margin.</p>
+      <div class="actions" data-reveal>
+        <a class="btn dark" href="#work">See the work ↓</a>
+        <a class="btn" href="#contact">Say hello</a>
+        <a class="btn" href="assets/Resume.pdf" target="_blank" rel="noopener">View CV ↗<span class="sr"> (PDF, opens in new tab)</span></a>
+      </div>
     </div>
+    <div class="portrait" data-reveal>
+      <span class="tape" aria-hidden="true"></span>
+      <div class="wf media cover"><img src="images/main-profile.jpeg" alt="Piyush Jadhav" loading="lazy" decoding="async"><span aria-hidden="true">your photo here</span></div>
+    </div>
+  </section>
 
-    <h1 class="hero-headline">
-      Hi,&nbsp;<span class="hero-photo-wrap">
-        <span class="hero-photo-tape" aria-hidden="true"></span>
-        <span class="hero-photo-inline">
-          <span class="logo-stack">
-            <img class="logo-backdrop" src="images/logo-backdrop.svg" alt="">
-            <img src="images/logo-vector.svg" alt="">
-          </span>
-        </span>
-        <span class="hero-photo-note annotation" aria-hidden="true">that's me!</span>
-      </span>&nbsp;I'm Piyush!
-    </h1>
+  <section class="wrap sec" id="work" aria-labelledby="work-h">
+    <div class="title-row"><h2 class="h2" id="work-h" data-split>Four projects, drawn out</h2><span class="hand">each one says how far it got</span></div>
+    <div class="filters" role="group" aria-label="Filter projects" data-filter-group="#projects" data-filter-live="#projects-live">
+      <button type="button" data-filter="all" aria-pressed="true">all</button>
+      <button type="button" data-filter="research" aria-pressed="false">research</button>
+      <button type="button" data-filter="product" aria-pressed="false">product</button>
+      <button type="button" data-filter="service" aria-pressed="false">service design</button>
+      <button type="button" data-filter="industry" aria-pressed="false">industry projects</button>
+    </div>
+    <p class="sr" id="projects-live" aria-live="polite"></p>
+    <div class="projects" id="projects">
+      <article class="project sk paper" data-tags="product research" data-reveal>
+        <div class="wf media cover"><img src="images/case-studies/culinarr/culinarr-card.webp" alt="" loading="lazy" decoding="async"><span aria-hidden="true">Culinarr screens</span></div>
+        <p class="mono">MOBILE WEB · SOLO · 5 WEEKS</p>
+        <h3 class="h3">Culinarr</h3>
+        <p class="desc">Group ordering at food halls, where everyone pays for exactly what they ordered.</p>
+        <p class="turn">thought: paying hurts. found: ordering hurts.</p>
+        <p class="status">✓ Tested with 5 · SUS 79.5</p>
+        <div class="project-foot"><a href="case-studies/culinarr.html">Read the case study<span class="sr">: Culinarr</span> →</a></div>
+      </article>
+      <article class="project sk2 paper" data-tags="research" data-reveal>
+        <div class="wf media cover"><img src="images/case-studies/dark-patterns/dp_bg.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">₹1 add-on screen</span></div>
+        <p class="mono">USER RESEARCH · SOLO · UK AND INDIA</p>
+        <h3 class="h3">Dark Patterns at Checkout</h3>
+        <p class="desc">Six people, real checkout screens, thinking out loud about the tricks they met.</p>
+        <p class="turn">thought: spot it, resist it. found: seeing it didn’t stop it.</p>
+        <p class="status">○ Exploratory · 6 people</p>
+        <div class="project-foot"><a href="case-studies/dp-casestudy.html">Read the case study<span class="sr">: Dark Patterns at Checkout</span> →</a></div>
+      </article>
+      <article class="project sk2 paper" data-tags="research service industry" data-reveal>
+        <div class="wf media cover"><img src="images/case-studies/dwp/dwp_bg.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">touchpoint map</span></div>
+        <p class="mono">SERVICE DESIGN · TEAM OF 4 · DWP</p>
+        <h3 class="h3">DWP Bereavement Redesign</h3>
+        <p class="desc">A service that reaches bereaved people first, instead of waiting to be found.</p>
+        <p class="turn">couldn’t interview people in grief → read 636 posts</p>
+        <p class="status">○ Not yet tested with bereaved people</p>
+        <div class="project-foot"><a href="case-studies/dwp.html">Read the case study<span class="sr">: DWP Bereavement Redesign</span> →</a></div>
+      </article>
+      <article class="project sk paper" data-tags="product industry research" data-reveal>
+        <div class="wf media cover"><img src="images/case-studies/autodesk/ad_bg.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">clash timeline</span></div>
+        <p class="mono">ENTERPRISE UX · TEAM LEAD · 6 WEEKS</p>
+        <h3 class="h3">Autodesk ACC</h3>
+        <p class="desc">Tracing a clash in a building model back to the change that caused it.</p>
+        <p class="turn">25,000 comments → 1 problem</p>
+        <p class="status">○ Expert review, no end users yet</p>
+        <div class="project-foot"><a href="case-studies/autodesk.html">Read the case study<span class="sr">: Autodesk ACC</span> →</a></div>
+      </article>
+    </div>
+    <div class="swipe-bar"><span class="mono" data-pos aria-live="polite">1 of 4</span><div class="btns"><button type="button" data-prev aria-label="Previous project">←</button><button type="button" data-next aria-label="Next project">→</button></div></div>
+  </section>
 
-    <p class="hero-sub" data-mk="hand-annotate" data-delay="0.9">
-      A <span class="mk-mark" data-mark="underline">UI/UX and Product Designer</span> who spent a decade understanding people before designing for them — now crafting intuitive, human-centered tools that meet users where they are.
+  <section class="wrap sec skills" id="skills" aria-labelledby="skills-h">
+    <div class="skills-intro">
+      <h2 class="h2" id="skills-h" data-split>What I’m good at</h2>
+      <p class="lede">I do the research myself, then design from it. Each skill points at the projects where you can check it.</p>
+      <p class="hand" style="font-size:1.2rem;margin:0" data-reveal>no “expert in everything” here, promise</p>
+      <div class="tools" data-reveal><span class="mono">TOOLS</span><span class="chip">Figma</span><span class="chip">FigJam</span><span class="chip">paper, lots of paper</span></div>
+    </div>
+    <div class="skill-list">
+      <details class="skill" open data-reveal>
+        <summary><h3>User research</h3><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+        <div class="skill-body"><p>Interviews, think-aloud sessions, surveys, reflexive thematic analysis, usability testing with SUS.</p>
+          <div class="chips"><span class="mono">seen in</span><a class="chip" href="#work" data-filter-link="research">Culinarr · Dark Patterns · DWP ↑</a></div></div>
+      </details>
+      <details class="skill" open data-reveal>
+        <summary><h3>Product and UI design</h3><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+        <div class="skill-body"><p>User flows, information architecture, wireframes and prototypes in Figma, small design systems, visual design.</p>
+          <div class="chips"><span class="mono">seen in</span><a class="chip" href="#work" data-filter-link="product">Culinarr · Autodesk ACC ↑</a></div></div>
+      </details>
+      <details class="skill" open data-reveal>
+        <summary><h3>Accessibility</h3><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+        <div class="skill-body"><p>Keyboard and screen-reader audits with NVDA and WAVE at Zeus Learning, and WCAG colour-contrast checks on my own designs.</p>
+          <div class="chips"><span class="mono">see also</span><a class="chip" href="#toolkit">things I know ↓</a></div></div>
+      </details>
+      <details class="skill" open data-reveal>
+        <summary><h3>Service design</h3><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+        <div class="skill-body"><p>Touchpoint and journey mapping across organisations, and designing for moments when people are under stress.</p>
+          <div class="chips"><span class="mono">seen in</span><a class="chip" href="#work" data-filter-link="service">DWP ↑</a></div></div>
+      </details>
+      <details class="skill" open data-reveal>
+        <summary><h3>Leading a team</h3><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+        <div class="skill-body"><p>Led a team of four through a six-week sprint with simple Scrum, and pulled our work into one story for stakeholders.</p>
+          <div class="chips"><span class="mono">seen in</span><a class="chip" href="#work" data-filter-link="industry">Autodesk ACC ↑</a></div></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="story" aria-labelledby="story-h">
+    <div class="title-row"><h2 class="h2" id="story-h" data-split>How I got here</h2><span class="hand">a user flow, but it’s me</span></div>
+    <div class="flow">
+      <span class="flow-line" aria-hidden="true"></span>
+      <div class="step sk paper" data-reveal><p class="mono">START · MUMBAI</p><b>BE in Computer Engineering</b><p>University of Mumbai.</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 56 30" data-draw><path d="M3 16 C 18 10, 34 20, 48 14" fill="none" stroke="#161616" stroke-width="2.5" stroke-linecap="round"/><path d="M40 6 L50 14 L41 22" fill="none" stroke="#161616" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="step sk yellow" data-reveal><p class="mono" style="color:#161616">3.5 YEARS · ZEUS LEARNING</p><b>Ed-tech for McGraw Hill ALEKS and Learning Express</b><p style="color:#161616">Visual design, LMS UI, accessibility audits with NVDA and WAVE.</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 56 30" data-draw><path d="M3 14 C 18 20, 34 10, 48 16" fill="none" stroke="#161616" stroke-width="2.5" stroke-linecap="round"/><path d="M40 8 L50 16 L41 23" fill="none" stroke="#161616" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="step sk paper" data-reveal><p class="mono">PRESTON</p><b>MSc in User Experience Design</b><p>University of Lancashire. Now I run the research myself.</p></div>
+    </div>
+    <p class="branch hand" data-reveal>
+      <svg viewBox="0 0 40 56" aria-hidden="true" data-draw><path d="M20 3 C 15 20, 25 34, 19 48" fill="none" stroke="#161616" stroke-width="2.5" stroke-linecap="round"/><path d="M11 40 L19 50 L28 41" fill="none" stroke="#161616" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      next stop: a UX team in the UK
     </p>
+  </section>
 
-    <div class="hero-actions" data-mk="magnetic">
-      <a href="#work" class="btn-primary">
-        View my work
-        <svg class="icn" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a href="#contact" class="btn-ghost">Get in touch</a>
-      <span class="hero-actions-note annotation" aria-hidden="true">start here ↴</span>
+  <section class="wrap sec emboss" id="toolkit" aria-labelledby="toolkit-h">
+    <div class="title-row"><h2 class="h2" id="toolkit-h" data-split>Things I know</h2><span class="hand">grab one, throw it about</span></div>
+    <p class="lede" style="margin-top:10px">The skills and tools I actually use, sorted by colour.</p>
+    <div class="legend" aria-hidden="true"><span><i style="background:#E8EEFF"></i>research</span><span><i style="background:#FFF1B8"></i>design</span><span><i style="background:#D6F1E4"></i>accessibility</span><span><i style="background:#FCE1D9"></i>ways of working</span><span><i style="background:#fff"></i>tools</span></div>
+
+    <ul class="board" data-skills-board aria-label="Skills and tools" style="list-style:none;padding:0">
+      <li class="pill big" data-g="tools">Figma</li>
+      <li class="pill big" data-g="research">Usability testing</li>
+      <li class="pill big" data-g="design">Prototyping</li>
+      <li class="pill big" data-g="a11y">Accessibility audits</li>
+      <li class="pill" data-g="research">User interviews</li>
+      <li class="pill" data-g="research">Think-aloud testing</li>
+      <li class="pill" data-g="research">Surveys</li>
+      <li class="pill" data-g="research">Reflexive thematic analysis</li>
+      <li class="pill" data-g="research">SUS scoring</li>
+      <li class="pill" data-g="research">Competitive analysis</li>
+      <li class="pill" data-g="research">Heuristic evaluation</li>
+      <li class="pill" data-g="research">Affinity mapping</li>
+      <li class="pill" data-g="research">Journey mapping</li>
+      <li class="pill" data-g="design">User flows</li>
+      <li class="pill" data-g="design">Information architecture</li>
+      <li class="pill" data-g="design">Wireframing</li>
+      <li class="pill" data-g="design">Design systems</li>
+      <li class="pill" data-g="design">Visual design</li>
+      <li class="pill" data-g="design">Print design</li>
+      <li class="pill" data-g="design">Data visualisation</li>
+      <li class="pill" data-g="a11y">NVDA screen reader</li>
+      <li class="pill" data-g="a11y">WAVE</li>
+      <li class="pill" data-g="a11y">Keyboard testing</li>
+      <li class="pill" data-g="a11y">WCAG contrast</li>
+      <li class="pill" data-g="team">Agile Scrum</li>
+      <li class="pill" data-g="team">Leading a small team</li>
+      <li class="pill" data-g="team">Stakeholder presentations</li>
+      <li class="pill" data-g="team">Double Diamond</li>
+      <li class="pill" data-g="tools">FigJam</li>
+      <li class="pill" data-g="tools">HTML &amp; CSS basics</li>
+      <li class="pill" data-g="tools">DSLR photography</li>
+    </ul>
+
+    <div class="marquee-rows">
+      <ul class="m-row" aria-label="Research skills" style="list-style:none;margin:0">
+        <li class="pill big" data-g="research">Usability testing</li><li class="pill" data-g="research">User interviews</li><li class="pill" data-g="research">Think-aloud testing</li><li class="pill" data-g="research">Surveys</li><li class="pill" data-g="research">Reflexive thematic analysis</li><li class="pill" data-g="research">SUS scoring</li><li class="pill" data-g="research">Competitive analysis</li><li class="pill" data-g="research">Heuristic evaluation</li><li class="pill" data-g="research">Affinity mapping</li><li class="pill" data-g="research">Journey mapping</li>
+      </ul>
+      <ul class="m-row" aria-label="Design and accessibility skills" style="list-style:none;margin:0">
+        <li class="pill big" data-g="design">Prototyping</li><li class="pill" data-g="design">User flows</li><li class="pill" data-g="design">Information architecture</li><li class="pill" data-g="design">Wireframing</li><li class="pill" data-g="design">Design systems</li><li class="pill" data-g="design">Visual design</li><li class="pill" data-g="design">Print design</li><li class="pill" data-g="design">Data visualisation</li><li class="pill big" data-g="a11y">Accessibility audits</li><li class="pill" data-g="a11y">NVDA screen reader</li><li class="pill" data-g="a11y">WAVE</li><li class="pill" data-g="a11y">Keyboard testing</li><li class="pill" data-g="a11y">WCAG contrast</li>
+      </ul>
+      <ul class="m-row" aria-label="Ways of working and tools" style="list-style:none;margin:0">
+        <li class="pill big" data-g="tools">Figma</li><li class="pill" data-g="tools">FigJam</li><li class="pill" data-g="team">Agile Scrum</li><li class="pill" data-g="team">Leading a small team</li><li class="pill" data-g="team">Stakeholder presentations</li><li class="pill" data-g="team">Double Diamond</li><li class="pill" data-g="tools">HTML &amp; CSS basics</li><li class="pill" data-g="tools">DSLR photography</li>
+      </ul>
     </div>
 
-    <div class="hero-scroll-hint" aria-hidden="true">
-      <span>scroll</span>
-      <div class="scroll-line"></div>
+    <div class="board-bar">
+      <span class="mono">31 things, no star ratings</span>
+      <div class="btns"><button type="button" class="btn sm" data-shuffle-skills hidden>Shuffle</button><button type="button" class="btn sm" data-pause-skills aria-pressed="false" hidden>Pause movement</button></div>
     </div>
+  </section>
 
-  </div>
-</section>
-
-<!-- ── WORK / PROJECTS ── -->
-<section id="work" aria-labelledby="work-title">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">selected work</span>
-      <h2 class="section-title" id="work-title" data-mk="split-lines">Featured Case Studies</h2>
-      <p class="section-sub">Real problems, real solutions — each project driven by research and refined by iteration.</p>
-    </div>
-
-    <div class="projects-grid">
-
-      <!-- ─ CARD 1 — FEATURED (Culinarr) ─ -->
-      <article class="project-card featured" aria-label="Culinarr case study">
-        <span class="card-pin" aria-hidden="true"></span>
-        <div class="project-card-inner">
-          <div class="card-image">
-            <img loading="lazy" decoding="async" src="images/case-studies/culinarr/01home.avif" width="1200" height="900" alt="Culinarr home screen">
-            <div class="card-overlay"></div>
-            <span class="card-view-label">View case study</span>
-          </div>
-          <div class="card-body">
-            <div class="card-type">Mobile Application</div>
-            <h3 class="card-title">Culinarr — Designing a Shared Dining Experience for Groups</h3>
-            <p class="card-desc">A QR-based ordering system for inclusive group dining.</p>
-            <ul class="card-tags" role="list">
-              <li class="card-tag">Product Design</li>
-              <li class="card-tag">Mobile</li>
-              <li class="card-tag">Hospitality</li>
-              <li class="card-tag">Academic</li>
-            </ul>
-            <a href="case-studies/culinarr.html" class="card-arrow">
-              Read case study<span class="sr-only">: Culinarr</span>
-              <svg class="icn" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ─ CARD 2 — DWP ─ -->
-      <article class="project-card" aria-label="DWP Bereavement Service Design case study">
-        <span class="card-pin" aria-hidden="true"></span>
-        <div class="project-card-inner">
-          <div class="card-image">
-            <img loading="lazy" decoding="async" src="images/case-studies/dwp/dwp_bg.avif" width="1200" height="900" alt="DWP bereavement service">
-            <div class="card-overlay"></div>
-            <span class="card-view-label">View case study</span>
-          </div>
-          <div class="card-body">
-            <div class="card-type">Service Design</div>
-            <h3 class="card-title">Improving Bereavement Services in the UK</h3>
-            <p class="card-desc">Simplifying entitlement discovery for the newly bereaved.</p>
-            <ul class="card-tags" role="list">
-              <li class="card-tag">Service Design</li>
-              <li class="card-tag">Public Sector</li>
-              <li class="card-tag">Industry Project</li>
-            </ul>
-            <a href="case-studies/dwp.html" class="card-arrow">
-              Read case study<span class="sr-only">: Improving Bereavement Services</span>
-              <svg class="icn" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ─ CARD 3 — Autodesk ─ -->
-      <article class="project-card" aria-label="Autodesk ACC UX Design case study">
-        <span class="card-pin" aria-hidden="true"></span>
-        <div class="project-card-inner">
-          <div class="card-image">
-            <img loading="lazy" decoding="async" src="images/case-studies/autodesk/ad_bg.avif" width="1200" height="900" alt="Autodesk ACC interface">
-            <div class="card-overlay"></div>
-            <span class="card-view-label">View case study</span>
-          </div>
-          <div class="card-body">
-            <div class="card-type">UX Design</div>
-            <h3 class="card-title">Autodesk ACC — Streamlining Construction Workflows</h3>
-            <p class="card-desc">Streamlining construction workflows for field and office teams.</p>
-            <ul class="card-tags" role="list">
-              <li class="card-tag">Enterprise UX</li>
-              <li class="card-tag">B2B</li>
-              <li class="card-tag">Industry Project</li>
-            </ul>
-            <a href="case-studies/autodesk.html" class="card-arrow">
-              Read case study<span class="sr-only">: Autodesk ACC</span>
-              <svg class="icn" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── ABOUT ── -->
-<section id="about" aria-labelledby="about-title">
-  <div class="container">
-    <div class="about-inner">
-      <div class="about-left reveal">
-        <span class="eyebrow">about me</span>
-        <h2 class="about-title" id="about-title">Designer by craft.<br><span class="hand">Learner by habit.</span></h2>
-        <div class="about-body">
-          <p>Fueled by a passion for continuous learning and great food, I love spending my late nights diving into UI/UX concepts to craft better digital experiences — or binge-watch my favourite anime.</p>
-          </div>
-        <h3 class="about-skills-label">Skillset</h3>
-        <ul class="about-skills" role="list">
-          <li class="skill-tape">Product Design</li>
-          <li class="skill-tape">UX Research</li>
-          <li class="skill-tape">Prototyping</li>
-          <li class="skill-tape">Design Systems</li>
-          <li class="skill-tape">Figma</li>
-          <li class="skill-tape">User Testing</li>
-          <li class="skill-tape">Accessibility</li>
-          <li class="skill-tape">Visual Design</li>
-        </ul>
+  <section class="wrap sec" aria-labelledby="said-h">
+    <div class="title-row"><h2 class="h2" id="said-h" data-split>Said about me</h2><span class="hand">by people who sat next to me</span></div>
+    <div class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="Testimonials">
+      <div class="c-stage">
+        <figure class="q-card" data-name="Scott Brothers" role="group" aria-roledescription="slide" aria-label="1 of 3"><blockquote>“I was impressed by his diligence and thoughtfulness as a visual designer. Piyush absorbed feedback, provided his own ideas, and was always highly collaborative with his design teammates. In meetings he was candid in a positive way and asked questions if requirements were not clear.”</blockquote><div class="who"><span class="av" aria-hidden="true">SB</span><figcaption><b>Scott Brothers</b>My Design Manager on ALEKS Adventure</figcaption></div></figure>
+        <figure class="q-card" data-name="Kedar Ambatkar" role="group" aria-roledescription="slide" aria-label="2 of 3"><blockquote>“He consistently demonstrated creativity, punctuality, and a deep sense of commitment to his work. His strong skills in UI design and data visualization stood out in every project we collaborated on.”</blockquote><div class="who"><span class="av" aria-hidden="true" style="background:#E8EEFF">KA</span><figcaption><b>Kedar Ambatkar</b>Design Lead, Zeus Learning</figcaption></div></figure>
+        <figure class="q-card" data-name="Vinicia Dsouza" role="group" aria-roledescription="slide" aria-label="3 of 3"><blockquote>“His designs were not only innovative but also grounded in user needs and project goals. Piyush was especially dependable during high-pressure situations. He stayed calm, focused, and handled challenges with confidence and clarity.”</blockquote><div class="who"><span class="av" aria-hidden="true" style="background:#FCE1D9">VD</span><figcaption><b>Vinicia Dsouza</b>Senior UI Designer, Zeus Learning</figcaption></div></figure>
       </div>
-      <div class="about-right reveal" style="transition-delay:.15s">
-        <span class="about-photo-note annotation" aria-hidden="true">off duty</span>
-        <div class="about-photo-card">
-          <img src="images/main-profile.jpeg" alt="Piyush Jadhav" class="about-photo-img">
-          <!--<div class="about-photo-caption">Piyush, probably mid-sentence about a font pairing</div>-->
-        </div>
+      <div class="c-controls">
+        <button type="button" data-prev aria-label="Previous quote">←</button>
+        <ul class="c-dots"><li><button type="button" data-goto="0" aria-label="Quote 1, Scott Brothers"></button></li><li><button type="button" data-goto="1" aria-label="Quote 2, Kedar Ambatkar"></button></li><li><button type="button" data-goto="2" aria-label="Quote 3, Vinicia Dsouza"></button></li></ul>
+        <button type="button" data-next aria-label="Next quote">→</button>
+      </div>
+      <p class="sr" aria-live="polite" data-carousel-live></p>
+    </div>
+  </section>
+
+  <section class="wrap sec emboss" id="off-the-clock" aria-labelledby="off-h">
+    <div class="title-row"><h2 class="h2" id="off-h">Off the clock</h2><span class="hand">it’s my table, but feel free to move things</span></div>
+    <div class="table" data-table>
+      <figure class="polaroid"><div class="ph wf media"><img src="images/polaroid-cooking.webp" alt="A plate of chicken biryani held up in front of a laptop." loading="lazy" decoding="async" draggable="false" width="720" height="960"><span aria-hidden="true">cooking</span></div><figcaption>cooking, a lot</figcaption>
+        <svg class="doodle" viewBox="0 0 60 50" style="right:14px;top:-42px;width:60px;height:50px" aria-hidden="true"><path d="M14 46 C 6 36, 22 30, 14 18 C 8 10, 18 6, 16 2" fill="none" stroke="#2F5BEA" stroke-width="2.4" stroke-linecap="round"/><path d="M32 46 C 24 36, 40 30, 32 18 C 26 10, 36 6, 34 2" fill="none" stroke="#2F5BEA" stroke-width="2.4" stroke-linecap="round"/></svg></figure>
+      <figure class="polaroid"><div class="ph wf media"><img src="images/polaroid-preston.webp" alt="A large street mural in Preston of a woman with kingfishers, bikes parked in front." loading="lazy" decoding="async" draggable="false" width="720" height="960"><span aria-hidden="true">mural</span></div><figcaption>Preston streets</figcaption></figure>
+      <figure class="polaroid"><div class="ph wf media"><img src="images/polaroid-walks.webp" alt="A sunny park path lined with trees, my trainers just in shot." loading="lazy" decoding="async" draggable="false" width="720" height="960"><span aria-hidden="true">park</span></div><figcaption>DSLR walks</figcaption>
+        <svg class="doodle" viewBox="0 0 70 40" style="right:-34px;top:-26px;width:70px;height:40px" aria-hidden="true"><path d="M6 30 L18 18" fill="none" stroke="#2F5BEA" stroke-width="2.4" stroke-linecap="round"/><path d="M24 34 L30 14" fill="none" stroke="#2F5BEA" stroke-width="2.4" stroke-linecap="round"/><path d="M40 34 L58 22" fill="none" stroke="#2F5BEA" stroke-width="2.4" stroke-linecap="round"/></svg></figure>
+      <figure class="polaroid"><div class="ph wf media"><img src="images/polaroid-msc.webp" alt="My laptop with stickers on a lecture-room desk, slides on the screen behind." loading="lazy" decoding="async" draggable="false" width="720" height="960"><span aria-hidden="true">lecture room</span></div><figcaption>MSc days</figcaption>
+        <svg class="doodle" viewBox="0 0 44 44" style="left:-20px;top:-20px;width:44px;height:44px" aria-hidden="true"><path d="M22 2 C 23 16, 28 21, 42 22 C 28 23, 23 28, 22 42 C 21 28, 16 23, 2 22 C 16 21, 21 16, 22 2" fill="none" stroke="#2F5BEA" stroke-width="2.2" stroke-linejoin="round"/></svg></figure>
+      <figure class="polaroid memo"><p>currently cooking:<br>biryani<br>currently:<br>looking for UX roles</p></figure>
+    </div>
+    <div class="table-bar"><button type="button" class="btn sm" data-shuffle hidden>Shuffle the table</button></div>
+  </section>
+
+  <section class="wrap sec" id="contact" aria-labelledby="contact-h">
+    <div class="contact contact-c sk paper">
+      <div class="pc-message">
+        <p class="mono">GREETINGS FROM PRESTON</p>
+        <h2 class="h1" id="contact-h" data-split>Let’s sketch something together.</h2>
+        <p class="sub">I’m looking for UX designer roles in the UK.</p>
+      </div>
+      <div class="pc-address">
+        <span class="pc-stamp" aria-hidden="true"><b>UX</b><small>1st class</small></span>
+        <p class="mono">SEND TO</p>
+        <p class="mail">work.piyushjadhav@outlook.com<svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true" data-draw data-dur="1.3"><path d="M210 7 C 330 2, 396 30, 392 54 C 388 84, 280 96, 190 94 C 80 92, 6 78, 8 48 C 10 18, 110 4, 240 12" fill="none" stroke="#2F5BEA" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></p>
+        <p class="pc-line" aria-hidden="true"></p>
+        <p class="pc-line" aria-hidden="true"></p>
+        <div class="copy-row"><a class="btn" href="mailto:work.piyushjadhav@outlook.com" style="background:#FFE45C">Email me</a><button class="btn" type="button" data-copy="work.piyushjadhav@outlook.com">Copy address</button><a class="btn" href="https://www.linkedin.com/in/piyushjadhavdesign/">LinkedIn</a><output data-copy-status aria-live="polite"></output></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ── TESTIMONIALS ── -->
-<section id="testimonials" aria-labelledby="testimonials-title">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">Kind Words</span>
-      <h2 class="section-title" id="testimonials-title" data-mk="split-lines">What People Say</h2>
-      <p class="section-sub">A few notes from people I&rsquo;ve worked alongside.</p>
-    </div>
-
-    <div class="testimonial-carousel" id="testimonial-carousel">
-      <button class="carousel-nav carousel-nav-prev" id="testimonial-prev" aria-label="Previous testimonial" type="button">&larr;</button>
-      <div class="testimonial-track" id="testimonial-track"></div>
-      <button class="carousel-nav carousel-nav-next" id="testimonial-next" aria-label="Next testimonial" type="button">&rarr;</button>
-    </div>
-
-    <div class="testimonial-dots" id="testimonial-dots" role="group" aria-label="Select testimonial"></div>
-    <button type="button" class="carousel-pause" id="testimonial-pause">Pause slideshow</button>
-  </div>
-</section>
-
-<!-- ── PHOTO GALLERY (zigzag, hover-to-focus) ── -->
-<section id="gallery" aria-labelledby="gallery-title">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="eyebrow">About Me</span>
-      <h2 class="section-title" id="gallery-title" data-mk="split-lines">A Few Frames of My World</h2>
-      <p class="section-sub">Hover or tap a frame to bring it into focus.</p>
-    </div>
-
-    <div class="gallery-strip" id="gallery-strip">
-      <div class="gallery-item"><img src="images/IMG_8523.jpeg" alt="Snapshot 1" loading="lazy"><span class="gallery-caption">When I have no work</span></div>
-      <div class="gallery-item"><img src="images/frame2.jpg" alt="Snapshot 2" loading="lazy"><span class="gallery-caption">I love to cook!</span></div>
-      <div class="gallery-item"><img src="images/frame3.jpg" alt="Snapshot 3" loading="lazy"><span class="gallery-caption">Focused while working</span></div>
-      <div class="gallery-item"><img src="images/frame4.jpg" alt="Snapshot 4" loading="lazy"><span class="gallery-caption">You'll find me here</span></div>
-      <div class="gallery-item"><img src="images/frame5.jpg" alt="Snapshot 5" loading="lazy"><span class="gallery-caption">or find me watching anime</span></div>
-      <div class="gallery-item"><img src="images/frame6.jpg" alt="Snapshot 6" loading="lazy"><span class="gallery-caption">Streets of Preston</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ── CONTACT ── -->
-<section id="contact" aria-labelledby="contact-title">
-  <div class="container">
-    <div class="contact-card reveal">
-      <div class="contact-left">
-        <span class="eyebrow">let's connect</span>
-        <h2 class="section-title" id="contact-title" data-mk="split-lines">Got a project in mind?</h2>
-        <p class="contact-sub">Whether it's a full product build or just a conversation — I'm always happy to chat design.</p>
-        <div class="copy-mail" data-mk="confetti"><button type="button" class="copy-mail-btn" data-copy="work.piyushjadhav@gmail.com">or copy my email</button><span class="copy-mail-status" role="status" aria-live="polite"></span></div>
-      </div>
-      <div class="contact-actions" data-mk="magnetic">
-        <a href="mailto:work.piyushjadhav@gmail.com" class="btn-primary">
-          Say hello
-          <svg class="icn" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="assets/Resume.pdf" class="btn-ghost" target="_blank" rel="noopener">View resume<span class="sr-only"> (opens in new tab)</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
 
-<!-- ── FOOTER ── -->
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <span class="footer-left">© 2026 Piyush Jadhav. Designed &amp; built with ♥</span><span class="sf-clock" aria-live="off"><i class="sf-dot" aria-hidden="true"></i><span class="sf-clock-t"></span></span>
-      <div class="footer-links"><a class="sf-top" href="#top" aria-label="Back to top"><span class="sf-a">Back to top ↑</span><span class="sf-b" aria-hidden="true">Up we go ↑</span></a>
-        <a href="https://www.linkedin.com/in/piyushjadhavdesign/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
-      </div>
-    </div>
+<footer class="wrap site-foot">
+  <div class="sf-row">
+    <a class="sf-logo" href="index.html" aria-label="Piyush Jadhav, home">piyush<b>.</b>jadhav</a>
+    <span class="clock"><i aria-hidden="true"></i><span data-clock>Preston, UK</span></span>
+    <a class="to-top sf-top" href="#top" data-to-top aria-label="Back to top"><span class="a">Back to top ↑</span><span class="b" aria-hidden="true">Up we go ↑</span></a>
   </div>
+  <p class="sf-credit">© 2026 Piyush Jadhav</p>
 </footer>
+<div class="page-end" aria-hidden="true"></div>
 
-<!-- Testimonial modal — one reusable dialog, filled in per-card by JS -->
-<div class="testimonial-modal" id="testimonial-modal" role="dialog" aria-modal="true" aria-labelledby="testimonial-modal-name" aria-hidden="true">
-  <div class="testimonial-modal-panel" id="testimonial-modal-panel" tabindex="-1">
-    <button class="testimonial-modal-close" id="testimonial-modal-close" aria-label="Close testimonial" type="button">&times;</button>
-    <span class="testimonial-modal-quote" aria-hidden="true">&#8220;</span>
-    <div class="testimonial-modal-avatar"><img id="testimonial-modal-avatar" src="" alt=""></div>
-    <h3 class="testimonial-modal-name" id="testimonial-modal-name"></h3>
-    <p class="testimonial-modal-role" id="testimonial-modal-role"></p>
-    <p class="testimonial-modal-text" id="testimonial-modal-text"></p>
-  </div>
-</div>
-
-<!-- ── ACCESSIBILITY ── -->
 <div id="a11y-widget">
   <section id="a11y-panel" aria-labelledby="a11y-title" hidden>
     <h2 id="a11y-title">Accessibility</h2>
     <button type="button" class="a11y-row a11y-row--preset" role="switch" aria-checked="false" id="a11y-preset"><span>Accessible view<small>One tap: larger text, high contrast, calm layout</small></span><span class="a11y-track" aria-hidden="true"></span></button>
-    <div class="a11y-section" role="group" aria-labelledby="a11y-text-head">
+    <div role="group" aria-labelledby="a11y-text-head">
       <p class="a11y-heading" id="a11y-text-head">Text</p>
-      <div class="a11y-group" role="group" aria-labelledby="a11y-size-label">
-        <span id="a11y-size-label">Text size</span>
-        <div class="a11y-sizes">
-        <button type="button" class="a11y-size" data-text="0" aria-pressed="true" aria-label="Default text size" style="font-size:.875rem">A</button>
-        <button type="button" class="a11y-size" data-text="1" aria-pressed="false" aria-label="Large text size" style="font-size:1.0625rem">A</button>
-        <button type="button" class="a11y-size" data-text="2" aria-pressed="false" aria-label="Extra large text size" style="font-size:1.3125rem">A</button>
-      </div>
-      </div>
+      <div class="a11y-group" role="group" aria-labelledby="a11y-size-label"><span id="a11y-size-label">Text size</span>
+        <div class="a11y-sizes"><button type="button" class="a11y-size" data-text="0" aria-pressed="true" aria-label="Default text size" style="font-size:14px">A</button><button type="button" class="a11y-size" data-text="1" aria-pressed="false" aria-label="Large text size" style="font-size:17px">A</button><button type="button" class="a11y-size" data-text="2" aria-pressed="false" aria-label="Extra large text size" style="font-size:21px">A</button></div></div>
       <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="font"><span>Readable font<small>Atkinson Hyperlegible</small></span><span class="a11y-track" aria-hidden="true"></span></button>
       <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="space"><span>Roomier text spacing</span><span class="a11y-track" aria-hidden="true"></span></button>
       <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="links"><span>Underline links</span><span class="a11y-track" aria-hidden="true"></span></button>
     </div>
-    <div class="a11y-section" role="group" aria-labelledby="a11y-display-head">
+    <div role="group" aria-labelledby="a11y-display-head">
       <p class="a11y-heading" id="a11y-display-head">Display</p>
       <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="contrast"><span>High contrast</span><span class="a11y-track" aria-hidden="true"></span></button>
       <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="calm"><span>Calm layout<small>No motion, tilt or texture</small></span><span class="a11y-track" aria-hidden="true"></span></button>
@@ -1473,314 +298,16 @@ html[data-a11y-calm] .copy-mail-status, html[data-a11y-calm] .copy-mail-status.i
   </button>
 </div>
 
-<script src="js/site.js" defer></script>
-<script src="js/sections.js" defer></script>
-<script>
-/* footer: back to top + local time (from autodesk.html) */
-(function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var top = document.querySelector('.sf-top');
-  if (top) top.addEventListener('click', function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
-  var clock = document.querySelector('.sf-clock-t');
-  function tick() {
-    if (!clock) return;
-    var now = new Date(), t;
-    try { t = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Europe/London' }).format(now); }
-    catch (e) { t = now.toLocaleTimeString(); }
-    var h = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Europe/London' }).format(now) % 24;
-    var mood = h < 6 ? 'probably asleep' : h < 9 ? 'morning coffee' : h < 12 ? 'probably designing' : h < 14 ? 'lunch break' : h < 18 ? 'probably designing' : h < 22 ? 'winding down' : 'probably asleep';
-    clock.textContent = t.toLowerCase() + ' in Preston \u00b7 ' + mood;
-  }
-  tick(); setInterval(tick, 30000);
-})();
-</script>
-<script>
-/* safety net: reveal sections as they scroll into view, even if js/site.js fails to load */
-(function () {
-  var els = [].slice.call(document.querySelectorAll('.reveal, .project-card'));
-  var show = function (el) { el.classList.add('visible'); };
-  if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  els.forEach(function (el) { io.observe(el); });
-})();
-</script>
-<style id="footer-layout">
-/* Footer: three aligned columns on desktop, one centred stack at 899px and below.
-   Kept clear of the fixed accessibility button in every width. */
-.footer-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sp-12) var(--sp-24); flex-direction: initial; text-align: left; }
-.footer-left, .sf-clock, .footer-links a { font-size: .8125rem; color: rgba(251,246,236,.72); }
-.footer-left { justify-self: start; text-wrap: pretty; }
-.sf-clock { justify-self: center; margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.footer-links { justify-self: end; display: flex; align-items: center; gap: var(--sp-24); }
-.footer-links .sf-top { display: inline-grid; margin: 0; } /* the two labels share one cell, so no ghost gap */
-@media (max-width: 1279px) { .footer-inner { padding-inline: 64px; } }
-@media (max-width: 899px) {
-  footer { padding-bottom: 96px; }
-  .footer-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-inline: 0; gap: var(--sp-8); }
-  .footer-left, .sf-clock, .footer-links { justify-self: center; }
-  .sf-clock { order: 1; }
-  .footer-links { order: 2; }
-  .footer-left { order: 3; margin-top: var(--sp-4); }
-}
-html[data-a11y-contrast] .footer-left, html[data-a11y-contrast] .sf-clock, html[data-a11y-contrast] .footer-links a { color: #fff; }
-</style>
-<!-- GSAP 3.15.1 (pinned) and the plugins this page uses -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Physics2DPlugin.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js"></script>
-<script>
-/* =========================================================================
-   MOTION KIT · core (adapted)
-   - Every component is an element with data-mk="name".
-   - Setup runs inside a gsap.context(), so it can all be undone.
-   - Motion is off when the system asks for reduced motion OR when the
-     site's own calm mode is on (html[data-a11y-calm]). Switching either
-     rebuilds every component in its still version, no reload needed.
-   - If GSAP fails to load, nothing is hidden: the page stays as it is.
-   ========================================================================= */
-(function () {
-  var TICKS = '<svg class="bubble-tick" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M1 5.5 3.8 8.3 9.5 1.7M6.5 8.3 12.5 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var showBubble = function (status, ok, email) {
-    clearTimeout(status._hide);
-    status.classList.remove('is-on');
-    status.classList.toggle('is-error', !ok);
-    status.innerHTML = ok
-      ? '<span class="bubble-main">Copied! Talk soon.</span><span class="bubble-sub">' + email + ' ' + TICKS + '<span class="sr-only">copied to clipboard</span></span>'
-      : '<span class="bubble-main">Couldn\u2019t copy. Here it is:</span><span class="bubble-sub">' + email + '</span>';
-    void status.offsetWidth; // restart the pop if clicked again
-    status.classList.add('is-on');
-    status._hide = setTimeout(function () { status.classList.remove('is-on'); }, ok ? 2600 : 6000);
-  };
-  var copyFallback = function () {
-    document.querySelectorAll('[data-mk="confetti"]').forEach(function (root) {
-      var btn = root.querySelector('[data-copy]'), status = root.querySelector('.copy-mail-status');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var email = btn.dataset.copy;
-        (navigator.clipboard ? navigator.clipboard.writeText(email) : Promise.reject())
-          .then(function () { showBubble(status, true, email); })
-          .catch(function () { showBubble(status, false, email); });
-      });
-    });
-  };
-  if (!window.gsap || !window.ScrollTrigger) {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', copyFallback); else copyFallback();
-    return;
-  }
-
-  var names = ['ScrollTrigger', 'SplitText', 'DrawSVGPlugin', 'Physics2DPlugin', 'CustomEase'];
-  gsap.registerPlugin.apply(gsap, names.map(function (n) { return window[n]; }).filter(Boolean));
-  var hasCE = !!window.CustomEase;
-  if (hasCE) { CustomEase.create('mk-out', '0.16,1,0.3,1'); CustomEase.create('mk-inOut', '0.76,0,0.24,1'); }
-  var EASE_OUT = hasCE ? 'mk-out' : 'expo.out', EASE_INOUT = hasCE ? 'mk-inOut' : 'power3.inOut';
-  gsap.defaults({ ease: EASE_OUT, duration: 0.8 });
-
-  var html = document.documentElement;
-  var sys = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var motionAllowed = function () { return !sys.matches && !html.hasAttribute('data-a11y-calm'); };
-  var registry = {}, live = new Map();
-
-  function register(name, setup) { registry[name] = setup; }
-  function revert(scope) {
-    scope = scope || document;
-    live.forEach(function (entry, el) {
-      if (scope === document || scope === el || scope.contains(el)) {
-        if (typeof entry.cleanup === 'function') entry.cleanup();
-        entry.ctx.revert();
-        live.delete(el);
-      }
-    });
-  }
-  function init(scope) {
-    scope = scope || document;
-    revert(scope);
-    var motion = motionAllowed();
-    var found = scope !== document && scope.matches('[data-mk]') ? [scope] : [];
-    found.push.apply(found, scope.querySelectorAll('[data-mk]'));
-    found.forEach(function (el) {
-      var setup = registry[el.dataset.mk];
-      if (!setup) return;
-      var cleanup;
-      var ctx = gsap.context(function () { cleanup = setup(el, { motion: motion }); }, el);
-      live.set(el, { ctx: ctx, cleanup: cleanup });
-    });
-    ScrollTrigger.refresh();
-  }
-  var last = motionAllowed();
-  var onChange = function () { var now = motionAllowed(); if (now === last) return; last = now; init(); };
-  if (sys.addEventListener) sys.addEventListener('change', onChange);
-  new MutationObserver(onChange).observe(html, { attributes: true, attributeFilter: ['data-a11y-calm'] });
-
-  window.MotionKit = { register: register, init: init, revert: revert, motionAllowed: motionAllowed };
-
-  /* ---------------------------------------------------------------------
-     split-lines · section headings slide up line by line, each line masked
-     Needs: ScrollTrigger, SplitText
-     --------------------------------------------------------------------- */
-  register('split-lines', function (root, o) {
-    if (!o.motion || !window.SplitText) return;
-    if (root.classList.contains('rv')) root.classList.add('in'); // the case-study fade would double up
-    SplitText.create(root, {
-      type: 'lines', mask: 'lines', autoSplit: true,
-      onSplit: function (self) {
-        return gsap.from(self.lines, { yPercent: 105, duration: 1, stagger: 0.12, scrollTrigger: { trigger: root, start: 'top 88%' } });
-      }
-    });
-  });
-
-  /* ---------------------------------------------------------------------
-     hand-annotate · red-pen underline, strike or circle drawn on view
-     Needs: ScrollTrigger, DrawSVGPlugin
-     data-delay on the root waits for an entrance animation to finish.
-     --------------------------------------------------------------------- */
-  register('hand-annotate', function (root, o) {
-    var marks = gsap.utils.toArray('.mk-mark', root);
-    var NS = 'http://www.w3.org/2000/svg';
-    var shapes = {
-      underline: function (w, h) { return 'M0,' + h * 0.98 + ' C' + w * 0.3 + ',' + h * 0.9 + ' ' + w * 0.7 + ',' + h * 1.08 + ' ' + w + ',' + h * 0.94; },
-      strike: function (w, h) { return 'M-4,' + h * 0.56 + ' C' + w * 0.35 + ',' + h * 0.5 + ' ' + w * 0.65 + ',' + h * 0.62 + ' ' + (w + 4) + ',' + h * 0.52; },
-      circle: function (w, h) {
-        return 'M' + w * 0.14 + ',' + h * 0.02 + ' C' + (-w * 0.08) + ',' + h * 0.35 + ' ' + (-w * 0.02) + ',' + h * 1.12 + ' ' + w * 0.5 + ',' + h * 1.1 + ' ' +
-          'C' + w * 1.06 + ',' + h * 1.06 + ' ' + w * 1.1 + ',' + h * 0.05 + ' ' + w * 0.52 + ',' + (-h * 0.06) + ' ' +
-          'C' + w * 0.25 + ',' + (-h * 0.12) + ' ' + w * 0.02 + ',' + h * 0.0 + ' ' + w * 0.0 + ',' + h * 0.22; // the tail ends outside the words
-      }
-    };
-    var paths = marks.map(function (mark) {
-      var svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('aria-hidden', 'true');
-      svg.setAttribute('focusable', 'false');
-      var path = document.createElementNS(NS, 'path');
-      svg.appendChild(path);
-      mark.appendChild(svg);
-      return path;
-    });
-    var draw = function () {
-      marks.forEach(function (mark, i) {
-        var w = mark.offsetWidth, h = mark.offsetHeight, svg = paths[i].ownerSVGElement;
-        svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-        paths[i].setAttribute('d', (shapes[mark.dataset.mark] || shapes.underline)(w, h));
-      });
-    };
-    draw();
-    var drawn = !o.motion || !window.DrawSVGPlugin;
-    if (!drawn) {
-      gsap.from(paths, {
-        drawSVG: 0, duration: 0.8, ease: 'power2.inOut', stagger: 0.35,
-        delay: Number(root.dataset.delay) || 0,
-        scrollTrigger: { trigger: root, start: 'top 80%' },
-        onComplete: function () { drawn = true; }
-      });
-    }
-    var ro = new ResizeObserver(function () { draw(); if (drawn && window.DrawSVGPlugin) gsap.set(paths, { drawSVG: '100%' }); });
-    ro.observe(root);
-    return function () { ro.disconnect(); paths.forEach(function (p) { p.ownerSVGElement.remove(); }); };
-  });
-
-  /* ---------------------------------------------------------------------
-     text-roll · header links roll to an accent copy on hover and focus
-     Needs: SplitText
-     --------------------------------------------------------------------- */
-  register('text-roll', function (root, o) {
-    if (!o.motion || !window.SplitText) return;
-    var offs = [];
-    gsap.utils.toArray('a', root).forEach(function (link) {
-      var label = link.textContent.trim(), original = link.innerHTML;
-      link.setAttribute('aria-label', label);
-      link.innerHTML = '<span class="mk-roll__mask" aria-hidden="true"><span class="mk-roll__line">' + label + '</span><span class="mk-roll__line">' + label + '</span></span>';
-      var lines = link.querySelectorAll('.mk-roll__line');
-      var a = SplitText.create(lines[0], { type: 'chars' }).chars;
-      var b = SplitText.create(lines[1], { type: 'chars' }).chars;
-      var tl = gsap.timeline({ paused: true, defaults: { duration: 0.32, ease: EASE_INOUT, stagger: 0.015 } })
-        .to(a, { yPercent: -100 }, 0).to(b, { yPercent: -100 }, 0);
-      var on = function () { tl.play(); }, off = function () { tl.reverse(); };
-      link.addEventListener('pointerenter', on); link.addEventListener('focus', on);
-      link.addEventListener('pointerleave', off); link.addEventListener('blur', off);
-      offs.push(function () {
-        link.removeEventListener('pointerenter', on); link.removeEventListener('focus', on);
-        link.removeEventListener('pointerleave', off); link.removeEventListener('blur', off);
-        link.innerHTML = original; link.removeAttribute('aria-label');
-      });
-    });
-    return function () { offs.forEach(function (f) { f(); }); };
-  });
-
-  /* ---------------------------------------------------------------------
-     magnetic · buttons lean towards the pointer (mouse and trackpad only)
-     Needs: GSAP core
-     --------------------------------------------------------------------- */
-  register('magnetic', function (root, o) {
-    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!o.motion || !fine) return;
-    var limit = gsap.utils.clamp(-10, 10), offs = [];
-    gsap.utils.toArray('.btn-primary, .btn-ghost', root).forEach(function (el) {
-      var xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' });
-      var yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
-      var move = function (e) {
-        var r = el.getBoundingClientRect();
-        xTo(limit((e.clientX - r.left - r.width / 2) * 0.25));
-        yTo(limit((e.clientY - r.top - r.height / 2) * 0.25));
-      };
-      var leave = function () { xTo(0); yTo(0); };
-      el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave);
-      offs.push(function () { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); });
-    });
-    return function () { offs.forEach(function (f) { f(); }); };
-  });
-
-  /* ---------------------------------------------------------------------
-     confetti · copy my email, with a small burst when it works
-     Needs: Physics2DPlugin (the copy works without it)
-     --------------------------------------------------------------------- */
-  register('confetti', function (root, o) {
-    var random = gsap.utils.random;
-    var button = root.querySelector('[data-copy]');
-    var status = root.querySelector('.copy-mail-status');
-    var colours = ['#DD5A2C', '#0E8B78', '#F7DFC7', '#B8441B', '#221E17'];
-    var burst = function () {
-      var r = button.getBoundingClientRect();
-      for (var i = 0; i < 26; i++) {
-        var bit = document.createElement('span');
-        bit.className = 'mk-confetti__bit';
-        bit.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(bit);
-        gsap.set(bit, { x: r.left + r.width / 2, y: r.top + r.height / 2, backgroundColor: random(colours), rotation: random(0, 360) });
-        gsap.to(bit, {
-          duration: random(1.1, 1.7),
-          physics2D: { velocity: random(240, 500), angle: random(-150, -30), gravity: 950 },
-          rotation: '+=' + random(180, 720), autoAlpha: 0, ease: 'power2.in',
-          onComplete: (function (b) { return function () { b.remove(); }; })(bit)
-        });
-      }
-    };
-    var onClick = function () {
-      var email = button.dataset.copy;
-      (navigator.clipboard ? navigator.clipboard.writeText(email) : Promise.reject())
-        .then(function () { showBubble(status, true, email); if (o.motion && window.Physics2DPlugin) burst(); })
-        .catch(function () { showBubble(status, false, email); });
-    };
-    button.addEventListener('click', onClick);
-    return function () { button.removeEventListener('click', onClick); };
-  });
-
-  /* ---------------------------------------------------------------------
-     read-progress · how far through the case study you are
-     Needs: ScrollTrigger (a state, not an animation, so it stays in calm mode)
-     --------------------------------------------------------------------- */
-  register('read-progress', function (root) {
-    var bar = root.querySelector('span');
-    var set = gsap.quickSetter(bar, 'scaleX');
-    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (self) { set(self.progress); } });
-  });
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); });
-  else setTimeout(function () { init(); });
-})();
-</script>
-
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/InertiaPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollToPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Observer.min.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/ui.js"></script>
 </body>
 </html>
