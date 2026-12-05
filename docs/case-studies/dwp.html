@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>DWP Bereavement Redesign — Piyush Jadhav</title>
+<meta name="description" content="Redesigning UK bereavement support: a service that reaches people first. MSc industry collaboration with DWP, team of four.">
+<script>document.documentElement.classList.add('js');try{var s=JSON.parse(localStorage.getItem('pj-a11y')||'{}'),r=document.documentElement;if(s.text)r.dataset.a11yText=s.text;['contrast','font','calm','links','space'].forEach(function(k){if(s[k])r.setAttribute('data-a11y-'+k,'')})}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;600&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="logo" href="../index.html" aria-label="Piyush Jadhav, home">piyush<b>.</b>jadhav</a>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="../index.html#work">work</a><a href="../index.html#contact">contact</a>
+  </nav>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7 C 9 6, 15 8, 20 7"/><path class="l2" d="M4 12 C 9 13, 15 11, 20 12"/><path class="l3" d="M4 17 C 9 16, 15 18, 20 17"/></svg>
+  </button>
+</header>
+
+<main id="main" tabindex="-1" data-calm>
+  <section class="wrap case-hero" id="top" data-toc="Overview" aria-labelledby="title">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <a class="back-link" href="../index.html#work">← All work</a>
+      <p class="mono">CASE STUDY · 7 MIN READ · MSc INDUSTRY COLLABORATION</p>
+      <h1 class="h1" id="title" style="font-size:clamp(2.5rem,5.2vw,4.4rem)" data-reveal>DWP <span class="hl" data-hl data-now data-delay="0.6">Bereavement</span> Redesign</h1>
+      <p class="lede" data-reveal>Interviewing recently bereaved people wasn’t possible without ethical risk, so I changed our research method. What we found led to a service that reaches people first, instead of waiting to be found.</p>
+      <dl class="facts" data-reveal>
+        <div class="sk"><dt>ROLE</dt><dd>Researcher + service designer</dd></div>
+        <div class="sk"><dt>TEAM</dt><dd>4 people</dd></div>
+        <div class="sk"><dt>TIME</dt><dd>5 one-week sprints</dd></div>
+        <div class="sk"><dt>CLIENT</dt><dd>Department for Work and Pensions (DWP)</dd></div>
+      </dl>
+    </div>
+    <div class="link-diagram">
+      <div class="box sk paper" data-print data-now><p class="mono">TODAY</p><b class="struck">Wait to be found</b><p>People have to know what to look for, at the moment they’re least able to look.</p></div>
+      <div class="gap-row hand"><span class="dash" aria-hidden="true"></span><span data-reveal>the map showed<br>no front door</span></div>
+      <div class="box sk yellow" data-print data-now><p class="mono" style="color:#161616">THE SERVICE</p><b>Reach out first</b><p>A letter, a GOV.UK checker, and a route for registrars and other professionals.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="tldr-h">
+    <div class="title-row"><h2 class="h2" id="tldr-h" data-split>The 30-second version</h2><span class="hand">for the skimmers</span></div>
+    <div class="tldr sk" data-print>
+      <div><p class="mono">PROBLEM</p><p>Bereaved people have 3 months to claim the full Bereavement Support Payment. 85% hadn’t heard of it, and no official touchpoint I found mentions the deadline.</p></div>
+      <div><p class="mono">WHAT I DID</p><p>Proposed and led an analysis of 636 public posts instead of rushed interviews, then mapped the system the posts described.</p></div>
+      <div class="sky"><p class="mono" style="color:#222">WHERE IT STANDS</p><p>Not yet tested with bereaved people. The research supports the problem, not the solution.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="problem" data-toc="Problem" aria-labelledby="problem-h">
+    <div class="title-row"><h2 class="h2" id="problem-h" data-split>Three months, four departments, no front door</h2></div>
+    <p class="mono group-label">THE SYSTEM</p>
+    <div class="stats" role="list">
+      <div class="stat sk" role="listitem" data-reveal><b>4+</b><span>departments: DWP, HM Revenue and Customs (HMRC), local councils and the NHS, each with its own rules and deadlines</span></div>
+      <div class="stat sk2 yellow" role="listitem" data-reveal><b>3 mo</b><span>to claim the payment in full. Later claims, up to 21 months, get less</span></div>
+      <div class="stat sk" role="listitem" data-reveal><b>0</b><span>single services that tell people everything they qualify for</span></div>
+    </div>
+    <figure class="dept-fig" data-reveal>
+      <div class="wf media" style="aspect-ratio:823/373"><img src="../images/case-studies/dwp/dwp_departments.avif" alt="Fifteen entitlements split across four departments. DWP: Bereavement Support Payment, Universal Credit, Funeral Payment, Pension Credit. HMRC: tax code, probate, Child Benefit, Tell Us Once. Council: Council Tax discount, Housing Benefit, Blue Badge, hardship fund. NHS: dental, prescriptions, counselling referral." loading="lazy" decoding="async" width="823" height="373"><span aria-hidden="true">entitlements across four departments</span></div>
+      <figcaption>Fifteen things a bereaved person might claim. Each department only tells you about its own.</figcaption>
+    </figure>
+    <p class="mono group-label">WHAT PEOPLE KNEW</p>
+    <div class="stats four" role="list">
+      <div class="stat sk2" role="listitem" data-reveal><b data-count="85" data-suffix="%">85%</b><span>hadn’t heard of the payment before they needed it</span></div>
+      <div class="stat sk" role="listitem" data-reveal><b>4 in 10</b><span>knew about the 3-month time limit</span></div>
+      <div class="stat sk2" role="listitem" data-reveal><b data-count="44" data-suffix="%">44%</b><span>didn’t use the digital service</span></div>
+      <div class="stat sk" role="listitem" data-reveal><b>94–97%</b><span>satisfaction, but only from people who made it through</span></div>
+    </div>
+    <p class="mono sources">From a published survey we analysed.</p>
+    <div class="two">
+      <p class="lede" data-scrub-words>Help exists, but in the wrong places. Tell Us Once, which informs several departments at once, is offered when a death is registered. Few people use it. Registrars, GPs and funeral directors are trusted at exactly the right moment, without the tools to point people anywhere.</p>
+      <p class="aside" data-reveal><b>Easy to miss:</b> high satisfaction scores only count the people who reached the service. Those who never got there don’t show up at all.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="research" data-toc="Research" aria-labelledby="pivot-h">
+    <div class="title-row"><h2 class="h2" id="pivot-h" data-split>The interviews we chose not to run</h2><span class="hand">my call, and what it cost</span></div>
+    <div class="two">
+      <p class="lede">The obvious first step was to interview people who had recently lost a partner. In five weeks that couldn’t be done well: a rushed interview risks harming someone in grief, and gives weak data. So I proposed analysing what bereaved people had already written in public, and led it.</p>
+      <p class="aside" data-reveal><b>What it cost:</b> people who post online aren’t a fair sample of all bereaved people. I treat the findings as directional, not proof.</p>
+    </div>
+    <div class="stats five" role="list">
+      <div class="stat sk" role="listitem" data-reveal><b data-count="636">636</b><span>unique posts</span></div>
+      <div class="stat sk2" role="listitem" data-reveal><b data-count="3362">3,362</b><span>rows of text</span></div>
+      <div class="stat sk" role="listitem" data-reveal><b data-count="13000" data-suffix="+">13,000+</b><span>coded sentences</span></div>
+      <div class="stat sk2" role="listitem" data-reveal><b data-count="41">41</b><span>codes</span></div>
+      <div class="stat sk yellow" role="listitem" data-reveal><b data-count="8">8</b><span>themes</span></div>
+    </div>
+    <p class="mono sources">Communities: r/UKPersonalFinance, r/LegalAdviceUK, r/bereavement. Braun &amp; Clarke’s six-phase thematic analysis. Public posts only, usernames removed, ethics documentation in place.</p>
+    <p class="hand" style="font-size:1.3rem;margin:16px 0 0" data-reveal>more material than five weeks of recruiting, and nobody in grief asked to relive it</p>
+    <details class="more sk paper">
+      <summary><span>How the coding worked <span class="mono">· the analysis board</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <p style="margin:16px 0 0">Each post was tagged with codes first. Codes were then grouped into themes and counted by coded sentences. The theme counts below come from this board.</p>
+        <div class="wf media" style="aspect-ratio:1600/1177;margin-top:16px"><img src="../images/case-studies/dwp/dwp_m1.avif" alt="Analysis board. Example posts tagged with codes such as will and estate or probate process. A chart of code frequencies led by will and estate. A chart of theme sizes led by estate administration, with lack of proactive information near the bottom." loading="lazy" decoding="async" width="1600" height="1177"><span aria-hidden="true">thematic analysis board</span></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" id="themes" data-toc="Themes" aria-labelledby="posts-h">
+    <div class="media-split">
+      <div class="wf media" style="aspect-ratio:1615/854;box-shadow:5px 5px 0 #161616" data-reveal><img src="../images/case-studies/dwp/dwp_wordcloud.avif" alt="Word cloud of the bereavement posts. The biggest word is advice, followed by month, please and house." loading="lazy" decoding="async" width="1615" height="854"><span aria-hidden="true">word cloud: “advice”</span></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h2 class="h2" id="posts-h" data-split>People asked for advice, not information</h2>
+        <p class="lede">The most common keyword across all three communities was “advice”. My reading: people were asking strangers because official sources weren’t telling them what to do next. The system had plenty of information. What it lacked was direction.</p>
+      </div>
+    </div>
+    <div class="sort-head">
+      <p class="mono group-label" id="themes-label">EIGHT THEMES, BY CODED SENTENCES</p>
+      <div class="sorter" role="group" aria-label="Order the themes" data-sort-controls hidden>
+        <button type="button" aria-pressed="true" data-sort="size">By size</button>
+        <button type="button" aria-pressed="false" data-sort="meaning">By what it told me</button>
+      </div>
+    </div>
+    <ul class="bars wide" aria-labelledby="themes-label" data-sort-list>
+      <li><span class="label">Estate administration and not knowing where to start</span><span class="track" aria-hidden="true"><span class="fill" style="--v:100%" data-fill></span></span><b>9,026</b></li>
+      <li><span class="label">Will, estate and financial hardship</span><span class="track" aria-hidden="true"><span class="fill" style="--v:45.5%" data-fill></span></span><b>4,108</b></li>
+      <li><span class="label">Negative service experience, overwhelmed by process</span><span class="track" aria-hidden="true"><span class="fill" style="--v:4.3%" data-fill></span></span><b>390</b></li>
+      <li><span class="label">DWP contact described as a nightmare</span><span class="track" aria-hidden="true"><span class="fill" style="--v:3.8%" data-fill></span></span><b>343</b></li>
+      <li><span class="label">Information hard to find</span><span class="track" aria-hidden="true"><span class="fill" style="--v:1.2%" data-fill></span></span><b>111</b></li>
+      <li><span class="label">Feeling ignored, unable to reach services</span><span class="track" aria-hidden="true"><span class="fill" style="--v:1.2%" data-fill></span></span><b>109</b></li>
+      <li><span class="label">Death registration and coroner involvement</span><span class="track" aria-hidden="true"><span class="fill" style="--v:0.6%" data-fill></span></span><b>47</b></li>
+      <li class="key"><span class="label">Lack of proactive information</span><span class="track" aria-hidden="true"><span class="fill" style="--v:.6%" data-fill></span></span><b>41</b></li>
+    </ul>
+    <div class="two">
+      <p class="lede sort-note" data-sort-note aria-live="polite"
+         data-size="By size, the themes point at estates and paperwork. Lack of proactive information comes last, with 41 sentences. It’s easy to skip."
+         data-meaning="Read for meaning, it comes first. People in these posts seemed to have stopped expecting the system to contact them at all. That shaped the whole service.">Ranked by size, the themes point at estates and paperwork. Read for meaning, the smallest one shaped the whole service: nobody told people what they were owed.</p>
+      <p class="aside" data-reveal><b>What I learned:</b> how often something comes up isn’t the same as how much it matters. I almost skipped this theme. That’s my reading, not a measured result.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="people" data-toc="People" aria-labelledby="people-h">
+    <div class="title-row"><h2 class="h2" id="people-h" data-split>Sarah and James</h2><span class="hand">composites, built from the posts</span></div>
+    <div class="personas">
+      <div class="persona sk paper" data-reveal><div class="wf media cover"><img src="../images/case-studies/dwp/persona_sarah.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">Sarah</span></div><div><b>Sarah, 35 · widowed mother of two</b><p class="mono">HOUSEHOLD BUDGET HALVED OVERNIGHT</p><blockquote>“I don’t even know what I don’t know. I just need someone to tell me what I’m supposed to do next.”</blockquote></div></div>
+      <div class="persona sk2 paper" data-reveal><div class="wf media cover"><img src="../images/case-studies/dwp/persona_james.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">James</span></div><div><b>James, 18 · orphaned first-year student</b><p class="mono">WORKS PART-TIME</p><blockquote>“I just want one place that tells me what to do step by step, not ten pages telling me everything at once.”</blockquote></div></div>
+    </div>
+    <p class="mono sources">Their quotes are written to represent stories in the research, not taken word for word.</p>
+    <p class="mono group-label">SARAH’S JOURNEY, IN FIVE FEELINGS</p>
+    <ol class="feelings">
+      <li class="sk" data-reveal><span class="mono">ACUTE SHOCK</span><b>Numb <span class="emo" aria-hidden="true">😶</span></b></li>
+      <li class="sk2" data-reveal><span class="mono">ADMIN</span><b>Overwhelmed <span class="emo" aria-hidden="true">😵‍💫</span></b></li>
+      <li class="sk" data-reveal><span class="mono">DWP CONTACT</span><b>Frustrated <span class="emo" aria-hidden="true">😤</span></b></li>
+      <li class="sk2" data-reveal><span class="mono">THE PAYMENT</span><b>Resigned <span class="emo" aria-hidden="true">😔</span></b></li>
+      <li class="sk" data-reveal><span class="mono">SLOW RESOLUTION</span><b>Depleted <span class="emo" aria-hidden="true">🪫</span></b></li>
+    </ol>
+    <p class="aside" style="margin-top:clamp(36px,5vw,56px)" data-reveal><b>The one that cost her money:</b> she heard about the council tax discount for people living alone three months late. By then, the full backdating window had closed.</p>
+    <details class="more sk paper">
+      <summary><span>See Sarah’s full journey <span class="mono">· journey map</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <div class="wf media" style="aspect-ratio:1200/1841;margin-top:16px"><img src="../images/case-studies/dwp/dwp_journeymap.avif" alt="Sarah’s journey map across three phases: week 1 acute shock, weeks 2 to 4 administration, and months 2 to 6 slow resolution. Her mood drops at each point where nobody reached out." loading="lazy" decoding="async" width="1200" height="1841"><span aria-hidden="true">Sarah’s journey map: week 1, weeks 2–4, months 2–6</span></div>
+        <p style="margin:12px 0 0;font-size:.95rem">Every low point is a moment when nobody reached out.</p>
+        <p class="mono" style="margin-top:18px">WHERE IT BROKE</p>
+        <ul class="broke"><li>No signposting when she registered the death.</li><li>A 35-minute DWP hold, asking for documents she didn’t have to hand.</li><li>A payment arriving with no message to explain it.</li></ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" id="map" data-toc="Map" aria-labelledby="map-h">
+    <div class="media-split">
+      <div class="wf media" style="aspect-ratio:16/10;box-shadow:5px 5px 0 #161616" data-reveal><img src="../images/case-studies/dwp/dwp_m2.avif" alt="Contextual map of the touchpoints a bereaved person may pass before reaching the payment. None of them says where to start or mentions the 3-month deadline." loading="lazy" decoding="async" width="1600" height="1000"><span aria-hidden="true">contextual map</span></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h2 class="h2" id="map-h" data-split>The map that changed my answer</h2>
+        <p class="lede">Before this, I’d have proposed a redesigned GOV.UK page: put everything in one place. Then I mapped every touchpoint a bereaved person could pass before reaching the payment. No “start here” anywhere, and nothing official mentions the 3-month window.</p>
+        <p class="lede">A better page only helps people who already know to look. The service had to find people, at more than one moment.</p>
+        <p class="hand" style="font-size:1.3rem;margin:0" data-reveal>the three layers came straight out of this map</p>
+      </div>
+    </div>
+    <details class="more sk paper">
+      <summary><span>Looking further afield <span class="mono">· services in other countries and sectors</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <div class="options three" role="list">
+      <div class="opt sk" role="listitem" data-reveal><b>Macmillan Cancer Support</b><p>Breaks a complicated process into clear stages.</p></div>
+      <div class="opt sk2" role="listitem" data-reveal><b>NHS symptom checker</b><p>Asks a few questions, then gives personal next steps.</p></div>
+      <div class="opt sk" role="listitem" data-reveal><b>e-Estonia</b><p>You give your details once and never repeat them.</p></div>
+    </div>
+    <p class="lede" style="margin-top:16px">I reviewed bereavement services in four countries and services from other sectors. One pattern held across the strongest: the service makes first contact.</p>
+        <div class="wf media" style="aspect-ratio:1600/939;margin-top:16px"><img src="../images/case-studies/dwp/dwp_m3.avif" alt="Two comparison tables. Left: services in Singapore, Australia, Estonia and Canada, with what each did well, its limits and what we took from it. Right: seven UK services, including Macmillan, Cruse and Turn2us, rated on practical help and how easy they are to find your way around." loading="lazy" decoding="async" width="1600" height="939"><span aria-hidden="true">service comparison tables</span></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="hmw-h">
+    <h2 class="sr" id="hmw-h">How might we</h2>
+    <p class="mono">HOW MIGHT WE</p>
+    <p class="statement" style="margin-top:12px" data-scrub-words>make sure bereaved people get the right information without having to search for it, in a way they can take in while grieving?</p>
+    <p class="lede" style="margin-top:18px">We compared four directions and chose three layers working together, because each covers a moment the others miss. The cost: more moving parts, none tested yet.</p>
+    <details class="more sk paper">
+      <summary><span>The four directions we compared <span class="mono">· three ruled out, and why</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <div class="options" role="list">
+      <div class="opt no sk" role="listitem" data-reveal><b>Redesign one GOV.UK page</b><p>Helps confident users. Misses everyone who never reaches GOV.UK.</p></div>
+      <div class="opt no sk2" role="listitem" data-reveal><b>Improve the phone helpline</b><p>Trusted, but people still have to know to call.</p></div>
+      <div class="opt no sk" role="listitem" data-reveal><b>A tool for professionals only</b><p>A registrar sees one moment. People between touchpoints get nothing.</p></div>
+      <div class="opt yes sk2 yellow" role="listitem" data-reveal><p class="mono" style="color:#161616">CHOSEN</p><b>Three layers working together</b><p>Each covers a moment the others miss. Cost: more moving parts, none tested yet.</p></div>
+    </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" id="service" data-toc="Service" aria-labelledby="tl-h">
+    <div class="title-row"><h2 class="h2" id="tl-h" data-split>Sarah’s first months, twice</h2><span class="hand">once as it happened, once with the service</span></div>
+    <p class="lede" style="margin-top:12px">The map pointed to three layers, each reaching people at a different moment. Here they are against Sarah’s journey, from the death to the 3-month deadline.</p>
+    <div class="tl-wrap" style="margin-top:36px" data-timeline>
+      <span class="tl-line" aria-hidden="true"></span>
+      <ol class="tl">
+      <li class="tl-step">
+        <h3 class="tl-when"><span class="mono">DAY 1–5</span> Registering the death</h3>
+        <div class="tl-card tl-today sk paper"><p class="mono">WHAT HAPPENED</p><p>The register office issues the death certificate. Nobody points her to Tell Us Once, or to what she might be owed.</p></div>
+        <div class="tl-card tl-new sk2 sky"><p class="mono">WITH THE SERVICE · LAYER 3, THE PROFESSIONAL ROUTE</p><p>The registrar runs the same questions with her, using the exact words on screen, and hands over a printed summary.</p>
+          <div class="wf media tl-shot"><img src="../images/case-studies/dwp/screens/s02-role.avif" alt="Question asking the professional for their role: registrar, funeral director, GP, social worker or adviser." loading="lazy" decoding="async"><span aria-hidden="true">staff view</span></div>
+        </div>
+      </li>
+      <li class="tl-step">
+        <h3 class="tl-when"><span class="mono">WEEK 1</span> Searching late at night</h3>
+        <div class="tl-card tl-today sk paper"><p class="mono">WHAT HAPPENED</p><p>She searches “what am I entitled to when husband dies” and finds several pages that don’t link up.</p></div>
+        <div class="tl-card tl-new sk2 sky"><p class="mono">WITH THE SERVICE · LAYER 2, THE CHECKER</p><p>Six questions on GOV.UK, then a ranked checklist with a countdown for each deadline.</p>
+          <div class="wf media tl-shot"><img src="../images/case-studies/dwp/screens/s01-start.avif" alt="Start page of the checker, with three ways in: on your own, with someone helping, or as a professional." loading="lazy" decoding="async"><span aria-hidden="true">the checker</span></div>
+          <p class="tl-open"><b>Still open:</b> cohabiting partners, deaths abroad and older benefits weren’t fully mapped.</p>
+        </div>
+      </li>
+      <li class="tl-step">
+        <h3 class="tl-when"><span class="mono">5–10 WORKING DAYS</span> Waiting for the post</h3>
+        <div class="tl-card tl-today sk paper"><p class="mono">WHAT HAPPENED</p><p>Nothing arrives. Tell Us Once sends a confirmation email with no next steps.</p></div>
+        <div class="tl-card tl-new sk2 sky"><p class="mono">WITH THE SERVICE · LAYER 1, THE LETTER</p><p>A letter names three to five entitlements, each with its deadline already worked out as a date.</p>
+          <p class="tl-open"><b>Still open:</b> a death can take months to register. Until it is, nothing triggers the letter.</p>
+        </div>
+      </li>
+      <li class="tl-step">
+        <h3 class="tl-when"><span class="mono">WEEKS 2–4</span> The phone call</h3>
+        <div class="tl-card tl-today sk paper"><p class="mono">WHAT HAPPENED</p><p>She finds the payment through Google, waits 35 minutes on hold, and is asked for a marriage certificate she doesn’t have to hand. She calls back the next day.</p></div>
+        <div class="tl-card tl-new sk2 sky"><p class="mono">WITH THE SERVICE · HER SUMMARY</p><p>Whether it came from the registrar or the checker, her summary lists each payment she’s likely to qualify for and the number to call.</p>
+        </div>
+      </li>
+      <li class="tl-step">
+        <h3 class="tl-when"><span class="mono">MONTH 3</span> The deadline</h3>
+        <div class="tl-card tl-today sk paper"><p class="mono">WHAT HAPPENED</p><p>She hears about the council tax discount for people living alone. The full backdating window has already closed.</p></div>
+        <div class="tl-card tl-new sk2 yellow"><p class="mono">WITH THE SERVICE · THE LETTER AND HER SUMMARY</p><p>Her letter and summary show the payment deadlines as dates from the start: 3 months for the full amount, 21 months as the last chance.</p>
+        </div>
+      </li>
+      </ol>
+    </div>
+    <p class="hand tl-end" data-reveal>no step waits for Sarah to know what to look for</p>
+  </section>
+
+  <section class="wrap sec" id="summaries" data-toc="Summaries" aria-labelledby="one-h">
+    <div class="title-row"><h2 class="h2" id="one-h" data-split>One service, three summaries</h2><span class="hand">same answers, different reader</span></div>
+    <p class="lede" style="margin-top:12px">The checker and the professional route became one GOV.UK service with three ways in: on your own, with someone helping, or as a professional. Each reader gets their own summary.</p>
+    <div class="trio">
+      <figure data-reveal><div class="wf media"><img src="../images/case-studies/dwp/screens/s09-staff.avif" alt="Staff view summary: deadlines first, then each payment with likely eligibility and the number to call." loading="lazy" decoding="async"><span aria-hidden="true">staff view</span></div><figcaption><b>For the professional</b>Deadlines first, then each payment with likely eligibility and the number to call.</figcaption></figure>
+      <figure data-reveal><div class="wf media"><img src="../images/case-studies/dwp/screens/s10-client.avif" alt="Client view summary in plain words, with the time limit in bold and a Print this page link." loading="lazy" decoding="async"><span aria-hidden="true">client view</span></div><figcaption><b>To hand over</b>Plain words, one time limit in bold, and “Print this page”.</figcaption></figure>
+      <figure data-reveal><div class="wf media"><img src="../images/case-studies/dwp/screens/s11-self.avif" alt="Summary written to you, with the same content and support for grief listed at the end." loading="lazy" decoding="async"><span aria-hidden="true">your summary</span></div><figcaption><b>On your own</b>The same content written to “you”, with support for grief at the end.</figcaption></figure>
+    </div>
+    <div class="media-split" style="margin-top:clamp(40px,6vw,64px);align-items:start">
+      <div>
+        <blockquote class="quote-big" data-reveal>“The most important thing to do is apply for Bereavement Support Payment. Apply within 3 months of the date of death to get the full amount. If you are not ready today, write down this number: 0800 151 2012.”</blockquote>
+        <p class="mono quote-who">WHAT THE PROFESSIONAL SAYS BEFORE THEY LEAVE</p>
+      </div>
+      <p class="lede">One sentence in the staff view, so the most important thing gets said even if nothing else does. Built with the GOV.UK Design System, to Web Content Accessibility Guidelines (WCAG) 2.1 level AA.</p>
+    </div>
+    <details class="more sk paper">
+      <summary><span>All nine screens, and why each question is there <span class="mono">· plus the information architecture</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <ol class="screens nine">
+          <li><div class="wf media"><img src="../images/case-studies/dwp/screens/s01-start.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">start</span></div><span class="n">01</span><b>Start</b><p>Three ways in: on your own, with someone helping, or as a professional.</p></li>
+          <li><div class="wf media"><img src="../images/case-studies/dwp/screens/s02-role.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">your role</span></div><span class="n">02</span><b>Your role</b><p>Professionals say who they are: registrar, funeral director, GP, social worker or adviser.</p></li>
+          <li><div class="wf media"><img src="../images/case-studies/dwp/screens/s03-relationship.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">relationship</span></div><span class="n">03</span><b>Relationship</b><p>For professionals, each question comes with the exact words to ask.</p></li>
+          <li><div class="wf media"><img src="../images/case-studies/dwp/screens/s04-registered.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">registered yet?</span></div><span class="n">04</span><b>Registered yet?</b><p>The deadline counts from the date of death, not registration, so the screen says so.</p></li>
+          <li><div class="wf media"><img src="../images/case-studies/dwp/screens/s05-date.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">date of death</span></div><span class="n">05</span><b>Date of death</b><p>Used to turn both deadlines into real dates.</p></li>
+          <li><div class="wf media"><img src="../images/case-studies/dwp/screens/s06-children.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">children</span></div><span class="n">06</span><b>Children</b><p>Changes the rate. “I am not sure” is allowed and gets checked later.</p></li>
+          <li><div class="wf media"><img src="../images/case-studies/dwp/screens/s07-ni.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">national insurance</span></div><span class="n">07</span><b>National Insurance</b><p>“Not sure” is fine. A help page explains how to check, and DWP verifies it anyway.</p></li>
+          <li><div class="wf media"><img src="../images/case-studies/dwp/screens/s08-money.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">is money a concern?</span></div><span class="n">08</span><b>Is money a concern?</b><p>Doesn’t change eligibility. It only changes what’s shown first.</p></li>
+          <li><div class="wf media"><img src="../images/case-studies/dwp/screens/s09-staff.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">summary</span></div><span class="n">09</span><b>Summary</b><p>Both deadlines as dates, what to claim and who to call.</p></li>
+        </ol>
+        <div class="wf media" style="aspect-ratio:2400/1535;margin-top:22px"><img src="../images/case-studies/dwp/dwp_ia3.avif" alt="Information architecture for the three layers: the letter, the self-serve checker and the professional toolkit." loading="lazy" decoding="async" width="2400" height="1535"><span aria-hidden="true">information architecture for all three layers</span></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" id="feedback" data-toc="Feedback" aria-labelledby="fb-h">
+    <div class="title-row"><h2 class="h2" id="fb-h" data-split>What the DWP team said</h2><span class="hand">worries included</span></div>
+    <p class="mono" style="margin-top:10px">FINAL SHAREBACK. FEEDBACK FROM PEOPLE WHO WORK ON BEREAVEMENT SERVICES, NOT TESTING WITH BEREAVED PEOPLE.</p>
+    <div class="two">
+      <div>
+        <h3 class="h3">What they liked</h3>
+        <ul class="fb">
+          <li><span class="mono">THE RESEARCH METHOD</span>“The Reddit comments and analysis approach was sound!”</li>
+          <li><span class="mono">THE PROBLEM STATEMENT</span>“Proposed problem statement aligns very closely to a similar piece of work we are doing at the moment in bereavement.”</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="h3">What worried them</h3>
+        <ul class="fb worry">
+          <li><span class="mono">NO DIRECT RESEARCH</span>“Not doing direct research with bereaved people (it is hard though - we find the recruitment of users very tricky and use recruitment agencies).”</li>
+          <li><span class="mono">ONLINE FORUMS</span>Bot accounts make forums less reliable, and Reddit “alludes to someone who is more digitally capable than most”.</li>
+          <li><span class="mono">DELAYED REGISTRATIONS</span>“If the death isn’t registered how would the letter be triggered whilst the user needs support?”</li>
+          <li><span class="mono">THE SUCCESS PANEL</span>“Incorrectly used but also potentially gives the wrong message / expectation.”</li>
+        </ul>
+      </div>
+    </div>
+    <p class="aside" style="margin-top:22px" data-reveal><b>Where that leaves it:</b> the first two worries match limits this page already states. The other two are gaps in the design: a delayed registration leaves the letter with no trigger, and the success panel needs another look.</p>
+    <details class="more sk paper">
+      <summary><span>More from the shareback <span class="mono">· two more comments, five questions</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <ul class="fb" style="margin-top:16px">
+          <li><span class="mono">THE FINDINGS</span>“Key insights align with what we learn from our UR [user research].”</li>
+          <li><span class="mono">LOOKING ABROAD</span>“Wonderfully thorough, I like that you took the initiative of looking at other nation’s approach.”</li>
+        </ul>
+        <p class="mono" style="margin-top:18px">WHAT THEY WONDERED</p>
+        <ul class="plain-list">
+          <li>Whether we’d looked at Scotland, where MyScotGov takes a very different approach.</li>
+          <li>Whether we’d seen DWP Digital’s post on <a href="https://dwpdigital.blog.gov.uk/2020/02/06/designing-content-for-people-dealing-with-a-death/" target="_blank" rel="noopener">designing content for people dealing with a death<span class="sr"> (opens in new tab)</span></a>.</li>
+          <li>How we analysed 13,000 comments.</li>
+          <li>Whether we’d researched with registrars, funeral directors and bereavement charities.</li>
+          <li>Whether the professional journey could lead people through well enough that a separate one isn’t needed.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec media-split" style="align-items:start" id="outcome" data-toc="Outcome" aria-labelledby="landed-h">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <h2 class="h2" id="landed-h" data-split>Where it landed</h2>
+      <p class="lede">There’s no measured impact. The evidence supports the problem, and strong services elsewhere support the direction. That’s precedent, not proof it works here.</p>
+      <p class="lede">Changing the method is the decision I’m most proud of. My first idea, a better GOV.UK page, was the obvious one and it was wrong. The map showed that.</p>
+      <span class="stamp-wrap"><span class="stamp" data-stamp>NOT TESTED WITH BEREAVED PEOPLE</span></span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p class="mono">WHERE I’D START TESTING</p>
+      <div class="note yellow" style="max-width:380px" data-reveal>
+        <p class="t">Does the letter get read?</p>
+        <p>Older spouses are the most likely to get it, and the least likely to treat an unfamiliar DWP letter as important. Test with people aged 60+ and people with low digital confidence.</p>
+      </div>
+      <div class="note sky" style="max-width:380px" data-reveal>
+        <p class="t">Do six questions cover the unusual cases?</p>
+        <p>A sprint testing the checker against unusual relationship statuses and mixed benefit histories.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact" aria-label="Next steps">
+    <div class="next">
+      <a class="sk paper" href="autodesk.html"><span class="mono">NEXT PROJECT</span><span class="big">Autodesk ACC →</span></a>
+      <a class="sk ink" href="mailto:work.piyushjadhav@outlook.com" style="box-shadow:5px 5px 0 #2F5BEA"><span class="mono" style="color:#D6D6D2">WANT THE FULL PROCESS? I’M HAPPY TO WALK YOU THROUGH IT</span><span class="big" style="overflow-wrap:anywhere">work.piyushjadhav@outlook.com</span></a>
+    </div>
+  </section>
+</main>
+<footer class="wrap site-foot">
+  <div class="sf-row">
+    <a class="sf-logo" href="../index.html" aria-label="Piyush Jadhav, home">piyush<b>.</b>jadhav</a>
+    <span class="clock"><i aria-hidden="true"></i><span data-clock>Preston, UK</span></span>
+    <a class="to-top sf-top" href="#top" data-to-top aria-label="Back to top"><span class="a">Back to top ↑</span><span class="b" aria-hidden="true">Up we go ↑</span></a>
+  </div>
+  <p class="sf-credit">© 2026 Piyush Jadhav</p>
+</footer>
+<div class="page-end" aria-hidden="true"></div>
+
+<div id="a11y-widget">
+  <section id="a11y-panel" aria-labelledby="a11y-title" hidden>
+    <h2 id="a11y-title">Accessibility</h2>
+    <button type="button" class="a11y-row a11y-row--preset" role="switch" aria-checked="false" id="a11y-preset"><span>Accessible view<small>One tap: larger text, high contrast, calm layout</small></span><span class="a11y-track" aria-hidden="true"></span></button>
+    <div role="group" aria-labelledby="a11y-text-head">
+      <p class="a11y-heading" id="a11y-text-head">Text</p>
+      <div class="a11y-group" role="group" aria-labelledby="a11y-size-label"><span id="a11y-size-label">Text size</span>
+        <div class="a11y-sizes"><button type="button" class="a11y-size" data-text="0" aria-pressed="true" aria-label="Default text size" style="font-size:14px">A</button><button type="button" class="a11y-size" data-text="1" aria-pressed="false" aria-label="Large text size" style="font-size:17px">A</button><button type="button" class="a11y-size" data-text="2" aria-pressed="false" aria-label="Extra large text size" style="font-size:21px">A</button></div></div>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="font"><span>Readable font<small>Atkinson Hyperlegible</small></span><span class="a11y-track" aria-hidden="true"></span></button>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="space"><span>Roomier text spacing</span><span class="a11y-track" aria-hidden="true"></span></button>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="links"><span>Underline links</span><span class="a11y-track" aria-hidden="true"></span></button>
+    </div>
+    <div role="group" aria-labelledby="a11y-display-head">
+      <p class="a11y-heading" id="a11y-display-head">Display</p>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="contrast"><span>High contrast</span><span class="a11y-track" aria-hidden="true"></span></button>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="calm"><span>Calm layout<small>No motion, tilt or texture</small></span><span class="a11y-track" aria-hidden="true"></span></button>
+    </div>
+    <button type="button" class="a11y-reset" id="a11y-reset">Reset all</button>
+  </section>
+  <button type="button" id="a11y-fab" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><path d="M7 10.5l5 1 5-1M12 11.5v3.5M9.5 20l2.5-5 2.5 5"/></svg>
+  </button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollToPlugin.min.js"></script>
+<script src="../js/motion.js"></script>
+<script src="../js/ui.js"></script>
+</body>
+</html>

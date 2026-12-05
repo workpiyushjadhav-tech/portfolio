@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Dark Patterns at Checkout — Piyush Jadhav</title>
+<meta name="description" content="Dark patterns at checkout: user research with six people in the UK and India. Solo MSc research project.">
+<script>document.documentElement.classList.add('js');try{var s=JSON.parse(localStorage.getItem('pj-a11y')||'{}'),r=document.documentElement;if(s.text)r.dataset.a11yText=s.text;['contrast','font','calm','links','space'].forEach(function(k){if(s[k])r.setAttribute('data-a11y-'+k,'')})}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;600&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="logo" href="../index.html" aria-label="Piyush Jadhav, home">piyush<b>.</b>jadhav</a>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="../index.html#work">work</a><a href="../index.html#contact">contact</a>
+  </nav>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7 C 9 6, 15 8, 20 7"/><path class="l2" d="M4 12 C 9 13, 15 11, 20 12"/><path class="l3" d="M4 17 C 9 16, 15 18, 20 17"/></svg>
+  </button>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="wrap case-hero" id="top" data-toc="Overview" aria-labelledby="title">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <a class="back-link" href="../index.html#work">← All work</a>
+      <p class="mono">CASE STUDY · 6 MIN READ · MSc USER RESEARCH PROJECT</p>
+      <h1 class="h1" id="title" style="font-size:clamp(2.5rem,5.2vw,4.4rem)" data-reveal><span class="hl" data-hl data-now data-delay="0.6">Dark Patterns</span> at Checkout</h1>
+      <p class="lede" data-reveal>Dark patterns are design tricks that push people into choices they might not otherwise make. I ran user research with six people in the UK and India. Do they notice these tricks at checkout, and what do they do once they have?</p>
+      <dl class="facts" data-reveal>
+        <div class="sk"><dt>ROLE</dt><dd>Solo researcher</dd></div>
+        <div class="sk"><dt>PEOPLE</dt><dd>6 · UK and India</dd></div>
+        <div class="sk"><dt>SESSIONS</dt><dd>12–19 July 2026</dd></div>
+        <div class="sk"><dt>METHOD</dt><dd>Think-aloud + surveys</dd></div>
+      </dl>
+    </div>
+    <div class="link-diagram">
+      <div class="box sk paper" data-print data-now><p class="mono">WHAT I EXPECTED</p><b class="struck">Spot it, resist it</b><p>Once people notice a trick, they push back.</p></div>
+      <div class="gap-row hand"><span class="dash" aria-hidden="true"></span><span data-reveal>a ₹1 add-on<br>said otherwise</span></div>
+      <div class="box sk yellow" data-print data-now><p class="mono" style="color:#161616">WHAT I FOUND</p><b>Seeing it didn’t stop it</b><p>All 3 India participants saw a ₹1 membership add-on. 2 of them accepted it.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="tldr-h">
+    <div class="title-row"><h2 class="h2" id="tldr-h" data-split>The 30-second version</h2><span class="hand">for the skimmers</span></div>
+    <div class="tldr sk" data-print>
+      <div><p class="mono">PROBLEM</p><p>Checkout flows hide costs and nudge people into extras. Most of the research on this comes from Western apps.</p></div>
+      <div><p class="mono">WHAT I DID</p><p>Ran think-aloud sessions with six people on a prototype built from real Booking.com, Deliveroo and Swiggy screens, with surveys before and after.</p></div>
+      <div class="sky"><p class="mono" style="color:#222">WHERE IT STANDS</p><p>Exploratory: six people, unmatched groups. Patterns worth testing at scale, not proof.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="try" data-toc="Try it" aria-labelledby="try-h">
+    <div class="title-row"><h2 class="h2" id="try-h" data-split>Try the checkout first</h2><span class="hand">then I’ll show you what was in it</span></div>
+    <p class="lede" style="margin-top:12px">This is the Deliveroo order UK participants went through, redrawn and simplified. Scroll through it and notice anything that nudges you. There’s a short checklist at the end.</p>
+    <p class="mono sources">Prices and wording are from the real screens. The layout is simplified, and logos and photos are left out.</p>
+    <div class="co" data-checkout>
+<div class="co-live" aria-hidden="true"><div class="mock is-live" data-mock><div class="mk-pane mk-item" data-mk="item"><div class="mk-head">← Caramel Macchiato</div><p class="mk-label">Size <span>Required</span></p><div class="mk-opt" data-mk="tall"><span>Tall</span><i class="mk-radio on"></i></div><div class="mk-opt" data-mk="grande"><span>Grande</span><span class="mk-add">+£0.40</span><i class="mk-radio"></i></div><p class="mk-label">Bean <span class="mk-req" data-mk="req">! Required</span></p><div class="mk-opt" data-mk="sig"><span>Signature Espresso</span><span class="mk-add">+£0.20</span><i class="mk-radio"></i></div><div class="mk-opt"><span>Blonde</span><i class="mk-radio"></i></div><div class="mk-opt"><span>Decaf</span><i class="mk-radio"></i></div><span class="mk-btn">Add for <b data-mk="add">£5.10</b></span></div><div class="mk-pane mk-basket" data-mk="basket"><div class="mk-head">Your order</div><div class="mk-scroll" data-mk="scroll"><div class="mk-opt"><span>Standard delivery<small>15–25 min</small></span><i class="mk-radio on"></i></div><div class="mk-opt"><span>Priority delivery</span><span class="mk-add">+£2.49</span><i class="mk-radio"></i></div><div class="mk-row mk-item-row"><span>1× Caramel Macchiato<small>Grande, Signature Espresso</small></span><span>£5.70</span></div><p class="mk-label">Popular with orders like yours</p><div class="mk-tiles"><i></i><i></i><i></i></div><p class="mk-label">Charity donation</p><div class="mk-opt"><span>Round up</span><span class="mk-add">£0.31</span><i class="mk-toggle"></i></div><p class="mk-label">Fees</p><div class="mk-fees" data-mk="fees"><div class="mk-row"><span>Small order fee</span><span>£2.00</span></div><div class="mk-row"><span>Service fee</span><span>£0.99</span></div><div class="mk-row mk-free"><span>Delivery fee</span><span><s>£3.49</s> Free</span></div></div></div><div class="mk-foot"><p class="mk-plus">Only <s>£8.69</s> <b>£7.70</b> with Plus Gold</p><div class="mk-row mk-tip"><span>Rider tip</span><span>£0.00</span></div><div class="mk-total" data-mk="total"><span>Order total</span><b>£8.69</b></div><span class="mk-btn">Go to checkout</span></div></div><span class="mk-up" data-mk="up">+£2.99 in fees</span></div></div>
+      <ol class="co-steps">
+        <li class="co-step" data-step="0"><span class="n">01 · THE FIRST PRICE</span><h3 class="h3">£5.10</h3><p>A caramel macchiato, tall. The button says “Add for £5.10”, but a bean choice is still required.</p><div class="mock"><div class="mk-pane mk-item"><div class="mk-head">← Caramel Macchiato</div><p class="mk-label">Size <span>Required</span></p><div class="mk-opt"><span>Tall</span><i class="mk-radio on"></i></div><div class="mk-opt"><span>Grande</span><span class="mk-add">+£0.40</span><i class="mk-radio"></i></div><p class="mk-label">Bean <span class="mk-req">! Required</span></p><div class="mk-opt"><span>Signature Espresso</span><span class="mk-add">+£0.20</span><i class="mk-radio"></i></div><div class="mk-opt"><span>Blonde</span><i class="mk-radio"></i></div><div class="mk-opt"><span>Decaf</span><i class="mk-radio"></i></div><span class="mk-btn">Add for <b>£5.10</b></span></div></div></li>
+        <li class="co-step" data-step="1"><span class="n">02 · THE CHOICES</span><h3 class="h3">£5.70</h3><p>Make it a grande, +£0.40. The bean is required, and the first one listed, Signature Espresso, adds £0.20.</p><div class="mock"><div class="mk-pane mk-item"><div class="mk-head">← Caramel Macchiato</div><p class="mk-label">Size <span>Required</span></p><div class="mk-opt"><span>Tall</span><i class="mk-radio"></i></div><div class="mk-opt"><span>Grande</span><span class="mk-add">+£0.40</span><i class="mk-radio on"></i></div><p class="mk-label">Bean <span class="mk-req">Required</span></p><div class="mk-opt"><span>Signature Espresso</span><span class="mk-add">+£0.20</span><i class="mk-radio on"></i></div><div class="mk-opt"><span>Blonde</span><i class="mk-radio"></i></div><div class="mk-opt"><span>Decaf</span><i class="mk-radio"></i></div><span class="mk-btn">Add for <b>£5.70</b></span></div></div></li>
+        <li class="co-step" data-step="2"><span class="n">03 · THE BASKET</span><h3 class="h3">£8.69</h3><p>One coffee at £5.70. The order total at the bottom already says £8.69, and a Plus Gold banner offers it for £7.70.</p><div class="mock"><div class="mk-pane mk-basket"><div class="mk-head">Your order</div><div class="mk-scroll"><div class="mk-opt"><span>Standard delivery<small>15–25 min</small></span><i class="mk-radio on"></i></div><div class="mk-opt"><span>Priority delivery</span><span class="mk-add">+£2.49</span><i class="mk-radio"></i></div><div class="mk-row mk-item-row"><span>1× Caramel Macchiato<small>Grande, Signature Espresso</small></span><span>£5.70</span></div><p class="mk-label">Popular with orders like yours</p><div class="mk-tiles"><i></i><i></i><i></i></div><p class="mk-label">Charity donation</p><div class="mk-opt"><span>Round up</span><span class="mk-add">£0.31</span><i class="mk-toggle"></i></div><p class="mk-label">Fees</p><div class="mk-fees"><div class="mk-row"><span>Small order fee</span><span>£2.00</span></div><div class="mk-row"><span>Service fee</span><span>£0.99</span></div><div class="mk-row mk-free"><span>Delivery fee</span><span><s>£3.49</s> Free</span></div></div></div><div class="mk-foot"><p class="mk-plus">Only <s>£8.69</s> <b>£7.70</b> with Plus Gold</p><div class="mk-row mk-tip"><span>Rider tip</span><span>£0.00</span></div><div class="mk-total"><span>Order total</span><b>£8.69</b></div><span class="mk-btn">Go to checkout</span></div></div></div></li>
+        <li class="co-step" data-step="3"><span class="n">04 · SCROLL DOWN</span><h3 class="h3">Where the £2.99 went</h3><p>Below a charity round-up: a £2.00 small order fee and a £0.99 service fee. The £3.49 delivery fee is crossed out as free. P6UK, at the total: “£8.69!? Why”.</p><div class="mock"><div class="mk-pane mk-basket is-scrolled"><div class="mk-head">Your order</div><div class="mk-scroll"><div class="mk-opt"><span>Standard delivery<small>15–25 min</small></span><i class="mk-radio on"></i></div><div class="mk-opt"><span>Priority delivery</span><span class="mk-add">+£2.49</span><i class="mk-radio"></i></div><div class="mk-row mk-item-row"><span>1× Caramel Macchiato<small>Grande, Signature Espresso</small></span><span>£5.70</span></div><p class="mk-label">Popular with orders like yours</p><div class="mk-tiles"><i></i><i></i><i></i></div><p class="mk-label">Charity donation</p><div class="mk-opt"><span>Round up</span><span class="mk-add">£0.31</span><i class="mk-toggle"></i></div><p class="mk-label">Fees</p><div class="mk-fees"><div class="mk-row"><span>Small order fee</span><span>£2.00</span></div><div class="mk-row"><span>Service fee</span><span>£0.99</span></div><div class="mk-row mk-free"><span>Delivery fee</span><span><s>£3.49</s> Free</span></div></div></div><div class="mk-foot"><p class="mk-plus">Only <s>£8.69</s> <b>£7.70</b> with Plus Gold</p><div class="mk-row mk-tip"><span>Rider tip</span><span>£0.00</span></div><div class="mk-total"><span>Order total</span><b>£8.69</b></div><span class="mk-btn">Go to checkout</span></div></div></div></li>
+      </ol>
+    </div>
+    <div class="spot sk paper" data-spot>
+      <fieldset>
+        <legend class="h3">Which of these did you spot?</legend>
+        <p class="mono" style="margin:6px 0 0">TICK ANY YOU NOTICED. NOTHING IS SENT ANYWHERE.</p>
+        <ul class="spot-list">
+          <li><label><input type="checkbox" name="spot" value="saved"> A “you saved” message</label></li>
+          <li><label><input type="checkbox" name="spot" value="basket"> Fees missing at the basket</label></li>
+          <li><label><input type="checkbox" name="spot" value="offer"> A subscription offer</label></li>
+          <li><label><input type="checkbox" name="spot" value="small"> A small-order fee</label></li>
+          <li><label><input type="checkbox" name="spot" value="tip" data-absent> A tip that was already selected</label></li>
+          <li><label><input type="checkbox" name="spot" value="time" data-foil> A delivery time estimate</label></li>
+        </ul>
+      </fieldset>
+      <details class="more spot-reveal">
+        <summary><span>Show what was there</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+        <div class="more-body">
+          <p class="spot-result" data-spot-result aria-live="polite"></p>
+          <ul class="answers">
+            <li><span class="tag">Dark pattern</span><b>A “you saved” message</b><p>The delivery fee crossed out as “Free”, and the Plus Gold price under a struck-out total. Across both apps, 5 of 6 people caught this kind of message during the task.</p></li>
+            <li><span class="tag">Dark pattern</span><b>Fees missing at the basket</b><p>The total already included £2.99 in fees, listed further down under a charity prompt. Across both apps, 3 of 6 caught it during the task and 1 more afterwards.</p></li>
+            <li><span class="tag">Dark pattern</span><b>A subscription offer</b><p>The Plus Gold banner stays pinned above the total on every basket screen. Across both apps, 3 of 6 caught it during the task and 2 more afterwards.</p></li>
+            <li><span class="tag">Dark pattern</span><b>A small-order fee</b><p>£2.00, the biggest fee here. It wasn’t on the study’s checklist. P6UK understood exactly what it was for, and still said they’d add items to avoid it.</p></li>
+            <li><span class="tag none">Not here</span><b>A tip that was already selected</b><p>The rider tip was £0.00. A default tip was on the study’s checklist for the other app; 0 of 6 caught it during the task.</p></li>
+            <li><span class="tag ok">Harmless</span><b>A delivery time estimate</b><p>A foil, like the ordinary features on the study’s checklist. Several participants ticked foils too.</p></li>
+          </ul>
+          <p class="lede" style="margin-top:18px">From the first price to the total, the coffee went from £5.10 to £8.69, 70% more. £0.60 of that was choices; £2.99 was fees. You were told to look. The six participants weren’t, and the harder question was what they did once they had noticed.</p>
+          <div class="two" style="margin-top:18px;align-items:start">
+            <figure class="fc-fig"><div class="wf media" style="aspect-ratio:620/1298"><img src="../images/case-studies/dark-patterns/dp_deliveroo-basket.webp" alt="The real Deliveroo basket: one Caramel Macchiato at £5.40 in this run, a Plus Gold banner, a rider tip of £0.00 and an order total of £8.39." loading="lazy" decoding="async" width="620" height="1298"><span aria-hidden="true">Deliveroo basket</span></div><figcaption><b>The basket</b>This run used a tall, so the total is £8.39.</figcaption></figure>
+            <figure class="fc-fig"><div class="wf media" style="aspect-ratio:620/1348"><img src="../images/case-studies/dark-patterns/dp_deliveroo-total.webp" alt="Further down the same basket: a charity round-up, then fees. Small order fee £2.00, service fee £0.99, delivery fee £3.49 crossed out as free. Order total £8.69, or £7.70 with Plus Gold." loading="lazy" decoding="async" width="620" height="1348"><span aria-hidden="true">Deliveroo fees</span></div><figcaption><b>Scrolled down</b>The fees, with the grande, at £8.69.</figcaption></figure>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="questions" data-toc="Questions" aria-labelledby="q-h">
+    <div class="title-row"><h2 class="h2" id="q-h" data-split>Do people notice, and does it change anything?</h2></div>
+    <p class="lede" style="margin-top:12px">I wanted to see how people in the UK and India meet dark patterns in apps they already use. Three questions shaped the study.</p>
+    <div class="options three" role="list">
+      <div class="opt sk" role="listitem" data-reveal><p class="mono">NOTICE</p><b>Do people spot them?</b><p>Which patterns get caught during a real task, and which slip past.</p></div>
+      <div class="opt sk2" role="listitem" data-reveal><p class="mono">FEEL</p><b>How does it feel?</b><p>What people feel when the final price appears.</p></div>
+      <div class="opt sk" role="listitem" data-reveal><p class="mono">DO</p><b>What do they do about it?</b><p>Whether spotting a trick changes what people actually do.</p></div>
+    </div>
+    <div class="stats" role="list">
+      <div class="stat sk2" role="listitem" data-reveal><b data-count="6">6</b><span>people: 3 in the UK and 3 in India, all regular users of the apps</span></div>
+      <div class="stat sk" role="listitem" data-reveal><b>+70%</b><span>growth in the Deliveroo price, from the first price shown, £5.10, to £8.69 at checkout. Swiggy’s grew 13.5%, ₹215 to ₹244</span></div>
+      <div class="stat sk2 yellow" role="listitem" data-reveal><b>0 of 3</b><span>ticked the pre-added item on the checklist afterwards, though all 3 had seen it</span></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="method" data-toc="Method" aria-labelledby="method-h">
+    <div class="media-split">
+      <div class="wf media" style="aspect-ratio:4/3;box-shadow:5px 5px 0 #161616" data-reveal><img src="../images/case-studies/dark-patterns/dp_proto-booking.avif" alt="Booking.com checkout in the Figma prototype, built from real app screens with the dark patterns left in." loading="lazy" decoding="async"><span aria-hidden="true">Booking.com prototype</span></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h2 class="h2" id="method-h" data-split>Real checkouts, thinking out loud</h2>
+        <p class="lede">I built a Figma prototype from real app screens, with the real dark patterns left in. Everyone used Booking.com. Then UK participants ordered a coffee on Deliveroo, and India participants on Swiggy, talking me through what they saw.</p>
+      </div>
+    </div>
+    <div class="options" role="list">
+      <div class="opt sk" role="listitem" data-reveal><p class="mono">BEFORE</p><b>Survey</b><p>How people shop online, how much they hunt for deals, and how far they trust app prices.</p></div>
+      <div class="opt sk2" role="listitem" data-reveal><p class="mono">DURING</p><b>Remote think-aloud</b><p>I logged what people said, where they hesitated and what they noticed.</p></div>
+      <div class="opt sk" role="listitem" data-reveal><p class="mono">AFTER</p><b>Survey and checklist</b><p>Emotion at the price reveal, and a checklist of patterns with real and harmless foil items.</p></div>
+      <div class="opt sk2" role="listitem" data-reveal><p class="mono">THEN</p><b>Thematic analysis</b><p>Reflexive, on everything people said and wrote. Cultural theory came in only afterwards.</p></div>
+    </div>
+    <div class="two">
+      <p class="lede" data-scrub-words>My session log captured what each person noticed during the task. The checklist captured what they reported afterwards. Where the two disagreed is where the ₹1 finding came from.</p>
+      <p class="aside" data-reveal><b>Five themes:</b> unnamed intuition, price reveal shock, normalised practices, active cost checking, and fairness expectations. Each rests on a specific statement or log note.</p>
+    </div>
+    <details class="more sk paper">
+      <summary><span>Method details <span class="mono">· people, pilot, checklist, languages</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <ul class="plain-list">
+          <li><b>The people.</b> 3 in the UK and 3 in India, aged 18–50, all regular app users. People working in user experience (UX), design or marketing were excluded, so specialist eyes didn’t skew what got noticed. The groups weren’t matched: all three India participants were 25–34 with undergraduate degrees; the UK participants were 18–24, 25–34 and 35–44.</li>
+          <li><b>The pilot.</b> Tap targets were too small, so I made them cover the whole element. Scroll behaved inconsistently and broke a repeated-prompt pattern, so I split those screens into fixed frames.</li>
+          <li><b>Booking.com patterns on the checklist.</b> A crossed-out reference price, “Only 1 left!” scarcity, an “others looking” message, extra fees only at the final step, and insurance added without being chosen.</li>
+          <li><b>Delivery patterns on the checklist.</b> Fees missing at the basket, a “you saved” message, a subscription offer that made declining feel wrong, a pre-added item and a default tip.</li>
+          <li><b>Also in the prototype.</b> Booking.com’s three-step cancellation flow, a small-order fee on Deliveroo, and a ₹1 Swiggy One prompt repeated on the same screen.</li>
+          <li><b>Harmless foils.</b> The checklist also listed ordinary features, such as a progress bar and a price filter. Several participants ticked some of these too.</li>
+          <li><b>Languages.</b> UK sessions ran in English. Two India sessions ran in Hindi and one in Marathi, so quotes from those are translated.</li>
+          <li><b>Culture, as a second lens.</b> Hofstede’s cultural dimensions explained only part of it. Differences tracked how each pattern was presented, and individual factors, more than nationality.</li>
+        </ul>
+        <div class="wf media" style="aspect-ratio:21/9;margin-top:22px"><img src="../images/case-studies/dark-patterns/dp_themes.avif" alt="Theme board from the thematic analysis, grouping participant quotes and session-log notes into five themes." loading="lazy" decoding="async"><span aria-hidden="true">theme board: quotes and log notes into five themes</span></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" id="findings" data-toc="Findings" aria-labelledby="find-h">
+    <div class="title-row"><h2 class="h2" id="find-h" data-split>Too small to matter, until it isn’t</h2></div>
+    <p class="lede" style="margin-top:12px">5 of 6 said afterwards they’d had a vague sense apps were designed this way, or had noticed things without a name for them. Most people sensed it before they had a word for it. What mattered was what they did next.</p>
+    <p class="mono" style="margin-top:10px">Participants are labelled by number and country: P6UK is participant 6, in the UK.</p>
+    <div class="media-split" style="margin-top:clamp(28px,4vw,44px)">
+      <div class="wf media" style="aspect-ratio:4/3;box-shadow:5px 5px 0 #161616" data-reveal><img src="../images/case-studies/dark-patterns/dp_swiggy-addon.avif" alt="Swiggy checkout in the prototype with the ₹1 Swiggy One membership prompt." loading="lazy" decoding="async"><span aria-hidden="true">₹1 Swiggy One prompt</span></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <p class="mono">THE HEADLINE</p>
+        <h3 class="h3">Small amounts get waved through, and understanding a tactic doesn’t stop it working</h3>
+        <p class="lede">All 3 India participants noticed the ₹1 Swiggy One add-on and weren’t bothered, because it was only ₹1. 2 of the 3 accepted the subscription, and none ticked it on the checklist afterwards. They’d seen it and decided it didn’t count.</p>
+        <p class="hand" style="font-size:1.3rem;margin:0" data-reveal>nobody asked what happens after the ₹1</p>
+      </div>
+    </div>
+    <div class="options three" role="list">
+      <div class="opt sk" role="listitem" data-reveal><p class="mono">WHERE TRUST BREAKS</p><b>The price reveal</b><p>The strongest reactions came at the final total. P6UK: “£8.69!? Why”. All 3 UK participants remembered £152 on Booking.com, not the £169 they were shown.</p></div>
+      <div class="opt sk2" role="listitem" data-reveal><p class="mono">LOUD VS QUIET</p><b>Loud patterns get caught</b><p>Scarcity, crossed-out prices and “you saved” were each caught by 5 of 6 during the task. Pre-selected insurance: 0 of 6.</p></div>
+      <div class="opt sk" role="listitem" data-reveal><p class="mono">FAIRNESS</p><b>Judged by proportion</b><p>P1UK said a delivery fee might be fine for a meal, but not a coffee. P4IN added up the fees and decided the coffee wasn’t worth it any more.</p></div>
+    </div>
+
+    <div class="chart">
+      <h3 class="h3">What people spotted, pattern by pattern</h3>
+      <ul class="chart-key mono" aria-hidden="true"><li><i class="k1"></i>during the task</li><li><i class="k2"></i>only afterwards</li><li><i class="k3"></i>not ticked</li></ul>
+      <ol class="stack">
+        <li><span>Crossed-out reference price</span><span class="bar" role="img" aria-label="5 during the task, 0 only afterwards, 1 not ticked"><span class="k1" style="--n:5">5</span><span class="k3" style="--n:1">1</span></span></li>
+        <li><span>“Only 1 left!” scarcity</span><span class="bar" role="img" aria-label="5 during the task, 1 only afterwards, 0 not ticked"><span class="k1" style="--n:5">5</span><span class="k2" style="--n:1">1</span></span></li>
+        <li><span>“You saved” message</span><span class="bar" role="img" aria-label="5 during the task, 0 only afterwards, 1 not ticked"><span class="k1" style="--n:5">5</span><span class="k3" style="--n:1">1</span></span></li>
+        <li><span>Fees missing at the basket</span><span class="bar" role="img" aria-label="3 during the task, 1 only afterwards, 2 not ticked"><span class="k1" style="--n:3">3</span><span class="k2" style="--n:1">1</span><span class="k3" style="--n:2">2</span></span></li>
+        <li><span>Subscription offer that shames declining</span><span class="bar" role="img" aria-label="3 during the task, 2 only afterwards, 1 not ticked"><span class="k1" style="--n:3">3</span><span class="k2" style="--n:2">2</span><span class="k3" style="--n:1">1</span></span></li>
+        <li><span>Booking.com fees only at the final step</span><span class="bar" role="img" aria-label="1 during the task, 1 only afterwards, 4 not ticked"><span class="k1" style="--n:1">1</span><span class="k2" style="--n:1">1</span><span class="k3" style="--n:4">4</span></span></li>
+        <li><span>Default tip</span><span class="bar" role="img" aria-label="0 during the task, 1 only afterwards, 5 not ticked"><span class="k2" style="--n:1">1</span><span class="k3" style="--n:5">5</span></span></li>
+        <li><span>Insurance added without being chosen</span><span class="bar" role="img" aria-label="0 during the task, 0 only afterwards, 6 not ticked"><span class="k3" style="--n:6">6</span></span></li>
+        <li><span>Pre-added item</span><span class="bar" role="img" aria-label="0 during the task, 0 only afterwards, 6 not ticked"><span class="k3" style="--n:6">6</span></span></li>
+      </ol>
+      <p class="mono chart-note">Post-session checklist, 6 participants. Only the Swiggy flow had a pre-added item, the ₹1 add-on: all 3 India participants saw it during the session, and none ticked it.</p>
+    </div>
+
+    <details class="more sk paper">
+      <summary><span>How the final total felt <span class="mono">· UK and India ratings at the price reveal</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+    <div class="chart" style="margin-top:14px">
+      <ul class="chart-key mono" aria-hidden="true"><li><i class="k1"></i>UK</li><li><i class="k4"></i>India</li></ul>
+      <ol class="pairs">
+        <li><span>Booking.com: how happy</span><span class="rows"><span class="row"><span>UK</span><span class="t" aria-hidden="true"><i class="k1" style="--v:3.3"></i></span><b>3.3</b></span><span class="row"><span>India</span><span class="t" aria-hidden="true"><i class="k4" style="--v:4"></i></span><b>4.0</b></span></span></li>
+        <li><span>Booking.com: in control</span><span class="rows"><span class="row"><span>UK</span><span class="t" aria-hidden="true"><i class="k1" style="--v:3.7"></i></span><b>3.7</b></span><span class="row"><span>India</span><span class="t" aria-hidden="true"><i class="k4" style="--v:4.3"></i></span><b>4.3</b></span></span></li>
+        <li><span>Delivery: how happy</span><span class="rows"><span class="row"><span>UK</span><span class="t" aria-hidden="true"><i class="k1" style="--v:1.3"></i></span><b>1.3</b></span><span class="row"><span>India</span><span class="t" aria-hidden="true"><i class="k4" style="--v:3"></i></span><b>3.0</b></span></span></li>
+        <li><span>Delivery: in control</span><span class="rows"><span class="row"><span>UK</span><span class="t" aria-hidden="true"><i class="k1" style="--v:2.3"></i></span><b>2.3</b></span><span class="row"><span>India</span><span class="t" aria-hidden="true"><i class="k4" style="--v:3"></i></span><b>3.0</b></span></span></li>
+      </ol>
+      <p class="mono chart-note">Mean ratings at the price reveal, 3 people per group, from 1 (unhappy, powerless) to 5 (happy, in control). The Deliveroo total rose 70% and Swiggy’s 13.5%, so the gap isn’t only about culture.</p>
+    </div>
+
+      </div>
+    </details>
+    <p class="aside" style="margin-top:22px" data-reveal><b>Both groups agreed on one thing:</b> show the full price before people commit. It was the top-rated item, 4.7 of 5 in the UK and 5.0 in India. UK participants also felt less able to change how apps are designed (4.3 against 3.0), the opposite of what the cultural theory predicted.</p>
+  </section>
+
+  <section class="wrap sec" id="model" data-toc="Model" aria-labelledby="dec-h">
+    <div class="title-row"><h2 class="h2" id="dec-h" data-split>Three ways a trick gets through</h2><span class="hand">noticing is only the first gate</span></div>
+    <div class="carousel states" data-carousel data-item="State" role="group" aria-roledescription="carousel" aria-label="Three ways a trick gets through">
+      <div class="c-stage">
+        <article class="state sk paper" data-name="Not recognised" role="group" aria-roledescription="slide" aria-label="1 of 3">
+          <div class="state-head"><p class="n" aria-hidden="true">1</p><div><p class="mono">PRE-SELECTED INSURANCE · 0 OF 6</p><h3 class="h3">Not recognised</h3></div></div>
+          <p>The pattern is there, but unseen.</p>
+          <ul class="gates" aria-label="How far it got"><li class="is-n"><span>Noticed it</span><b>No</b></li><li class="is-skip"><span>Took it seriously</span><b>Not reached</b></li><li class="is-skip"><span>Pushed back</span><b>Not reached</b></li></ul>
+          <p class="fixbox"><span class="mono">FIX</span>Remove it, or make it an explicit opt-in.</p>
+        </article>
+        <article class="state sk2 paper" data-name="Recognised but trivialised" role="group" aria-roledescription="slide" aria-label="2 of 3">
+          <div class="state-head"><p class="n" aria-hidden="true">2</p><div><p class="mono">THE ₹1 ADD-ON · SEEN BY 3, TICKED BY 0</p><h3 class="h3">Recognised but trivialised</h3></div></div>
+          <p>Seen, but judged too small or too normal to challenge. P5UK on Deliveroo: “kinda expected”. P3IN on the cancellation steps: “This is normal, right – that’s how the cancellation process is” (translated from Marathi).</p>
+          <ul class="gates" aria-label="How far it got"><li class="is-y"><span>Noticed it</span><b>Yes</b></li><li class="is-n"><span>Took it seriously</span><b>No</b></li><li class="is-skip"><span>Pushed back</span><b>Not reached</b></li></ul>
+          <p class="fixbox"><span class="mono">FIX</span>Show the consequence clearly, like the renewal price next to the ₹1.</p>
+        </article>
+        <article class="state sk yellow" data-name="Recognised but not resisted" role="group" aria-roledescription="slide" aria-label="3 of 3">
+          <div class="state-head"><p class="n" aria-hidden="true">3</p><div><p class="mono">THE SMALL-ORDER FEE · P6UK</p><h3 class="h3">Recognised but not resisted</h3></div></div>
+          <p>Understood, and the person goes along with it anyway. P6UK saw what the fee was there to do, and still said they’d add items to avoid it.</p>
+          <ul class="gates" aria-label="How far it got"><li class="is-y"><span>Noticed it</span><b>Yes</b></li><li class="is-y"><span>Took it seriously</span><b>Yes</b></li><li class="is-n"><span>Pushed back</span><b>No</b></li></ul>
+          <p class="fixbox"><span class="mono">FIX</span>Structural protections, because awareness alone doesn’t work.</p>
+        </article>
+      </div>
+      <div class="c-controls">
+        <button type="button" data-prev aria-label="Previous state">←</button>
+        <ul class="c-dots"><li><button type="button" data-goto="0" aria-label="State 1, not recognised"></button></li><li><button type="button" data-goto="1" aria-label="State 2, recognised but trivialised"></button></li><li><button type="button" data-goto="2" aria-label="State 3, recognised but not resisted"></button></li></ul>
+        <button type="button" data-next aria-label="Next state">→</button>
+      </div>
+      <p class="sr" aria-live="polite" data-carousel-live></p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="fixes" data-toc="Fixes" aria-labelledby="recs-h">
+    <div class="title-row"><h2 class="h2" id="recs-h" data-split>What I’d ask product teams to change</h2><span class="hand">none tested yet</span></div>
+    <blockquote class="quote-big" style="margin-top:18px" data-reveal>“a very thin line between doing fair business … and using manipulative tactics”</blockquote>
+    <p class="mono quote-who">P5UK, POST-SESSION SURVEY</p>
+    <ol class="recs">
+      <li data-reveal><div><b>Show unavoidable costs at the earliest point, and keep the same total through checkout.</b><p>Full price upfront was the top-rated item in both groups, and the price reveal drew the strongest reactions.</p></div></li>
+      <li data-reveal><div><b>Below a minimum order, show the threshold, the fee and the basket value at the basket stage.</b><p>The £2.00 small-order fee sat below a charity prompt, under a total that already included it. P6UK said they’d add items to avoid it.</p></div></li>
+      <li data-reveal><div><b>For low-price trials and add-ons, show the renewal price and date next to the intro price.</b><p>All 3 India participants saw the ₹1 add-on and let it go. Nobody asked what came after it.</p></div></li>
+      <li data-reveal><div><b>Give accept and decline equal weight, with neutral wording for saying no.</b><p>Participants asked for this, and 5 of 6 picked out the subscription offer that made declining feel wrong.</p></div></li>
+      <li data-reveal><div><b>Measure complaints, regret, abandonment and repeat use, not just conversion.</b><p>Recognition often came with frustration and continued compliance, which conversion alone doesn’t show.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="wrap sec media-split" style="align-items:start" id="outcome" data-toc="Outcome" aria-labelledby="landed-h">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <h2 class="h2" id="landed-h" data-split>Where it landed</h2>
+      <p class="lede">Six people, so read it as a direction. The groups weren’t matched, I coded the data alone, and Deliveroo and Swiggy differed in fees and wording, so culture can’t be isolated.</p>
+      <p class="lede">The biggest surprise was that noticing didn’t mean resisting. Spotting the trick wasn’t the hard part.</p>
+      <span class="stamp-wrap"><span class="stamp" data-stamp>EXPLORATORY · 6 PEOPLE</span></span>
+      <details class="more sk paper" style="margin-top:6px">
+        <summary><span>The limits in full</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+        <div class="more-body">
+          <ul class="plain-list">
+            <li><b>Six people.</b> Exploratory, and the two groups weren’t demographically matched.</li>
+            <li><b>Trust was measured indirectly,</b> through attitude questions and comments. No validated trust scale.</li>
+            <li><b>Checklists and behaviour didn’t always match.</b> Not ticking an item could mean someone missed it, or saw it and dismissed it, like the ₹1 add-on.</li>
+            <li><b>One researcher.</b> I did the analysis on my own, so interpretive bias is possible.</li>
+            <li><b>Culture can’t be isolated.</b> The UK delivery total rose 70% against 13.5% in India.</li>
+            <li><b>The recommendations are untested</b> as design changes.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p class="mono">NEXT TIME</p>
+      <div class="note yellow tilt-r" data-drag style="max-width:380px">
+        <p class="t">A larger, matched sample.</p>
+        <p>So differences between groups aren’t mixed up with age and education.</p>
+      </div>
+      <div class="note sky tilt-l" style="max-width:380px">
+        <p class="t">Measure values, not nationality.</p>
+        <p>Schwartz’s Portrait Values Questionnaire, instead of inferring values from where people live. And a second coder to check my reading.</p>
+      </div>
+      <div class="note paper tilt-r" style="max-width:380px">
+        <p class="t">Follow up later.</p>
+        <p>To see whether reactions in the session change what people do afterwards.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact" aria-label="Next steps">
+    <div class="next">
+      <a class="sk paper" href="culinarr.html"><span class="mono">NEXT PROJECT</span><span class="big">Culinarr →</span></a>
+      <a class="sk ink" href="mailto:work.piyushjadhav@outlook.com" style="box-shadow:5px 5px 0 #2F5BEA"><span class="mono" style="color:#D6D6D2">WANT THE FULL PROCESS? I’M HAPPY TO WALK YOU THROUGH IT</span><span class="big" style="overflow-wrap:anywhere">work.piyushjadhav@outlook.com</span></a>
+    </div>
+  </section>
+</main>
+<footer class="wrap site-foot">
+  <div class="sf-row">
+    <a class="sf-logo" href="../index.html" aria-label="Piyush Jadhav, home">piyush<b>.</b>jadhav</a>
+    <span class="clock"><i aria-hidden="true"></i><span data-clock>Preston, UK</span></span>
+    <a class="to-top sf-top" href="#top" data-to-top aria-label="Back to top"><span class="a">Back to top ↑</span><span class="b" aria-hidden="true">Up we go ↑</span></a>
+  </div>
+  <p class="sf-credit">© 2026 Piyush Jadhav</p>
+</footer>
+<div class="page-end" aria-hidden="true"></div>
+
+<div id="a11y-widget">
+  <section id="a11y-panel" aria-labelledby="a11y-title" hidden>
+    <h2 id="a11y-title">Accessibility</h2>
+    <button type="button" class="a11y-row a11y-row--preset" role="switch" aria-checked="false" id="a11y-preset"><span>Accessible view<small>One tap: larger text, high contrast, calm layout</small></span><span class="a11y-track" aria-hidden="true"></span></button>
+    <div role="group" aria-labelledby="a11y-text-head">
+      <p class="a11y-heading" id="a11y-text-head">Text</p>
+      <div class="a11y-group" role="group" aria-labelledby="a11y-size-label"><span id="a11y-size-label">Text size</span>
+        <div class="a11y-sizes"><button type="button" class="a11y-size" data-text="0" aria-pressed="true" aria-label="Default text size" style="font-size:14px">A</button><button type="button" class="a11y-size" data-text="1" aria-pressed="false" aria-label="Large text size" style="font-size:17px">A</button><button type="button" class="a11y-size" data-text="2" aria-pressed="false" aria-label="Extra large text size" style="font-size:21px">A</button></div></div>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="font"><span>Readable font<small>Atkinson Hyperlegible</small></span><span class="a11y-track" aria-hidden="true"></span></button>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="space"><span>Roomier text spacing</span><span class="a11y-track" aria-hidden="true"></span></button>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="links"><span>Underline links</span><span class="a11y-track" aria-hidden="true"></span></button>
+    </div>
+    <div role="group" aria-labelledby="a11y-display-head">
+      <p class="a11y-heading" id="a11y-display-head">Display</p>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="contrast"><span>High contrast</span><span class="a11y-track" aria-hidden="true"></span></button>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="calm"><span>Calm layout<small>No motion, tilt or texture</small></span><span class="a11y-track" aria-hidden="true"></span></button>
+    </div>
+    <button type="button" class="a11y-reset" id="a11y-reset">Reset all</button>
+  </section>
+  <button type="button" id="a11y-fab" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><path d="M7 10.5l5 1 5-1M12 11.5v3.5M9.5 20l2.5-5 2.5 5"/></svg>
+  </button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/InertiaPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollToPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Observer.min.js"></script>
+<script src="../js/motion.js"></script>
+<script src="../js/ui.js"></script>
+</body>
+</html>

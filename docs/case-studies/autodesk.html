@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Autodesk ACC — Piyush Jadhav</title>
+<meta name="description" content="Connecting change and clash analysis in Autodesk Construction Cloud. MSc industry project, team of four.">
+<script>document.documentElement.classList.add('js');try{var s=JSON.parse(localStorage.getItem('pj-a11y')||'{}'),r=document.documentElement;if(s.text)r.dataset.a11yText=s.text;['contrast','font','calm','links','space'].forEach(function(k){if(s[k])r.setAttribute('data-a11y-'+k,'')})}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;600&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="logo" href="../index.html" aria-label="Piyush Jadhav, home">piyush<b>.</b>jadhav</a>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="../index.html#work">work</a><a href="../index.html#contact">contact</a>
+  </nav>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7 C 9 6, 15 8, 20 7"/><path class="l2" d="M4 12 C 9 13, 15 11, 20 12"/><path class="l3" d="M4 17 C 9 16, 15 18, 20 17"/></svg>
+  </button>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="wrap case-hero" id="top" data-toc="Overview" aria-labelledby="title">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <a class="back-link" href="../index.html#work">← All work</a>
+      <p class="mono">CASE STUDY · 5 MIN READ · MSc INDUSTRY PROJECT</p>
+      <h1 class="h1" id="title" style="font-size:clamp(2.75rem,6vw,5.25rem)" data-reveal>Autodesk <span class="hl" data-hl data-now data-delay="0.6">ACC</span></h1>
+      <p class="lede" data-reveal>In six weeks, in a field none of us knew, we turned 25,000 comments about Autodesk Construction Cloud (ACC) into one problem. Then we designed a way to trace a clash back to the change that caused it.</p>
+      <dl class="facts" data-reveal>
+        <div class="sk"><dt>ROLE</dt><dd>Team lead + designer</dd></div>
+        <div class="sk"><dt>TEAM</dt><dd>4 people</dd></div>
+        <div class="sk"><dt>TIME</dt><dd>6-week sprint</dd></div>
+        <div class="sk"><dt>WAY OF WORKING</dt><dd>Agile Scrum</dd></div>
+      </dl>
+    </div>
+    <div class="link-diagram">
+      <div class="box sk paper" data-print data-now><b>Change Analysis</b><p>What was added, moved or removed, by whom, and when.</p></div>
+      <div class="gap-row hand"><span class="dash" aria-hidden="true"></span><span data-reveal>no link between them.<br>teams match these up by hand</span></div>
+      <div class="box sk yellow" data-print data-now><b>Clash Analysis</b><p>Where two objects take up the same space, like a pipe through a beam.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="tldr-h">
+    <div class="title-row"><h2 class="h2" id="tldr-h" data-split>The 30-second version</h2><span class="hand">for the skimmers</span></div>
+    <div class="tldr sk" data-print>
+      <div><p class="mono">PROBLEM</p><p>Teams see what changed and what broke, but not how the two connect.</p></div>
+      <div><p class="mono">WHAT I DID</p><p>Led four people new to construction from 25,000+ comments to one problem. Proposed the two core ideas: a change timeline inside each clash, and clash forecasting.</p></div>
+      <div class="sky"><p class="mono" style="color:#222">WHERE IT STANDS</p><p>Not tested with end users. Reviewed on paper with the team and an ex-Autodesk colleague.</p></div>
+    </div>
+    <p class="aside" style="margin-top:22px" data-reveal><b>What isn’t here:</b> in line with the dissemination guidance, materials supplied by Autodesk, the findings from stakeholder and customer interviews, and product-specific detail aren’t shared. The visuals are our own work, made generic.</p>
+  </section>
+
+  <section class="wrap sec" id="research" data-toc="Research" aria-labelledby="speed-h">
+    <div class="title-row"><h2 class="h2" id="speed-h" data-split>Learning a new field, fast</h2><span class="hand">none of us had worked in construction</span></div>
+    <p class="lede" style="margin-top:12px">The six-week sprint ran in three phases: discovery, ideation and evaluation. Discovery started with the tools themselves.</p>
+    <div class="options three" role="list">
+      <div class="opt sk" role="listitem" data-reveal><p class="mono">HEURISTIC EVALUATION</p><b>Nielsen’s 10 heuristics</b><p>An inconsistent interface and little feedback made it hard to connect changes with clashes. It was unclear who made a change, and who should fix the problem.</p></div>
+      <div class="opt sk2" role="listitem" data-reveal><p class="mono">BENCHMARK</p><b>Inside and outside construction</b><p>Revizto, Trimble Connect, BIMcollab and Procore. Then, as analogous inspiration, Git, Google Docs, Microsoft 365 and Figma, which all track who changed what, and when.</p></div>
+      <div class="opt yes sk yellow" role="listitem" data-reveal><p class="mono" style="color:#161616">THE PATTERN WE BORROWED</p><b>A clear clash status</b><p>Navisworks, Autodesk’s desktop clash tool, gives every clash a status, from New to Active to Resolved, so teams share one view of what’s been dealt with.</p></div>
+    </div>
+    <p class="hand" style="font-size:1.3rem;margin:16px 0 0" data-reveal>tools outside construction had already solved “who changed what”</p>
+    <p class="aside" style="margin-top:22px" data-reveal><b>Also part of discovery:</b> interviews with stakeholders and customers, and personas from Autodesk. We used them to cross-check what the public comments said. Under the project’s sharing rules, what was said in them and the personas themselves stay private.</p>
+    <details class="more sk paper">
+      <summary><span>The benchmark board <span class="mono">· 12 tools, in and outside construction</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <div class="wf media" style="aspect-ratio:1389/868;margin-top:16px"><img src="../images/case-studies/autodesk/ad3_competitors.avif" alt="Benchmark board. Eight construction tools, including Revizto, Bluebeam, Trimble Connect, BIMcollab and Procore. Below them, four tools from outside construction that track who changed what: Git, Google Workspace, Microsoft 365 and Figma." loading="lazy" decoding="async" width="1389" height="868"><span aria-hidden="true">benchmark board</span></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" id="funnel" data-toc="Funnel" aria-labelledby="funnel-h">
+    <div class="title-row"><h2 class="h2" id="funnel-h" data-split>25,000 comments, one problem</h2><span class="hand">AI to narrow, people to judge</span></div>
+    <ol class="funnel2" data-funnel aria-label="From 25,000 comments to one problem">
+      <li class="sk" style="--w:100%"><b data-count="25000" data-suffix="+">25,000+</b><span>public comments</span></li>
+      <li class="sk" style="--w:78%"><b data-count="160">160</b><span>useful insights</span></li>
+      <li class="sk" style="--w:58%"><b data-count="5">5</b><span>themes</span></li>
+      <li class="sk" style="--w:42%"><b data-count="2">2</b><span>main themes</span></li>
+      <li class="sk yellow" style="--w:28%"><b>1</b><span>problem</span></li>
+    </ol>
+    <p class="mono sources">Public comments from forums, social media, YouTube and Reddit about ACC, clash and change analysis, model coordination, design collaboration and Navisworks.</p>
+    <div class="two">
+      <p class="lede" data-scrub-words>Reading every comment line by line wasn’t possible in six weeks. AI did the first pass, flagging comments worth coding, and a sentiment pass sorted positive reactions from negative ones. It made mistakes naming codes, so we checked and agreed every code by hand, then filtered again in Excel.</p>
+      <p class="aside" data-reveal><b>What it cost:</b> the first filter shaped what we saw. I’d want to check what it left out.</p>
+    </div>
+    <details class="more sk paper">
+      <summary><span>What the comments looked like <span class="mono">· three public Reddit comments</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <div class="wf media" style="aspect-ratio:1290/513;margin-top:16px"><img src="../images/case-studies/autodesk/ad3_reddit.webp" alt="Three public Reddit comments about ACC. One user runs clash detection in Navisworks linked to ACC so every trade sees updates. Another says versioning loses data between versions. A third asks for filtering changes by date in Change Analysis." loading="lazy" decoding="async" width="1290" height="513"><span aria-hidden="true">Reddit comments</span></div>
+      </div>
+    </details>
+    <p class="mono group-label">THE PROBLEM IN ONE SENTENCE</p>
+    <p class="statement" style="margin-top:12px" data-scrub-words>There’s no link between what changed and what broke, so teams can’t tell what caused a new clash.</p>
+    <details class="more sk paper">
+      <summary><span>From five themes to four questions <span class="mono">· themes and How Might We</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <p class="mono" style="margin-top:14px">FIVE THEMES. THE TWO MAIN ONES: WORKFLOW CHALLENGES AND VISIBILITY GAPS</p>
+        <ul class="chips" style="list-style:none;padding:0;margin:10px 0 0"><li class="chip">Positives</li><li class="chip">Pain points and frustrations</li><li class="chip">Manual workarounds</li><li class="chip">Workflow challenges</li><li class="chip">Visibility gaps</li></ul>
+        <p style="margin:16px 0 0;font-size:.95rem">Matching changes to clashes by hand means more missed issues, slower reviews, and no clear record of who decided what. I framed the problem statement and the How Might We questions. We ranked them by impact and frequency, then sorted them into requirements we must, should, could and won’t have (MoSCoW).</p>
+        <ol class="steps">
+          <li><b>Connect clash to change</b>Trace a clash back to the change that caused it, in one place instead of two tools.</li>
+          <li><b>Cut the noise</b>Make long lists of clashes easier to sort and review.</li>
+          <li><b>Warn early</b>Help teams see clashes coming, not just find them afterwards.</li>
+          <li><b>Keep a record</b>Save how each clash was fixed, and show it when a similar clash comes up again.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" id="sketches" data-toc="Sketches" aria-labelledby="paper-h">
+    <div class="media-split">
+    <div class="wf media" style="aspect-ratio:737/508;box-shadow:5px 5px 0 #161616" data-reveal><img src="../images/case-studies/autodesk/ad3_sketch_link.avif" alt="Early sketch of a change and clash view: coloured markers on a 3D model, with pop-ups linking a clash to the change that caused it." loading="lazy" decoding="async" width="737" height="508"><span aria-hidden="true">scan of the first sketch</span></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h2 class="h2" id="paper-h" data-split>First ideas on paper</h2>
+      <p class="lede">The first sketch put both analyses on one 3D model. Click a clash, it tells you which change caused it. Click a change, it tells you which clash it caused.</p>
+      <p class="lede">We walked through clash scenarios on printed screens with the team and the ex-Autodesk colleague. Three decisions came out of it.</p>
+      <p class="hand" style="font-size:1.3rem;margin:0" data-reveal>the link worked both ways, even on paper</p>
+    </div>
+    </div>
+    <figure class="paper-fig" data-reveal>
+      <div class="wf media" style="aspect-ratio:1987/928"><img src="../images/case-studies/autodesk/ad3_paper.avif" alt="Four photos of the team around a table, walking through printed screens and paper sketches. In one, a hand points at a sketched 3D model with sticky notes on it." loading="lazy" decoding="async" width="1987" height="928"><span aria-hidden="true">paper walkthroughs</span></div>
+      <figcaption>Walking through clash scenarios on paper, before any wireframes.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap sec" id="decisions" data-hscroll data-toc="Decisions" aria-labelledby="dec-h">
+    <div class="title-row"><h2 class="h2" id="dec-h">Three decisions</h2><span class="hand h-only">keep scrolling, they slide past</span></div>
+    <div class="decisions-viewport" data-viewport>
+      <div class="decisions-track" data-track>
+        <article class="decision sk paper" aria-labelledby="d1">
+          <p class="n" aria-hidden="true">1</p>
+          <div data-pop><p class="mono">MY PROPOSAL</p><h3 class="h3" id="d1">Put the change history inside the clash</h3><p>People couldn’t tell who made a change or who should fix the clash. So open a clash and see both objects side by side, each with its own timeline, ending at the change that caused it.</p><p>Each clash also carries a status and a severity, borrowed from the Navisworks benchmark.</p></div>
+          <div class="wf media" style="aspect-ratio:2400/1337"><img src="../images/case-studies/autodesk/ad3_clashcard.avif" alt="Wireframe: two clashes on a 3D model, each opening a card with both objects’ change timelines, their authors, the last change and who is responsible." loading="lazy" decoding="async" width="2400" height="1337"><span aria-hidden="true">clash timeline</span></div>
+        </article>
+        <article class="decision sk paper" aria-labelledby="d2">
+          <p class="n" aria-hidden="true">2</p>
+          <div data-pop><p class="mono">TEAM DECISION</p><h3 class="h3" id="d2">Let people cut the noise</h3><p>Clash review meant scrolling long, dense lists. We grouped clashes by object, with filters for discipline, severity and element type, and a discipline tag on each clash.</p><p class="hand" style="font-size:1.1rem">still open: not tested with people who review clashes for a living</p></div>
+          <div class="wf media" style="aspect-ratio:1600/550"><img src="../images/case-studies/autodesk/ad3_panel.avif" alt="Wireframe detail: the clash panel grouped by object name, with a filter menu in the top bar." loading="lazy" decoding="async" width="1600" height="550"><span aria-hidden="true">filters</span></div>
+        </article>
+        <article class="decision sk yellow" aria-labelledby="d3">
+          <p class="n" aria-hidden="true">3</p>
+          <div data-pop><p class="mono" style="color:#161616">MY PROPOSAL</p><h3 class="h3" id="d3">Warn before it breaks</h3><p>A step further: a heatmap of risky areas after each model refresh, and a banner when pending changes may create new clashes.</p><p><b>Honest bit:</b> research showed late clashes are costly, not that they can be predicted. This is an exploration.</p></div>
+          <div class="wf media" style="aspect-ratio:2400/1332;background-color:#fff"><img src="../images/case-studies/autodesk/ad3_heatmap.avif" alt="Wireframe: heat spots on a 3D model, one opened as a potential clash showing the changed object, who changed it and other recent changes." loading="lazy" decoding="async" width="2400" height="1332"><span aria-hidden="true">heatmap</span></div>
+        </article>
+      </div>
+    </div>
+    <div class="dec-controls" data-dec-controls><button type="button" data-prev aria-label="Previous decision">←</button><button type="button" data-next aria-label="Next decision">→</button></div>
+  </section>
+
+  <section class="wrap sec sec-tight" aria-label="How forecasting developed">
+    <details class="more sk paper" style="margin-top:0">
+      <summary><span>How forecasting developed <span class="mono">· sketch to wireframe</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <div class="wf media" style="aspect-ratio:1091/777;margin-top:16px"><img src="../images/case-studies/autodesk/ad3_sketch_forecast.avif" alt="Paper sketch of two forecasting ideas: heat spots on a 3D model after a refresh, with a potential clash card, and a banner warning that pending changes may cause new clashes, shown collapsed and expanded." loading="lazy" decoding="async" width="1091" height="777"><span aria-hidden="true">forecasting sketch</span></div>
+        <div class="two" style="margin-top:18px;align-items:start">
+          <figure class="fc-fig"><div class="wf media" style="aspect-ratio:855/321"><img src="../images/case-studies/autodesk/ad3_forecast_banner.avif" alt="Forecast banner: pending model changes may introduce 12 new clashes near a front wall, with a View details link." loading="lazy" decoding="async" width="855" height="321"><span aria-hidden="true">forecast banner</span></div><figcaption><b>Collapsed</b>One line, always in the corner after a refresh.</figcaption></figure>
+          <figure class="fc-fig"><div class="wf media" style="aspect-ratio:881/635"><img src="../images/case-studies/autodesk/ad3_forecast_card.avif" alt="Expanded forecast card: the file name, affected areas with one clash each, and buttons to show them in the viewer or run the analysis." loading="lazy" decoding="async" width="881" height="635"><span aria-hidden="true">forecast card</span></div><figcaption><b>Expanded</b>Which areas are affected, then show them in the viewer or run the analysis.</figcaption></figure>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec clip-x" id="link" data-toc="The link" aria-labelledby="trace-h">
+    <div class="title-row"><h2 class="h2" id="trace-h" data-split>Joining the two</h2><span class="hand">the gap from the top of the page, closed</span></div>
+    <p class="statement" style="margin-top:18px" data-scrub-words>Clash and change analysis weren’t connected. Together, the three decisions connect them in both directions.</p>
+    <div class="join" data-join>
+      <div class="j-box sk paper"><b>Change Analysis</b><p>What changed, who changed it, and when.</p></div>
+      <div class="j-mid"><span class="j-line" aria-hidden="true"></span><span class="j-tag mono">LINKED BY THE TIMELINE AND THE FORECAST</span></div>
+      <div class="j-box sk2 yellow"><b>Clash Analysis</b><p>What broke, and where.</p></div>
+    </div>
+    <div class="trace">
+      <div data-reveal><svg viewBox="0 0 64 40" aria-hidden="true" data-draw><path d="M60 20 C 44 14, 26 26, 6 20" fill="none" stroke="#161616" stroke-width="3" stroke-linecap="round"/><path d="M15 11 L5 20 L15 29" fill="none" stroke="#161616" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>From a clash back to its change</b><p>The timeline inside each clash.</p></div>
+      <div data-reveal><svg viewBox="0 0 64 40" aria-hidden="true" data-draw><path d="M4 20 C 20 26, 38 14, 58 20" fill="none" stroke="#161616" stroke-width="3" stroke-linecap="round"/><path d="M49 11 L59 20 L49 29" fill="none" stroke="#161616" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>From a change to its clashes</b><p>The heatmap and forecast.</p></div>
+      <div data-reveal><svg viewBox="0 0 64 40" aria-hidden="true" data-draw><path d="M6 36 C 20 30, 36 20, 54 6" fill="none" stroke="#2F5BEA" stroke-width="3" stroke-linecap="round"/><path d="M42 6 L55 5 L54 18" fill="none" stroke="#2F5BEA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>To the right person</b><p>Filters and discipline tags show whose clash it is.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="team" data-toc="Team" aria-labelledby="team-h">
+    <div class="title-row"><h2 class="h2" id="team-h" data-split>Running a team of four</h2><span class="hand">and designing at the same time</span></div>
+    <div class="board sk paper">
+      <div class="lane">
+        <h3 class="mono lane-h" id="lane-lead">LEADING THE TEAM</h3>
+        <ul class="b-cards" aria-labelledby="lane-lead">
+          <li class="b-card yellow tilt-l" data-drag data-bounds=".board"><b>A task list for each person</b><span>Scrum, kept simple.</span></li>
+          <li class="b-card yellow " data-drag data-bounds=".board"><b>Stand-ups and working sessions</b><span>Short check-ins, then working together.</span></li>
+          <li class="b-card yellow tilt-r" data-drag data-bounds=".board"><b>Everyone in the room</b><span>Everyone spoke in meetings with seniors and stakeholders, not just me.</span></li>
+          <li class="b-card yellow " data-drag data-bounds=".board"><b>One story for Autodesk</b><span>I prepared the final presentation, so research and design came across as one argument.</span></li>
+        </ul>
+      </div>
+      <div class="lane">
+        <h3 class="mono lane-h" id="lane-design">MY OWN DESIGN WORK</h3>
+        <ul class="b-cards" aria-labelledby="lane-design">
+          <li class="b-card sky tilt-l" data-drag data-bounds=".board"><b>Thematic analysis</b><span>From 160 insights to five themes.</span></li>
+          <li class="b-card sky " data-drag data-bounds=".board"><b>Interview excerpts</b><span class="b-nda">Under NDA, so not shown here</span></li>
+          <li class="b-card sky tilt-r" data-drag data-bounds=".board"><b>Journey mapping</b><span class="b-nda">Under NDA, so not shown here</span></li>
+          <li class="b-card sky " data-drag data-bounds=".board"><b>Problem statement and How Might We</b><span>Framed by me, then ranked as a team.</span></li>
+          <li class="b-card sky tilt-l" data-drag data-bounds=".board"><b>The timeline idea</b><span>Change history inside each clash.</span></li>
+          <li class="b-card sky tilt-r" data-drag data-bounds=".board"><b>The forecasting idea</b><span>Warn before a clash happens.</span></li>
+        </ul>
+      </div>
+      <p class="hand b-hint h-drag" aria-hidden="true">the cards move, like a real board</p>
+    </div>
+  </section>
+
+  <section class="wrap sec media-split" style="align-items:start" id="review" data-toc="Review" aria-labelledby="said-h">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <h2 class="h2" id="said-h" data-split>Who reviewed it</h2>
+      <p class="lede">We presented the work to the ACC team at the final shareback on 17 March 2026. Their feedback stays private under the project’s sharing rules.</p>
+      <p class="lede">Throughout the sprint we also met regularly with the course leader and industry experts, who gave us background on the field.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <span class="stamp-wrap"><span class="stamp" data-stamp>NOT TESTED WITH END USERS</span></span>
+      <p class="lede">An ex-Autodesk colleague also gave technical feedback and background on how the tools are used. That’s expert input too, not testing with Building Information Modelling (BIM) Managers or Engineers.</p>
+      <p class="lede">What’s unresolved: BIM Managers, Engineers and Architects need different things when they review clashes. Role-based views would need another sprint.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec media-split" style="align-items:start" id="outcome" data-toc="Outcome" aria-labelledby="landed-h">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <h2 class="h2" id="landed-h" data-split>What I took from it</h2>
+      <p class="lede">AI can narrow, but people have to judge. Without the first pass, 25,000 comments in six weeks wasn’t possible, but people made the final calls.</p>
+      <p class="lede">Going a step further is worth it if you’re honest about it. Forecasting was an attempt to warn first instead of react later, and it’s still an exploration.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p class="mono">THREE LIMITS, EACH WITH A NEXT STEP</p>
+      <div class="note yellow tilt-r" data-drag style="max-width:380px">
+        <p class="t">Who we heard from.</p>
+        <p>Public comments lean towards frustrated users. Next: research with a mix of ACC users across disciplines and project types.</p>
+      </div>
+      <div class="note sky tilt-l" style="max-width:380px">
+        <p class="t">No end-user testing.</p>
+        <p>Next: a task-based usability study with the prototype on a real project.</p>
+      </div>
+      <div class="note paper tilt-r" style="max-width:380px">
+        <p class="t">How far it reaches.</p>
+        <p>ACC serves many disciplines. Next: test forecasting against real clash and change history from live projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact" aria-label="Next steps">
+    <div class="next">
+      <a class="sk paper" href="dp-casestudy.html"><span class="mono">NEXT PROJECT</span><span class="big">Dark Patterns at Checkout →</span></a>
+      <a class="sk ink" href="mailto:work.piyushjadhav@outlook.com" style="box-shadow:5px 5px 0 #2F5BEA"><span class="mono" style="color:#D6D6D2">WANT THE FULL PROCESS? I’M HAPPY TO WALK YOU THROUGH IT</span><span class="big" style="overflow-wrap:anywhere">work.piyushjadhav@outlook.com</span></a>
+    </div>
+  </section>
+</main>
+<footer class="wrap site-foot">
+  <div class="sf-row">
+    <a class="sf-logo" href="../index.html" aria-label="Piyush Jadhav, home">piyush<b>.</b>jadhav</a>
+    <span class="clock"><i aria-hidden="true"></i><span data-clock>Preston, UK</span></span>
+    <a class="to-top sf-top" href="#top" data-to-top aria-label="Back to top"><span class="a">Back to top ↑</span><span class="b" aria-hidden="true">Up we go ↑</span></a>
+  </div>
+  <p class="sf-credit">© 2026 Piyush Jadhav</p>
+</footer>
+<div class="page-end" aria-hidden="true"></div>
+
+<div id="a11y-widget">
+  <section id="a11y-panel" aria-labelledby="a11y-title" hidden>
+    <h2 id="a11y-title">Accessibility</h2>
+    <button type="button" class="a11y-row a11y-row--preset" role="switch" aria-checked="false" id="a11y-preset"><span>Accessible view<small>One tap: larger text, high contrast, calm layout</small></span><span class="a11y-track" aria-hidden="true"></span></button>
+    <div role="group" aria-labelledby="a11y-text-head">
+      <p class="a11y-heading" id="a11y-text-head">Text</p>
+      <div class="a11y-group" role="group" aria-labelledby="a11y-size-label"><span id="a11y-size-label">Text size</span>
+        <div class="a11y-sizes"><button type="button" class="a11y-size" data-text="0" aria-pressed="true" aria-label="Default text size" style="font-size:14px">A</button><button type="button" class="a11y-size" data-text="1" aria-pressed="false" aria-label="Large text size" style="font-size:17px">A</button><button type="button" class="a11y-size" data-text="2" aria-pressed="false" aria-label="Extra large text size" style="font-size:21px">A</button></div></div>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="font"><span>Readable font<small>Atkinson Hyperlegible</small></span><span class="a11y-track" aria-hidden="true"></span></button>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="space"><span>Roomier text spacing</span><span class="a11y-track" aria-hidden="true"></span></button>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="links"><span>Underline links</span><span class="a11y-track" aria-hidden="true"></span></button>
+    </div>
+    <div role="group" aria-labelledby="a11y-display-head">
+      <p class="a11y-heading" id="a11y-display-head">Display</p>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="contrast"><span>High contrast</span><span class="a11y-track" aria-hidden="true"></span></button>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="calm"><span>Calm layout<small>No motion, tilt or texture</small></span><span class="a11y-track" aria-hidden="true"></span></button>
+    </div>
+    <button type="button" class="a11y-reset" id="a11y-reset">Reset all</button>
+  </section>
+  <button type="button" id="a11y-fab" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><path d="M7 10.5l5 1 5-1M12 11.5v3.5M9.5 20l2.5-5 2.5 5"/></svg>
+  </button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/InertiaPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollToPlugin.min.js"></script>
+<script src="../js/motion.js"></script>
+<script src="../js/ui.js"></script>
+</body>
+</html>

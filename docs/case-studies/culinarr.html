@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Culinarr — Piyush Jadhav</title>
+<meta name="description" content="Culinarr: group ordering for UK food halls, where everyone pays for what they ordered. Solo MSc project, tested with five people.">
+<script>document.documentElement.classList.add('js');try{var s=JSON.parse(localStorage.getItem('pj-a11y')||'{}'),r=document.documentElement;if(s.text)r.dataset.a11yText=s.text;['contrast','font','calm','links','space'].forEach(function(k){if(s[k])r.setAttribute('data-a11y-'+k,'')})}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;600&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="logo" href="../index.html" aria-label="Piyush Jadhav, home">piyush<b>.</b>jadhav</a>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="../index.html#work">work</a><a href="../index.html#contact">contact</a>
+  </nav>
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7 C 9 6, 15 8, 20 7"/><path class="l2" d="M4 12 C 9 13, 15 11, 20 12"/><path class="l3" d="M4 17 C 9 16, 15 18, 20 17"/></svg>
+  </button>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="wrap case-hero" id="top" data-toc="Overview" aria-labelledby="title">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <a class="back-link" href="../index.html#work">← All work</a>
+      <p class="mono">CASE STUDY · 6 MIN READ · MSc PROTOTYPING PROJECT</p>
+      <h1 class="h1" id="title" style="font-size:clamp(2.75rem,6vw,5.25rem)" data-reveal><span class="hl" data-hl data-now data-delay="0.6">Culinarr</span></h1>
+      <p class="lede" data-reveal>Group ordering for UK food halls. Everyone at the table orders from any stall on their own phone, pays for what they ordered, and sees when it’s ready. No app, no account.</p>
+      <dl class="facts" data-reveal>
+        <div class="sk"><dt>ROLE</dt><dd>Solo designer</dd></div>
+        <div class="sk"><dt>TIME</dt><dd>5 weeks</dd></div>
+        <div class="sk"><dt>TOOLS</dt><dd>Figma, FigJam</dd></div>
+        <div class="sk"><dt>TESTED</dt><dd>5 people · SUS 79.5</dd></div>
+      </dl>
+      <a class="btn dark" style="align-self:flex-start" href="https://tinyurl.com/culinarrprototype" target="_blank" rel="noopener" data-reveal>Try the prototype ↗<span class="sr"> (opens in new tab)</span></a>
+    </div>
+    <div class="link-diagram">
+      <div class="box sk paper" data-print data-now><p class="mono">WHAT I ASSUMED</p><b class="struck">Paying hurts</b><p>Splitting the bill at the end of the night.</p></div>
+      <div class="gap-row hand"><span class="dash" aria-hidden="true"></span><span data-reveal>the journey map<br>said otherwise</span></div>
+      <div class="box sk yellow" data-print data-now><p class="mono" style="color:#161616">WHAT I FOUND</p><b>It starts at the order</b><p>The bill is just where it shows.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="tldr-h">
+    <div class="title-row"><h2 class="h2" id="tldr-h" data-split>The 30-second version</h2><span class="hand">for the skimmers</span></div>
+    <div class="tldr sk" data-print>
+      <div><p class="mono">PROBLEM</p><p>Food hall QR ordering treats every diner as solo. A group ends up with one person guessing orders, food arriving in waves, and a split nobody thinks is fair.</p></div>
+      <div><p class="mono">WHAT I DID</p><p>Researched 6 food halls, 5 competitors and 20+ reviews, ran a Buy a Feature exercise with 3 people, then designed and tested a hi-fi prototype.</p></div>
+      <div class="sky"><p class="mono" style="color:#222">WHERE IT STANDS</p><p>Tested with 5 people: 84% task completion and a System Usability Scale (SUS) score of 79.5. Not yet tested in a real food hall.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="problem" data-toc="Problem" aria-labelledby="gap-h">
+    <div class="title-row"><h2 class="h2" id="gap-h" data-split>Built for groups, ordered one by one</h2></div>
+    <div class="stats" role="list">
+      <div class="stat sk" role="listitem" data-reveal><b data-count="31" data-suffix="%">31%</b><span>growth in UK food halls in a year, from 114 to 149 venues</span></div>
+      <div class="stat sk2" role="listitem" data-reveal><b data-count="37" data-suffix="%">37%</b><span>more spent on average when a bill is split equally</span></div>
+      <div class="stat sk yellow" role="listitem" data-reveal><b>3 of 6</b><span>food halls I researched had full QR ordering. None was built for a group</span></div>
+    </div>
+    <p class="mono sources">Sources: Premier Construction News (2026); Gneezy, Haruvy &amp; Yafe (2004); my own venue research.</p>
+    <div class="two">
+      <p class="lede" data-scrub-words>Reviews of Mackie Mayor and Altrincham Market House said little about ease of use. They talked about what was missing: no sign the order had arrived, no idea how long to wait, and no way to coordinate with the table.</p>
+      <p class="aside" data-reveal><b>Closest competitor:</b> me&amp;u has a group tab, but the venue has to switch it on and every diner has to download the app.</p>
+    </div>
+    <details class="more sk paper">
+      <summary><span>How I researched it <span class="mono">· venues, competitors, reviews</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <div class="table-wrap" role="region" aria-label="Food halls with QR ordering" tabindex="0"><table class="data-table">
+          <caption>Food halls with QR ordering</caption>
+          <thead><tr><th scope="col">Venue</th><th scope="col">Location</th><th scope="col">QR ordering</th><th scope="col">Platform</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mackie Mayor</th><td>Manchester</td><td>Full</td><td>me&amp;u</td></tr>
+            <tr><th scope="row">Altrincham Market House</th><td>Altrincham</td><td>Full</td><td>me&amp;u</td></tr>
+            <tr><th scope="row">Ormskirk Food Market</th><td>Lancashire</td><td>Full</td><td>Peazi</td></tr>
+            <tr><th scope="row">Boxpark Shoreditch</th><td>London</td><td>Drinks only</td><td>Proprietary</td></tr>
+            <tr><th scope="row">Market Halls Victoria</th><td>London</td><td>Drinks only</td><td>Proprietary</td></tr>
+            <tr><th scope="row">Kargo MKT</th><td>Salford</td><td>None</td><td>Counter service</td></tr>
+          </tbody>
+        </table></div>
+        <ul class="plain-list" style="margin-top:20px">
+          <li><b>Competitors:</b> me&amp;u, Sunday, Flipdish, Qlub and Ordr, compared on ordering flow, group features, dietary filtering, accessibility and pricing.</li>
+          <li><b>Ideas from outside food halls:</b> Uber Eats group ordering, Deliveroo order tracking, and Monzo and Splitwise bill splitting.</li>
+          <li><b>Reviews:</b> 20+ from Reddit, TripAdvisor and Google, coded with reflexive thematic analysis, plus a quick sentiment check across six themes.</li>
+          <li><b>Interviews:</b> I aimed for ten, but only two people replied. That wasn’t enough to analyse, so I left interviews out.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" id="journey" data-toc="Journey" aria-labelledby="journey-h">
+    <div class="title-row"><h2 class="h2" id="journey-h" data-split>One evening, five moments</h2><span class="hand">Adam’s night out, from the journey map</span></div>
+    <ol class="moments">
+      <li class="sk" data-reveal><span class="mono">PLANNING</span><b>Confident</b><p>Books a table for 10 and asks the group chat for orders.</p></li>
+      <li class="sk2" data-reveal><span class="mono">ORDERING</span><b>Anxious</b><p>Four people reply. He guesses for the rest.</p></li>
+      <li class="sk" data-reveal><span class="mono">AT THE TABLE</span><b>Stressed</b><p>Food arrives in waves. Someone takes the wrong burger.</p></li>
+      <li class="sk2" data-reveal><span class="mono">PAYMENT</span><b>Resigned</b><p>Puts it all on his card and splits it equally.</p></li>
+      <li class="sk" data-reveal><span class="mono">AFTERMATH</span><b>Frustrated</b><p>The non-drinkers felt it was unfair. He chases £11 transfers.</p></li>
+    </ol>
+    <div class="two">
+      <p class="lede" data-scrub-words>Payment and fairness drew the most notes and the strongest feelings in my affinity map. But most of those problems started earlier, when the group tried to coordinate. The bill is just where it shows.</p>
+      <p class="aside" data-reveal><b>So the order of work changed:</b> coordination first, payment second.</p>
+    </div>
+    <div class="pair">
+      <figure data-reveal><div class="wf media" style="aspect-ratio:1000/728"><img src="../images/case-studies/culinarr/cul-ordering.webp" alt="Illustration of friends round a table, each wanting something different: noodles, a taco platter, Indian, just drinks, and two left confused." loading="lazy" decoding="async" width="1000" height="728"><span aria-hidden="true">ordering</span></div><figcaption><b>Where it starts</b>Everyone wants something different.</figcaption></figure>
+      <figure data-reveal><div class="wf media" style="aspect-ratio:1000/738"><img src="../images/case-studies/culinarr/cul-paying.webp" alt="Illustration of two friends at a table, one working out the bill on a phone calculator." loading="lazy" decoding="async" width="1000" height="738"><span aria-hidden="true">paying</span></div><figcaption><b>Where it shows</b>The calculator comes out at the end.</figcaption></figure>
+    </div>
+    <details class="more sk paper">
+      <summary><span>See Adam’s full journey map</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <div class="wf media" style="aspect-ratio:1600/846;margin-top:16px"><img src="../images/case-studies/culinarr/journey-map-adam.webp" alt="Adam’s journey map across planning, ordering, at the table, payment and aftermath. His mood drops from confident to anxious once ordering starts, and stays low until after paying." loading="lazy" decoding="async" width="1600" height="846"><span aria-hidden="true">journey map</span></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" id="people" data-toc="People" aria-labelledby="people-h">
+    <div class="title-row"><h2 class="h2" id="people-h" data-split>Adam and Zara</h2><span class="hand">who I designed for</span></div>
+    <div class="personas">
+      <div class="persona sk paper" data-reveal><div class="wf media cover"><img src="../images/case-studies/culinarr/persona_adam.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">Adam</span></div><div><b>Adam Warren, 28 · the organiser</b><p class="mono">UX DESIGN CONSULTANT, PRESTON</p><ul class="broke"><li>The system treats him as a solo user.</li><li>He can’t see who has ordered and who hasn’t.</li><li>Chasing payments afterwards is socially exhausting.</li></ul></div></div>
+      <div class="persona sk2 paper" data-reveal><div class="wf media cover"><img src="../images/case-studies/culinarr/persona_zara.avif" alt="" loading="lazy" decoding="async"><span aria-hidden="true">Zara</span></div><div><b>Zara Lowe, 23 · dyslexic, non-drinker</b><p class="mono">FREELANCE PHOTOGRAPHER, LEEDS</p><ul class="broke"><li>Dense menus with no images or hierarchy.</li><li>Dietary tags buried in long descriptions.</li><li>Equal splits charge her for drinks she never ordered.</li></ul></div></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="hmw-h">
+    <h2 class="sr" id="hmw-h">How might we</h2>
+    <p class="mono">HOW MIGHT WE</p>
+    <p class="statement" style="margin-top:12px" data-scrub-words>help a group order from different stalls, track their food and split the bill fairly, without planning ahead, downloading an app or one person paying?</p>
+    <p class="mono group-label">BUY A FEATURE · 3 PEOPLE · £100 EACH FOR £140 OF FEATURES</p>
+    <div class="stats" role="list">
+      <div class="stat sk" role="listitem" data-reveal><b>3 of 3</b><span>bought QR access and no app download</span></div>
+      <div class="stat sk2" role="listitem" data-reveal><b>2 of 3</b><span>bought order tracking</span></div>
+      <div class="stat sk yellow" role="listitem" data-reveal><b>0 of 3</b><span>bought joining a group session, so I moved it from Must have to Should have</span></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="decisions" data-hscroll data-toc="Decisions" aria-labelledby="dec-h">
+    <div class="title-row"><h2 class="h2" id="dec-h">Three decisions</h2><span class="hand h-only">keep scrolling, they slide past</span></div>
+    <div class="decisions-viewport" data-viewport>
+      <div class="decisions-track" data-track>
+        <article class="decision sk paper tall-shot" aria-labelledby="d1">
+          <p class="n" aria-hidden="true">1</p>
+          <div data-pop><h3 class="h3" id="d1">One basket, everyone’s name on their items</h3><p>Everyone orders from their own phone into one shared basket, grouped by person. Adam can see who has ordered, and the app knows whose items are whose.</p><p><b>Cost:</b> everyone has to join first. Joining scored 0 of 3 in Buy a Feature, so I kept it to one screen.</p></div>
+          <div class="wf media tall" style="aspect-ratio:320/784"><img src="../images/case-studies/culinarr/decision-shared-cart.webp" alt="Group cart with each person’s items under their name: Adam £19, Vincent £22 and Dan £16.50, with a Continue button." loading="lazy" decoding="async" width="320" height="784"><span aria-hidden="true">shared cart</span></div>
+        </article>
+        <article class="decision sk paper tall-shot" aria-labelledby="d2">
+          <p class="n" aria-hidden="true">2</p>
+          <div data-pop><h3 class="h3" id="d2">Pay for what you ordered, by default</h3><p>Itemised by default, with an equal split as the other option. Everyone sees the breakdown before anyone pays, so the fair split takes no extra work.</p><p><b>Cost:</b> shared plates can’t be split between chosen people. That hybrid was too complex for this prototype.</p></div>
+          <div class="wf media tall bare" style="aspect-ratio:320/784"><img src="../images/case-studies/culinarr/decision-my-share.webp" alt="How to split screen: Pay for what I ordered is recommended and selected, Split equally is the other option, and everyone’s share is listed below." loading="lazy" decoding="async" width="320" height="784"><span aria-hidden="true">my share</span></div>
+        </article>
+        <article class="decision sk paper tall-shot" aria-labelledby="d3">
+          <p class="n" aria-hidden="true">3</p>
+          <div data-pop><h3 class="h3" id="d3">One card for every vendor</h3><p>A burger stall, a noodle bar and a cocktail bar had to feel like one product. Every vendor uses the same card; variety comes from their photos.</p><p><b>Cost:</b> vendors get less control over how they look.</p><p class="hand" style="font-size:1.1rem">tried neobrutalism first. it didn’t match the maturity of the project</p></div>
+          <div class="wf media tall bare" style="aspect-ratio:320/784;background-color:#fff"><img src="../images/case-studies/culinarr/decision-vendor-cards.webp" alt="Delight Food Hall menu, with Shifu Noodle Bar and Olio Pizzeria on matching cards showing a photo, wait time and rating." loading="lazy" decoding="async" width="320" height="784"><span aria-hidden="true">vendor cards</span></div>
+        </article>
+      </div>
+    </div>
+    <div class="dec-controls" data-dec-controls><button type="button" data-prev aria-label="Previous decision">←</button><button type="button" data-next aria-label="Next decision">→</button></div>
+    <div class="ways" data-reveal>
+      <h3 class="h3" id="ways-h">Four ways to split a bill <span class="mono">· three ruled out</span></h3>
+      <div class="options" role="list">
+        <div class="opt no sk" role="listitem"><b>Host sets the split</b><p>One person has too much power, and latecomers get no say.</p></div>
+        <div class="opt no sk2" role="listitem"><b>Group vote</b><p>Adds friction before anyone has seen the menu.</p></div>
+        <div class="opt no sk" role="listitem"><b>Hybrid</b><p>Personal items plus shared plates. Too complex for the scope.</p></div>
+        <div class="opt yes sk2 yellow" role="listitem"><p class="mono" style="color:#161616">CHOSEN</p><b>Itemised by default</b><p>Honest about each person’s total, with equal split as an option.</p></div>
+      </div>
+    </div>
+    <details class="more sk paper">
+      <summary><span>Sketches first <span class="mono">· paper ideas before Figma</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <div class="wf media" style="aspect-ratio:1400/865;margin-top:16px"><img src="../images/case-studies/culinarr/cul-sketches.webp" alt="Paper sketches: joining by QR as a pop-up or its own screen, a bill-splitting flow from pay for myself or equal split to payment done, a dietary filter panel, and a page of menu layouts including the neobrutalist and mind-map ideas." loading="lazy" decoding="async" width="1400" height="865"><span aria-hidden="true">paper sketches</span></div>
+      </div>
+    </details>
+    <details class="more sk paper">
+      <summary><span>A style I dropped <span class="mono">· neobrutalism</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <div class="neo">
+          <div class="wf media" style="aspect-ratio:1/1"><img src="../images/case-studies/culinarr/01-neo.avif" alt="The dropped neobrutalist version: a name entry screen with a heavy grid background and thick black borders." loading="lazy" decoding="async" width="1080" height="1080"><span aria-hidden="true">the dropped neobrutalist version</span></div>
+          <!-- DRAFT copy: Piyush to rewrite -->
+          <p>My first visual direction was neobrutalist, with thick black borders and a heavy grid. It didn’t match the maturity of the project, so I moved to a calmer style with one card for every vendor.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" id="flows" data-toc="Flows" aria-labelledby="flows-h">
+    <div class="title-row"><h2 class="h2" id="flows-h" data-split>The evening, on one phone</h2><span class="hand">four flows, press play on any</span></div>
+    <div class="evening">
+      <div class="ev-phone">
+        <div class="ev-stack"></div>
+        <ol class="ev-dots"><li></li><li></li><li></li><li></li></ol>
+      </div>
+      <ol class="ev-steps">
+        <li class="ev-step" data-step="0"><span class="n">01 · ARRIVE</span><h3 class="h3">Create a group</h3><p>Scan the QR at the table, enter a first name and start a group. Others join by scanning the host’s screen, a room code or a link.</p><div class="wf media vid" style="aspect-ratio:420/1000"><img src="../images/case-studies/culinarr/flow-create-poster.jpg" alt="Create flow: scanning the table’s QR code opens Delight Food Hall and starts a group session." loading="lazy" decoding="async" width="420" height="1000"><video muted loop playsinline preload="none" aria-hidden="true"><source src="../images/case-studies/culinarr/flow-create.mp4" type="video/mp4"></video><button type="button" class="gif-btn" hidden>Play animation</button><span aria-hidden="true">create</span></div></li>
+        <li class="ev-step" data-step="1"><span class="n">02 · ORDER</span><h3 class="h3">Browse every stall</h3><p>One menu for the whole hall, with photos and prices, and one dietary filter that works across every vendor.</p><div class="wf media vid" style="aspect-ratio:420/1000"><img src="../images/case-studies/culinarr/flow-browse-poster.jpg" alt="Browse flow: scrolling the stalls in the hall and filtering the menu by diet." loading="lazy" decoding="async" width="420" height="1000"><video muted loop playsinline preload="none" aria-hidden="true"><source src="../images/case-studies/culinarr/flow-browse.mp4" type="video/mp4"></video><button type="button" class="gif-btn" hidden>Play animation</button><span aria-hidden="true">browse</span></div></li>
+        <li class="ev-step" data-step="2"><span class="n">03 · PAY</span><h3 class="h3">Pay your share</h3><p>Choose “Pay for what I ordered” or split equally, see everyone’s share, then pay. The table’s remaining balance updates as people pay.</p><div class="wf media vid" style="aspect-ratio:420/1000"><img src="../images/case-studies/culinarr/flow-pay-poster.jpg" alt="Pay flow: the group cart, choosing Pay for what I ordered, then paying £19." loading="lazy" decoding="async" width="420" height="1000"><video muted loop playsinline preload="none" aria-hidden="true"><source src="../images/case-studies/culinarr/flow-pay.mp4" type="video/mp4"></video><button type="button" class="gif-btn" hidden>Play animation</button><span aria-hidden="true">pay</span></div></li>
+        <li class="ev-step" data-step="3"><span class="n">04 · EAT</span><h3 class="h3">Track each stall</h3><p>Every stall’s order shows Received, Preparing or Ready, using shape, colour and a label, so status never depends on colour alone.</p><div class="wf media vid" style="aspect-ratio:420/1000"><img src="../images/case-studies/culinarr/flow-track-poster.jpg" alt="Track flow: each stall’s order moving from Received to Preparing to Ready." loading="lazy" decoding="async" width="420" height="1000"><video muted loop playsinline preload="none" aria-hidden="true"><source src="../images/case-studies/culinarr/flow-track.mp4" type="video/mp4"></video><button type="button" class="gif-btn" hidden>Play animation</button><span aria-hidden="true">track</span></div></li>
+      </ol>
+    </div>
+    <details class="more sk paper">
+      <summary><span>The whole prototype <span class="mono">· every screen and link in Figma</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <div class="wf media" style="aspect-ratio:1800/720;margin-top:16px"><img src="../images/case-studies/culinarr/cul-prototype-map.webp" alt="Figma prototype map with five labelled flows, main flow, add to cart, payment, live status and an alternate solution, each a row of linked screens." loading="lazy" decoding="async" width="1800" height="720"><span aria-hidden="true">prototype map</span></div>
+        <p style="margin:12px 0 0;font-size:.92rem">Five flows: the main flow, add to cart, payment, live status, and an alternate split solution.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" id="accessibility" data-toc="Accessibility" aria-labelledby="a11y-h">
+    <div class="media-split">
+      <div class="wf media bare" style="aspect-ratio:1054/678" data-reveal><img src="../images/case-studies/culinarr/accessibility-screens-cut.webp" alt="Three accessibility settings screens: text size and display modes, the dyslexia-friendly font switched on, and colour vision options with an order status preview that uses icons and labels." loading="lazy" decoding="async" width="1054" height="678"><span aria-hidden="true">accessibility settings</span></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h2 class="h2" id="a11y-h" data-split>Designed for people like Zara</h2>
+        <p class="lede">No food hall QR system Zara had used offered any accessibility settings. Culinarr has text size, a dyslexia-friendly font (OpenDyslexic), a simplified menu view and a colour vision preview, built to Web Content Accessibility Guidelines (WCAG) 2.1 level AA.</p>
+        <p class="hand" style="font-size:1.3rem;margin:0" data-reveal>accessibility was a constraint from the start, not a final check</p>
+      </div>
+    </div>
+    <details class="more sk paper">
+      <summary><span>The colour audit <span class="mono">· 7 fixes for WCAG 1.4.1</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9 C 9 12, 10 13, 12 15 C 14 13, 15 12, 18 9"/></svg></summary>
+      <div class="more-body">
+        <p style="margin:14px 0 0;font-size:.95rem">WCAG 1.4.1 says colour must never be the only way information is shown. These elements broke that rule, and this is how I fixed them.</p>
+        <div class="table-wrap" role="region" aria-label="Colour audit fixes" tabindex="0"><table class="data-table">
+          <caption class="sr">Elements that relied on colour alone, and the fixes</caption>
+          <thead><tr><th scope="col">Element</th><th scope="col">The problem</th><th scope="col">The fix</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Status dots</th><td>Colour only: grey, amber, green</td><td>Shapes added: hollow circle, filled square, circle with a tick</td></tr>
+            <tr><th scope="row">Progress steps</th><td>Colour only: green, black, grey</td><td>Symbols added: tick, arrow, hollow circle</td></tr>
+            <tr><th scope="row">Vendor wait time</th><td>Green implied speed</td><td>Text only, in red</td></tr>
+            <tr><th scope="row">Active filter chips</th><td>Two different active colours</td><td>One consistent active style</td></tr>
+            <tr><th scope="row">Receipt total</th><td>Green implied paid</td><td>A tick and a “Paid” label</td></tr>
+            <tr><th scope="row">Dietary tags</th><td>9px, below a readable size</td><td>11px, with a border</td></tr>
+            <tr><th scope="row">Group tracker badges</th><td>Colour only</td><td>Symbols added: hourglass, hollow circle, tick</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mono" style="margin-top:16px">TEXT COLOURS ON WHITE: #E31E08 4.71:1 · #1B1B1B 17.22:1 · #4A4A4A 8.86:1 · #6B7280 4.83:1 (AA NEEDS 4.5:1)</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap sec" id="testing" data-toc="Testing" aria-labelledby="test-h">
+    <div class="title-row"><h2 class="h2" id="test-h" data-split>What testing showed</h2><span class="hand">five people, in person</span></div>
+    <div class="media-split" style="align-items:start;margin-top:20px">
+      <div class="test-photos">
+        <div class="wf media cover" style="aspect-ratio:3/4;"><img src="../images/case-studies/culinarr/testing-session.webp" alt="A participant testing the Culinarr prototype on a laptop during an in-person session." loading="lazy" decoding="async" width="900" height="1200"><span aria-hidden="true">testing session</span></div>
+        <div class="wf media cover" style="aspect-ratio:9/16;"><img src="../images/case-studies/culinarr/testing-phone.webp" alt="A participant holding a phone showing the Delight Food Hall menu in the prototype." loading="lazy" decoding="async" width="900" height="1600"><span aria-hidden="true">prototype on a phone</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="stats two" role="list" style="margin-top:0">
+          <div class="stat sk" role="listitem" data-reveal><b data-count="84" data-suffix="%">84%</b><span>task completion, against an 80% target</span></div>
+          <div class="stat sk2" role="listitem" data-reveal><b data-count="79.5">79.5</b><span>average SUS score, against a target of 75</span></div>
+        </div>
+        <p class="lede">Learning it was easy: nobody felt they’d need technical support (1.6 out of 5). The difficulties were mainly around filtering. P3 and P5 had 40% error rates, above my target.</p>
+      </div>
+    </div>
+    <div class="chart">
+      <h3 class="h3">Task completion</h3>
+      <ul class="bars" aria-label="Task completion by task">
+        <li><span class="label">Scan the QR and create a session</span><span class="track" aria-hidden="true"><span class="fill" style="--v:100%" data-fill></span><span class="target"></span></span><b>100%</b></li>
+        <li><span class="label">Choose how to split</span><span class="track" aria-hidden="true"><span class="fill" style="--v:100%" data-fill></span><span class="target"></span></span><b>100%</b></li>
+        <li><span class="label">Browse the menu and order</span><span class="track" aria-hidden="true"><span class="fill" style="--v:80%" data-fill></span><span class="target"></span></span><b>80%</b></li>
+        <li><span class="label">Pay for your own items</span><span class="track" aria-hidden="true"><span class="fill" style="--v:80%" data-fill></span><span class="target"></span></span><b>80%</b></li>
+        <li class="low"><span class="label">Set dietary filters</span><span class="track" aria-hidden="true"><span class="fill" style="--v:60%" data-fill></span><span class="target"></span></span><b>60%</b></li>
+      </ul>
+      <p class="mono bars-key"><span><i></i>80% target</span></p>
+    </div>
+    <div class="chart">
+      <h3 class="h3">SUS score by person</h3>
+      <ul class="bars" aria-label="System Usability Scale score by participant">
+        <li><span class="label">P1</span><span class="track" aria-hidden="true"><span class="fill" style="--v:82.5%" data-fill></span><span class="target" style="left:75%"></span></span><b>82.5</b></li>
+        <li><span class="label">P2</span><span class="track" aria-hidden="true"><span class="fill" style="--v:95%" data-fill></span><span class="target" style="left:75%"></span></span><b>95.0</b></li>
+        <li class="low"><span class="label">P3</span><span class="track" aria-hidden="true"><span class="fill" style="--v:72.5%" data-fill></span><span class="target" style="left:75%"></span></span><b>72.5</b></li>
+        <li><span class="label">P4</span><span class="track" aria-hidden="true"><span class="fill" style="--v:80%" data-fill></span><span class="target" style="left:75%"></span></span><b>80.0</b></li>
+        <li class="low"><span class="label">P5</span><span class="track" aria-hidden="true"><span class="fill" style="--v:67.5%" data-fill></span><span class="target" style="left:75%"></span></span><b>67.5</b></li>
+      </ul>
+      <p class="mono bars-key"><span><i></i>75 target · 3 of 5 above it</span></p>
+    </div>
+    <div class="ba">
+      <figure data-reveal><div class="wf media" style="aspect-ratio:4/3"><img src="../images/case-studies/culinarr/c_1.avif" alt="Before: the Olio Pizzeria menu with the dietary filter as an unlabelled icon." loading="lazy" decoding="async" width="900" height="675"><span aria-hidden="true">before</span></div><figcaption><span class="mono">BEFORE</span>The dietary filter as an unlabelled icon.</figcaption></figure>
+      <figure data-reveal><div class="wf media" style="aspect-ratio:4/3"><img src="../images/case-studies/culinarr/c_2.avif" alt="After: the same menu with a red button labelled Filter by diet." loading="lazy" decoding="async" width="900" height="675"><span aria-hidden="true">after</span></div><figcaption><span class="mono">AFTER</span>A button labelled “Filter by diet”.</figcaption></figure>
+    </div>
+    <p class="aside" style="margin-top:22px" data-reveal><b>From a testing conversation:</b> one participant asked what happens if one person pays for their own order while three split the rest. Now the split can change after someone has paid, and the remaining amount adjusts.</p>
+  </section>
+
+  <section class="wrap sec media-split" style="align-items:start" id="outcome" data-toc="Outcome" aria-labelledby="landed-h">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <h2 class="h2" id="landed-h" data-split>Where it landed</h2>
+      <p class="lede">The prototype met its targets and gets the core idea across: individual ordering, visible dietary options and a fair way to pay. Ordering and dietary filtering still need refining before anything goes further.</p>
+      <p class="lede">It was also my first structured usability study, start to finish. Five people felt small, until the same problems kept turning up in separate sessions.</p>
+      <span class="stamp-wrap"><span class="stamp" data-stamp>NOT TESTED IN A REAL FOOD HALL</span></span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p class="mono">THE LIMITS, AND WHAT I’D DO NEXT</p>
+      <div class="note yellow tilt-r" data-drag style="max-width:380px">
+        <p class="t">Test it somewhere loud.</p>
+        <p>Testing was in a quiet room. A real food hall has noise, hungry groups and poor signal.</p>
+      </div>
+      <div class="note sky tilt-l" style="max-width:380px">
+        <p class="t">A wider, bigger group.</p>
+        <p>Testers were university peers and friends, more digitally confident than most diners. Buy a Feature had three people.</p>
+      </div>
+      <div class="note paper tilt-r" style="max-width:380px">
+        <p class="t">Assistive technology and a second round.</p>
+        <p>It hasn’t been tested with screen reader users yet, and it only supports one round of ordering.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact" aria-label="Next steps">
+    <div class="next">
+      <a class="sk paper" href="dwp.html"><span class="mono">NEXT PROJECT</span><span class="big">DWP Bereavement Redesign →</span></a>
+      <a class="sk ink" href="mailto:work.piyushjadhav@outlook.com" style="box-shadow:5px 5px 0 #2F5BEA"><span class="mono" style="color:#D6D6D2">WANT THE FULL PROCESS? I’M HAPPY TO WALK YOU THROUGH IT</span><span class="big" style="overflow-wrap:anywhere">work.piyushjadhav@outlook.com</span></a>
+    </div>
+  </section>
+</main>
+<footer class="wrap site-foot">
+  <div class="sf-row">
+    <a class="sf-logo" href="../index.html" aria-label="Piyush Jadhav, home">piyush<b>.</b>jadhav</a>
+    <span class="clock"><i aria-hidden="true"></i><span data-clock>Preston, UK</span></span>
+    <a class="to-top sf-top" href="#top" data-to-top aria-label="Back to top"><span class="a">Back to top ↑</span><span class="b" aria-hidden="true">Up we go ↑</span></a>
+  </div>
+  <p class="sf-credit">© 2026 Piyush Jadhav</p>
+</footer>
+<div class="page-end" aria-hidden="true"></div>
+
+<div id="a11y-widget">
+  <section id="a11y-panel" aria-labelledby="a11y-title" hidden>
+    <h2 id="a11y-title">Accessibility</h2>
+    <button type="button" class="a11y-row a11y-row--preset" role="switch" aria-checked="false" id="a11y-preset"><span>Accessible view<small>One tap: larger text, high contrast, calm layout</small></span><span class="a11y-track" aria-hidden="true"></span></button>
+    <div role="group" aria-labelledby="a11y-text-head">
+      <p class="a11y-heading" id="a11y-text-head">Text</p>
+      <div class="a11y-group" role="group" aria-labelledby="a11y-size-label"><span id="a11y-size-label">Text size</span>
+        <div class="a11y-sizes"><button type="button" class="a11y-size" data-text="0" aria-pressed="true" aria-label="Default text size" style="font-size:14px">A</button><button type="button" class="a11y-size" data-text="1" aria-pressed="false" aria-label="Large text size" style="font-size:17px">A</button><button type="button" class="a11y-size" data-text="2" aria-pressed="false" aria-label="Extra large text size" style="font-size:21px">A</button></div></div>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="font"><span>Readable font<small>Atkinson Hyperlegible</small></span><span class="a11y-track" aria-hidden="true"></span></button>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="space"><span>Roomier text spacing</span><span class="a11y-track" aria-hidden="true"></span></button>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="links"><span>Underline links</span><span class="a11y-track" aria-hidden="true"></span></button>
+    </div>
+    <div role="group" aria-labelledby="a11y-display-head">
+      <p class="a11y-heading" id="a11y-display-head">Display</p>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="contrast"><span>High contrast</span><span class="a11y-track" aria-hidden="true"></span></button>
+      <button type="button" class="a11y-row" role="switch" aria-checked="false" data-flag="calm"><span>Calm layout<small>No motion, tilt or texture</small></span><span class="a11y-track" aria-hidden="true"></span></button>
+    </div>
+    <button type="button" class="a11y-reset" id="a11y-reset">Reset all</button>
+  </section>
+  <button type="button" id="a11y-fab" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><path d="M7 10.5l5 1 5-1M12 11.5v3.5M9.5 20l2.5-5 2.5 5"/></svg>
+  </button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/InertiaPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollToPlugin.min.js"></script>
+<script src="../js/motion.js"></script>
+<script src="../js/ui.js"></script>
+</body>
+</html>
