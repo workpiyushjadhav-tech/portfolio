@@ -425,6 +425,42 @@
     $('[data-next]', ctrl).addEventListener('click', () => step(1));
   });
 
+  /* ---------- Click to expand: an image box marked data-zoom opens full size in a dialog.
+     Esc, the close button or a click outside closes it, and focus goes back to the image. ---------- */
+  {
+    const boxes = $$('.media[data-zoom]');
+    if (boxes.length && window.HTMLDialogElement) {
+      const dlg = document.createElement('dialog');
+      dlg.className = 'zoom-dlg';
+      dlg.setAttribute('aria-labelledby', 'zoom-title');
+      dlg.innerHTML = '<div class="zoom-top"><p class="zoom-title" id="zoom-title"></p>' +
+        '<span class="zoom-acts"><a class="zoom-full" target="_blank" rel="noopener">Full size <span aria-hidden="true">↗</span><span class="sr"> (opens in new tab)</span></a>' +
+        '<button type="button" class="zoom-x" autofocus>Close <span aria-hidden="true">✕</span></button></span></div>' +
+        '<div class="zoom-body"><img alt=""></div>';
+      document.body.append(dlg);
+      const big = $('img', dlg), title = $('.zoom-title', dlg), full = $('.zoom-full', dlg);
+      let opener = null;
+      boxes.forEach(box => {
+        const img = $('img', box); if (!img) return;
+        const fig = box.closest('figure'), name = fig && $('figcaption b', fig);
+        const label = name ? name.textContent.trim() : (box.dataset.zoom || 'Image');
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'zoom-btn';
+        btn.setAttribute('aria-label', 'Expand: ' + label);
+        const chip = document.createElement('span');
+        chip.className = 'zoom-chip'; chip.setAttribute('aria-hidden', 'true'); chip.textContent = '⤢ Expand';
+        btn.append(chip); box.append(btn);
+        btn.addEventListener('click', () => {
+          big.src = full.href = img.currentSrc || img.src; big.alt = img.alt; title.textContent = label;
+          opener = btn; dlg.showModal(); dlg.scrollTop = 0;
+        });
+      });
+      $('.zoom-x', dlg).addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', () => { big.removeAttribute('src'); if (opener) opener.focus({ preventScroll: true }); });
+    }
+  }
+
   /* ---------- Footer: Preston clock and back to top (from the original site) ---------- */
   {
     const clocks = $$('[data-clock]');
