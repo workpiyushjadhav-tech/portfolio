@@ -616,7 +616,7 @@ html[data-a11y-calm] .media::after{display:none}
   .q-card{width:calc(100% - 28px)}
   .c-controls{gap:4px}
   /* off the clock: a swipe row of polaroids */
-  .table,.table.is-scattered{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:auto;border:0;background:none;gap:16px;padding:14px 6px 18px;margin-inline:-6px;scrollbar-width:none}
+  .table,.table.is-scattered{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:auto;border:0;background:none;gap:16px;padding:22px 10px 44px;margin-inline:-10px;scrollbar-width:none}
   .table::-webkit-scrollbar{display:none}
   .table .polaroid,.is-scattered .polaroid{position:relative;flex:0 0 62%;width:auto;scroll-snap-align:center;cursor:default}
   .table .polaroid:nth-child(odd){transform:rotate(-2deg)}.table .polaroid:nth-child(even){transform:rotate(2deg)}
