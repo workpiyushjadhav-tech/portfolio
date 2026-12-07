@@ -162,9 +162,9 @@
   }
 
   /* ---------- Story: the timeline line draws down on tablet and mobile ---------- */
-  /* ---------- Things I know: floating pills (tablet/desktop) or scrolling rows (mobile) ---------- */
+  /* ---------- Things I know: floating pills (tablet/desktop) or small static pills (mobile, reduced motion) ---------- */
   /* ---------- Off the clock: scattered table (tablet/desktop), swipe row on mobile ---------- */
-  const board = $('[data-skills-board]'), rows = $('.marquee-rows'), pauseBtn = $('[data-pause-skills]'), shuffleSkills = $('[data-shuffle-skills]');
+  const board = $('[data-skills-board]'), pauseBtn = $('[data-pause-skills]'), shuffleSkills = $('[data-shuffle-skills]');
   const table = $('[data-table]'), shufflePhotos = $('[data-shuffle]');
   let paused = false, live = [];
   const setPaused = p => {
@@ -205,8 +205,21 @@
       const cleanups = [];
       live = [];
 
-      // Story line.
+      // Story line: runs from the first dot to the last one (shown below 1024px).
       const line = $('.flow-line');
+      if (line && !ctx.conditions.desktop) {
+        const steps = $$('.flow .step');
+        const fit = () => {
+          const a = steps[0], b = steps[steps.length - 1];
+          if (!a || !b) return;
+          line.style.top = (a.offsetTop + 28) + 'px';
+          line.style.bottom = 'auto';
+          line.style.height = (b.offsetTop - a.offsetTop) + 'px';
+        };
+        fit();
+        const ro = new ResizeObserver(fit); steps.forEach(s => ro.observe(s));
+        cleanups.push(() => { ro.disconnect(); line.style.top = line.style.bottom = line.style.height = ''; });
+      }
       if (line && motion && !ctx.conditions.desktop) {
         gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.flow', start: 'top 75%', end: 'bottom 60%', scrub: 0.5 } });
       }
@@ -240,20 +253,7 @@
           const ro = new ResizeObserver(() => { if (board.clientWidth === lastW) return; lastW = board.clientWidth; scatter(board, pills); pills.forEach(p => gsap.set(p, { x: p._spot.x, y: p._spot.y })); });
           ro.observe(board);
           cleanups.push(() => { ro.disconnect(); drags.forEach(d => d.kill()); board.classList.remove('is-floating'); board.style.height = ''; gsap.set(pills, { clearProps: 'all' }); });
-        } else if (mobile && rows && motion) {
-          // Three rows drifting in opposite directions, built from the same pills.
-          rows.classList.remove('no-marquee');
-          const rowEls = $$('.m-row', rows);
-          rowEls.forEach((r, i) => {
-            Array.from(r.children).forEach(ch => { const c = ch.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.dataset.clone = '1'; r.appendChild(c); });
-            const loop = gsap.fromTo(r, { xPercent: i % 2 ? -50 : 0 }, { xPercent: i % 2 ? 0 : -50, ease: 'none', repeat: -1, duration: 34 + i * 6 });
-            live.push(loop);
-          });
-          if (pauseBtn) pauseBtn.hidden = false;
-          if (shuffleSkills) shuffleSkills.hidden = true;
-          cleanups.push(() => { $$('[data-clone]', rows).forEach(c => c.remove()); gsap.set(rowEls, { clearProps: 'all' }); });
         } else {
-          if (rows) rows.classList.add('no-marquee');
           if (pauseBtn) pauseBtn.hidden = true;
           if (shuffleSkills) shuffleSkills.hidden = true;
         }
