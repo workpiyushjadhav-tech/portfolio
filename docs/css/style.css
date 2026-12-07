@@ -137,12 +137,14 @@ a.chip{min-height:var(--tap)}
 .board.is-floating{--board-h:420px;display:block;height:420px;border:2px dashed #A9AFBA;border-radius:18px;background:rgba(255,255,255,.45);overflow:hidden}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:var(--line);border-radius:999px;font:500 .9rem/1.1 var(--sans);color:var(--ink);background:var(--paper);white-space:nowrap;box-shadow:2px 2px 0 var(--ink);touch-action:none;user-select:none}
 .is-floating .pill{position:absolute;left:0;top:0;cursor:grab}
+.board:not(.is-floating) .pill{touch-action:auto;user-select:text}
+.toolkit-hand,.off-hand{display:none}
+#toolkit:has(.board.is-floating) .toolkit-hand,section:has(.table.is-scattered) .off-hand{display:inline}
 .is-floating .pill:active{cursor:grabbing}
 .pill[data-g=research]{background:var(--sky)}.pill[data-g=design]{background:#FFF1B8}.pill[data-g=a11y]{background:var(--mint)}.pill[data-g=team]{background:var(--coral)}.pill[data-g=tools]{background:var(--paper)}
 .pill.big{font-size:1.05rem;padding:10px 18px;font-weight:700}
 .board-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 .board-bar .btns{display:flex;gap:10px;flex-wrap:wrap}
-.marquee-rows{display:none}
 
 /* carousel: all cards share one grid cell, so they are always the same height */
 .carousel{position:relative;margin-top:28px;overflow-x:clip;padding-block:8px 4px}
@@ -271,7 +273,8 @@ html[data-a11y-calm] .wf{display:grid;place-items:center;background:#F1F2F0}
 .decision{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:24px;box-shadow:5px 5px 0 var(--ink);align-items:start}
 .decision .n{margin:0;font-weight:800;font-size:4.25rem;line-height:.8;color:transparent;-webkit-text-stroke:2px var(--ink)}
 .decision .wf{aspect-ratio:16/10}
-.decision .wf.tall{width:200px;max-width:100%;justify-self:start}
+.decision .wf.tall{width:200px;max-width:100%;justify-self:center}
+.is-h .decision .wf.tall{justify-self:start}
 .is-h .decision.tall-shot{grid-template-columns:80px minmax(0,1fr) 200px;grid-template-rows:auto}
 .is-h .decision.tall-shot .wf.tall{grid-column:3;grid-row:1}
 .decision p{margin:0;font-size:.95rem;line-height:1.55}
@@ -524,9 +527,10 @@ html[data-a11y-calm] .media::after{display:none}
   /* story: vertical timeline with a line that draws down */
   .flow{position:relative;grid-template-columns:minmax(0,1fr);gap:18px;padding-left:44px}
   .flow .arrow{display:none}
-  .flow-line{display:block;position:absolute;left:14px;top:8px;bottom:8px;width:3px;background:var(--ink);transform-origin:top;border-radius:2px}
+  .flow-line{display:block;position:absolute;left:14px;top:28px;bottom:28px;width:3px;background:var(--ink);transform-origin:top;border-radius:2px}
   .flow .step{position:relative}
-  .flow .step::before{content:"";position:absolute;left:-39px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--hl);border:var(--line)}
+  .flow .step::before{content:"";box-sizing:border-box;position:absolute;left:-36.5px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:var(--line)}
+  .flow .step.now::before{left:-38.5px;top:18px;width:20px;height:20px;background:var(--hl);border-width:2px}
   .branch{justify-content:flex-start;padding:0 0 0 44px}
   .board.is-floating{--board-h:440px}
   .q-card{width:min(560px,72%)}
@@ -581,7 +585,7 @@ html[data-a11y-calm] .media::after{display:none}
   .site-nav a:last-child{border-bottom:0}
   .site-header.menu-open .site-nav{opacity:1;visibility:visible;transform:none;transition-delay:0s}
   .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:32px}
-  .portrait{max-width:min(260px,72%);justify-self:start;margin-left:6px}
+  .portrait{max-width:min(260px,72%);justify-self:center}
   .actions .btn{flex:1 1 auto}
   /* skills: accordion */
   .skill-list{grid-template-columns:minmax(0,1fr);gap:0;border-top:var(--line)}
@@ -590,9 +594,7 @@ html[data-a11y-calm] .media::after{display:none}
   .skill summary{cursor:pointer;padding-top:0;min-height:56px}
   .skill .chev{display:block}
   /* projects: swipeable row of cards */
-  .filters{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin-inline:-2px;scrollbar-width:none}
-  .filters::-webkit-scrollbar{display:none}
-  .filters button{scroll-snap-align:start}
+  .filters{gap:8px}
   .projects{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 4px 14px;margin-inline:-4px;scrollbar-width:none}
   .projects::-webkit-scrollbar{display:none}
   .projects>.project{flex:0 0 86%;scroll-snap-align:center}
@@ -602,15 +604,14 @@ html[data-a11y-calm] .media::after{display:none}
   .swipe-bar .btns{display:flex;gap:10px}
   .swipe-bar button{width:var(--tap);height:var(--tap);border:var(--line);border-radius:50%;background:var(--paper);cursor:pointer;font-size:1.1rem;color:var(--ink)}
   .flow{padding-left:38px}
-  .flow .step::before{left:-33px}
+  .flow .step::before{left:-34.5px}
+  .flow .step.now::before{left:-36.5px}
   .flow-line{left:10px}
   .branch{padding-left:38px;font-size:1.1rem}
-  /* things I know: scrolling rows instead of a free-floating board */
-  .board{display:none}
-  .marquee-rows{display:flex;flex-direction:column;gap:12px;margin:18px calc(-1 * clamp(16px,4vw,36px)) 0;overflow:hidden}
-  .m-row{display:flex;width:max-content;gap:10px;padding-left:16px}
-  .no-marquee .marquee-rows{margin-inline:0}
-  .no-marquee .m-row{flex-wrap:wrap;width:auto;padding-left:0}
+  /* things I know: small pills that wrap, instead of the free-floating board */
+  .board{gap:7px}
+  .board .pill{min-height:0;padding:6px 10px;font-size:.8rem;font-weight:500}
+  .board .pill.big{font-size:.86rem;padding:7px 12px;font-weight:700}
   .board-bar [data-shuffle-skills]{display:none}
   .q-card{width:calc(100% - 28px)}
   .c-controls{gap:4px}
@@ -683,6 +684,7 @@ html[data-a11y-calm] .media::after{display:none}
   --e-in-sm:inset 2px 2px 4px rgba(168,158,138,.30),inset -2px -2px 4px rgba(255,255,255,.9)}
 .emboss .board.is-floating,.emboss .table.is-scattered{border:0;border-radius:26px;background:var(--e-well);box-shadow:var(--e-in),inset 0 0 0 1px rgba(30,26,18,.04)}
 .emboss .pill{border:1px solid rgba(22,22,22,.16);box-shadow:3px 3px 8px rgba(150,140,120,.34),-3px -3px 8px rgba(255,255,255,.85)}
+@media (max-width:599.98px){.emboss .board .pill{box-shadow:2px 2px 5px rgba(150,140,120,.3),-2px -2px 5px rgba(255,255,255,.8)}}
 .emboss .is-floating .pill:active{box-shadow:var(--e-in-sm)}
 .emboss .pill[data-g=tools]{background:var(--e-bg)}
 .emboss .btn{border:var(--e-ctl);background:var(--e-bg);box-shadow:var(--e-neu-sm);transition:transform .18s,box-shadow .18s,background-color .2s}
@@ -846,7 +848,7 @@ html[data-a11y-contrast] .emboss :is(.board.is-floating,.table.is-scattered){bor
 .j-mid{position:relative;display:grid;place-items:center;min-height:90px}
 .j-line{position:absolute;left:-4px;right:-4px;top:50%;height:4px;margin-top:-2px;background:var(--ink);border-radius:2px}
 .j-tag{position:relative;padding:6px 10px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);font-size:.7rem;text-align:center;line-height:1.3;max-width:90%}
-.board{position:relative;margin-top:24px;padding:clamp(18px,3vw,28px);box-shadow:5px 5px 0 var(--ink);display:grid;gap:22px;
+.sprint-board{position:relative;margin-top:24px;padding:clamp(18px,3vw,28px);box-shadow:5px 5px 0 var(--ink);display:grid;gap:22px;
   background-image:radial-gradient(circle,#C9CDD3 1px,transparent 1.2px);background-size:18px 18px;background-color:var(--paper)}
 .lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
 .lane+.lane{padding-top:22px;border-top:2px dashed #9AA0A8}
@@ -972,3 +974,14 @@ html[data-a11y-calm] .toc-fill,html[data-a11y-calm] .toc-dot,html[data-a11y-calm
 .zoom-body img{display:block;width:auto;max-width:100%;height:auto;margin:0 auto;background:#fff}
 @media (prefers-reduced-motion:no-preference){html:not([data-a11y-calm]) .zoom-dlg[open]{animation:zoom-in .2s ease-out}}
 @keyframes zoom-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Short labels that must not wrap mid-phrase (e.g. "· 0 OF 6") */
+.nw{white-space:nowrap}
+/* Contact box email: one line where it fits, otherwise breaks before the @ (<wbr>) */
+.next .next-mail{overflow-wrap:normal}
+@media (max-width:599.98px){
+  /* Fold-out and heading subtitles get their own line on phones, without the leading dot */
+  .mono.sub,.more summary .mono.sub{display:block;margin-top:4px;line-height:1.35}
+  .mono.sub .sep{display:none}
+  .next .next-mail{font-size:clamp(1rem,4.6vw,1.25rem)}
+}
